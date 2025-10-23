@@ -1,0 +1,155 @@
+# ============================================
+# GLOBAL
+# ============================================
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE i editor konfiguracije
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build i dependency folderi
+bin/
+obj/
+out/
+build/
+dist/
+packages/
+
+# Backup / temp
+*.bak
+*.tmp
+*.log
+*.swp
+*.lock
+*.pid
+*.seed
+*.orig
+
+# Sensitive data
+.env
+*.key
+*.pem
+*.pfx
+appsettings.Development.json
+
+# ============================================
+# BACKEND (.NET Core)
+# ============================================
+
+# User-specific files
+*.rsuser
+*.userprefs
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]est[Rr]esult*/
+
+# Visual Studio cache
+.vs/
+_ReSharper*/
+*.resharper
+*.DotSettings.user
+*.coverage
+*.coveragexml
+
+# NuGet
+*.nupkg
+*.snupkg
+project.lock.json
+artifacts/
+
+# Entity Framework migrations cache
+MigrationsBackup/
+*.dbmdl
+*.sqlite
+*.mdf
+*.ldf
+
+# Publish output
+publish/
+wwwroot/
+node_modules/
+npm-debug.log
+
+# ============================================
+# FRONTEND (Flutter)
+# ============================================
+
+# Flutter/Dart build output
+frontend/.dart_tool/
+frontend/.packages
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.flutter-versions
+frontend/build/
+frontend/ios/Flutter/Flutter.framework/
+frontend/ios/Flutter/Flutter.podspec
+frontend/ios/ServiceDefinitions.json
+frontend/ios/Runner/GeneratedPluginRegistrant.*
+
+# Android related
+frontend/android/.gradle/
+frontend/android/local.properties
+frontend/android/app/build/
+frontend/android/key.properties
+frontend/android/.idea/
+frontend/android/captures/
+frontend/android/.cxx/
+
+# iOS related
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+frontend/ios/Flutter/ephemeral/
+frontend/ios/Flutter/App.framework/
+frontend/ios/Flutter/Flutter.podspec
+frontend/ios/Runner.xcworkspace/
+frontend/ios/Runner.xcodeproj/project.xcworkspace/
+frontend/ios/Runner.xcodeproj/xcuserdata/
+frontend/ios/Runner.xcodeproj/xcshareddata/
+
+# Web related
+frontend/.firebase/
+frontend/web/.dart_tool/
+
+# Misc Flutter
+frontend/.pub-cache/
+frontend/.pub/
+frontend/pubspec.lock
+
+# ============================================
+# TESTS & COVERAGE
+# ============================================
+
+coverage/
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+*.testsettings
+*.runsettings
+*.nunit.xml
+
+# ============================================
+# DOCS & CI/CD
+# ============================================
+
+# Ignore temporary export or local doc builds
+docs/tmp/
+docs/generated/
+*.pdf~
+
+# GitHub Actions cache
+.github/workflows/*.tmp
+
+# ============================================
+# END
+# ============================================
