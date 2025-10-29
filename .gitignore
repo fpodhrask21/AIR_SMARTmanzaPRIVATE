@@ -1,0 +1,10 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/backend/SmartMenza/.vs/SmartMenza
+/backend/SmartMenza/SmartMenza.API/Properties/launchSettings.json
+/backend/SmartMenza/.vs/ProjectEvaluation
+/backend/SmartMenza/SmartMenza.API/obj
+/backend/SmartMenza/SmartMenza.API/appsettings.Development.json
+/backend/SmartMenza/SmartMenza.Core/obj
