@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using SmartMenza.Data.Entities;
+using SmartMenza.Data.Static;
 using System;
 using System.Collections.Generic;
 using System.Linq;

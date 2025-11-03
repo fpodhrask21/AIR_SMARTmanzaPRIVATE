@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace SmartMenza.Data
+namespace SmartMenza.Data.Static
 {
     public class SeedData
     {
