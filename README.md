@@ -36,3 +36,48 @@ U Sklopu AIR-a:
 | **Domagoj Geri** | Favoriti (CRUD) | ImageGenerator (upload/generiranje slike jela) | Radi Favorite sustav (sprema omiljena jela) i implementira upload/generiranje slika pomoću AI API-ja. |
 
 ---
+
+# SmartMenza - Pokretanje projekta
+
+## Preduvjeti
+- .NET 8 SDK
+- SQL Server LocalDB ili SQL Server
+
+## Inicijalizacija baze podataka
+
+1. **Primijeni migracije i seed podatke:**
+```bash
+dotnet ef database update --project SmartMenza.Data --startup-project SmartMenza.API
+```
+
+Ova komanda će:
+- Kreirati bazu podataka `SmartMenza`
+- Kreirati sve tablice
+- Automatski unijeti test podatke
+
+2. **Pokreni aplikaciju:**
+```bash
+dotnet run --project SmartMenza.API
+```
+
+3. **Otvori Swagger:**
+```
+https://localhost:5001/swagger
+```
+
+## Testni login podaci
+
+**Zaposlenici:**
+- Email: `test1@menza.hr`, Password: `test1`
+- Email: `test2@menza.hr`, Password: `test2`
+
+**Studenti:**
+- Email: `ivo.ivic@student.hr`, Password: `test`
+- Email: `petra.tomic@student.hr`, Password: `test`
+- Email: `luka.babic@student.hr`, Password: `test`
+
+## Brisanje baze (ako treba resetirati)
+```bash
+dotnet ef database drop --project SmartMenza.Data --startup-project SmartMenza.API
+dotnet ef database update --project SmartMenza.Data --startup-project SmartMenza.API
+```
