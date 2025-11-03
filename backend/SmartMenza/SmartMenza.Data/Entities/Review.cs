@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,4 +21,22 @@ namespace SmartMenza.Data.Entities
         public Meal Meal { get; set; } = null!;
     }
 
+    public class ReviewConfiguration : IEntityTypeConfiguration<Review>
+    {
+        public void Configure(EntityTypeBuilder<Review> builder)
+        {
+            builder.ToTable("Reviews");
+            builder.HasKey(r => r.Id);
+
+            builder.Property(r => r.Date)
+                   .IsRequired();
+
+            builder.Property(r => r.Comment)
+                   .HasMaxLength(500);
+
+            builder.Property(r => r.Rating)
+                   .IsRequired();
+
+        }
+    }
 }

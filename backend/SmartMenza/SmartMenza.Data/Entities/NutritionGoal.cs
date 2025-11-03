@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,4 +19,22 @@ namespace SmartMenza.Data.Entities
         public Student Student { get; set; } = null!;
     }
 
+    public class NutritionGoalConfiguration : IEntityTypeConfiguration<NutritionGoal>
+    {
+        public void Configure(EntityTypeBuilder<NutritionGoal> builder)
+        {
+            builder.ToTable("NutritionGoals");
+            builder.HasKey(ng => ng.Id);
+
+            builder.Property(ng => ng.DailyCalories)
+                   .IsRequired();
+
+            builder.Property(ng => ng.DailyProtein)
+                   .IsRequired();
+
+            builder.Property(ng => ng.DailyFat)
+                   .IsRequired();
+
+        }
+    }
 }
