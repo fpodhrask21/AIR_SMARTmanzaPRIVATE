@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "SmartMenza"
 include(":app")
- 
+include(":login")
