@@ -8,3 +8,9 @@
 /backend/SmartMenza/SmartMenza.API/obj
 /backend/SmartMenza/SmartMenza.API/appsettings.Development.json
 /backend/SmartMenza/SmartMenza.Core/obj
+/backend/SmartMenza/SmartMenza.API/bin/Debug/net8.0
+/backend/SmartMenza/SmartMenza.Business
+/backend/SmartMenza/SmartMenza.Core/bin/Debug/net8.0
+/backend/SmartMenza/SmartMenza.Data/bin/Debug/net8.0
+/backend/SmartMenza/SmartMenza.Data/obj/Debug/net8.0
+/backend/SmartMenza/SmartMenza.Data/obj
