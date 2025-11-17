@@ -11,13 +11,13 @@ namespace SmartMenza.Data.Entities
     public class Meal
     {
         public int Id { get; set; }
-        public required string Name { get; set; }
-        public required string Description { get; set; }
-        public required string ImageUrl { get; set; }
-        public required string Category { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Description { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
 
         public ICollection<MenuMeal> MenuMeals { get; set; } = new List<MenuMeal>();
-        public NutritionalValue? NutritionalValue { get; set; } = null!;
+        public NutritionalValue? NutritionalValue { get; set; }
         public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 
@@ -26,7 +26,6 @@ namespace SmartMenza.Data.Entities
         public void Configure(EntityTypeBuilder<Meal> builder)
         {
             builder.ToTable("Meals");
-
             builder.HasKey(m => m.Id);
 
             builder.Property(m => m.Name)
@@ -42,11 +41,13 @@ namespace SmartMenza.Data.Entities
             builder.Property(m => m.Category)
                    .HasMaxLength(50);
 
+            // Relacija: Meal -> NutritionalValue (1:1)
             builder.HasOne(m => m.NutritionalValue)
                    .WithOne(nv => nv.Meal)
                    .HasForeignKey<NutritionalValue>(nv => nv.MealId)
                    .OnDelete(DeleteBehavior.Cascade);
 
+            // Relacija: Meal -> Reviews
             builder.HasMany(m => m.Reviews)
                    .WithOne(r => r.Meal)
                    .HasForeignKey(r => r.MealId)

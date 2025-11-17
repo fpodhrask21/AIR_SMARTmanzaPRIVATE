@@ -12,12 +12,12 @@ namespace SmartMenza.Data.Entities
     {
         public int Id { get; set; }
         public DateTime Date { get; set; }
-        public required string MealType { get; set; }
+        public string MealType { get; set; } = string.Empty; // "Doručak", "Ručak", "Večera"
 
         public ICollection<MenuMeal> MenuMeals { get; set; } = new List<MenuMeal>();
 
-        public int EmployeeId { get; set; }
-        public Employee Employee { get; set; } = null!;
+        public int CreatorId { get; set; }
+        public User Creator { get; set; } = null!;
     }
 
     public class MenuConfiguration : IEntityTypeConfiguration<Menu>
@@ -34,11 +34,13 @@ namespace SmartMenza.Data.Entities
                    .HasMaxLength(20)
                    .IsRequired();
 
-            builder.HasOne(m => m.Employee)
-                   .WithMany(e => e.Menus)
-                   .HasForeignKey(m => m.EmployeeId)
+            // Relacija: Menu -> User (Creator)
+            builder.HasOne(m => m.Creator)
+                   .WithMany(u => u.CreatedMenus)
+                   .HasForeignKey(m => m.CreatorId)
                    .OnDelete(DeleteBehavior.Restrict);
 
+            // Relacija: Menu -> MenuMeals
             builder.HasMany(m => m.MenuMeals)
                    .WithOne(mm => mm.Menu)
                    .HasForeignKey(mm => mm.MenuId)

@@ -12,11 +12,12 @@ namespace SmartMenza.Data.Entities
     {
         public int Id { get; set; }
         public DateTime Date { get; set; }
-        public string Comment { get; set; }
+        public string Comment { get; set; } = string.Empty;
         public int Rating { get; set; }
 
-        public int StudentId { get; set; }
-        public Student Student { get; set; } = null!;
+        public int UserId { get; set; }
+        public User User { get; set; } = null!;
+
         public int MealId { get; set; }
         public Meal Meal { get; set; } = null!;
     }
@@ -36,7 +37,6 @@ namespace SmartMenza.Data.Entities
 
             builder.Property(r => r.Rating)
                    .IsRequired();
-
         }
     }
 }

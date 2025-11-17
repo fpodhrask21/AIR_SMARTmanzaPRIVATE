@@ -34,8 +34,6 @@ namespace SmartMenza.Data.Entities
 
             builder.Property(nv => nv.Fat)
                    .IsRequired();
-
         }
     }
-
 }

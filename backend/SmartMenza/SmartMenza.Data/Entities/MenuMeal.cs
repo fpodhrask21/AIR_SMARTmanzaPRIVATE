@@ -26,14 +26,13 @@ namespace SmartMenza.Data.Entities
             builder.ToTable("MenuMeals");
             builder.HasKey(mm => mm.Id);
 
-            // Alternativno, composite key:
-            // builder.HasKey(mm => new { mm.MenuId, mm.MealId });
-
+            // Relacija prema Menu
             builder.HasOne(mm => mm.Menu)
                    .WithMany(m => m.MenuMeals)
                    .HasForeignKey(mm => mm.MenuId)
                    .OnDelete(DeleteBehavior.Cascade);
 
+            // Relacija prema Meal
             builder.HasOne(mm => mm.Meal)
                    .WithMany(m => m.MenuMeals)
                    .HasForeignKey(mm => mm.MealId)

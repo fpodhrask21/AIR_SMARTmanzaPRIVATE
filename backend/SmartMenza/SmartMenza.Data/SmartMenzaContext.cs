@@ -16,14 +16,14 @@ namespace SmartMenza.Data
         {
         }
 
-        public DbSet<Employee> Employees { get; set; }
+        public DbSet<User> Users { get; set; }
         public DbSet<Meal> Meals { get; set; }
         public DbSet<Menu> Menus { get; set; }
         public DbSet<NutritionalValue> NutritionalValues { get; set; }
         public DbSet<NutritionGoal> NutritionGoals { get; set; }
         public DbSet<Review> Reviews { get; set; }
-        public DbSet<Student> Students { get; set; }
         public DbSet<MenuMeal> MenuMeals { get; set; } //treba ili ne treba?
+        public DbSet<Role> Roles { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

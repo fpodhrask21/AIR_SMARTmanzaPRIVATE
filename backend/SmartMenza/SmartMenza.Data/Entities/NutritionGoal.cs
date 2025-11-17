@@ -15,8 +15,8 @@ namespace SmartMenza.Data.Entities
         public int DailyProtein { get; set; }
         public int DailyFat { get; set; }
 
-        public int StudentId { get; set; }
-        public Student Student { get; set; } = null!;
+        public int UserId { get; set; }
+        public User User { get; set; } = null!;
     }
 
     public class NutritionGoalConfiguration : IEntityTypeConfiguration<NutritionGoal>
@@ -34,7 +34,6 @@ namespace SmartMenza.Data.Entities
 
             builder.Property(ng => ng.DailyFat)
                    .IsRequired();
-
         }
     }
 }

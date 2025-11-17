@@ -22,57 +22,6 @@ namespace SmartMenza.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.Employee", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Employees", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Email = "test1@menza.hr",
-                            FirstName = "Marko",
-                            LastName = "Horvat",
-                            PasswordHash = "test1"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Email = "test2@menza.hr",
-                            FirstName = "Ana",
-                            LastName = "Kovač",
-                            PasswordHash = "test2"
-                        });
-                });
-
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
                 {
                     b.Property<int>("Id")
@@ -111,7 +60,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 1,
                             Category = "Glavno jelo",
                             Description = "Sočan pileći odrezak s povrćem",
-                            ImageUrl = "https://example.com/images/pileci-odrezak.jpg",
+                            ImageUrl = "",
                             Name = "Pileći odrezak"
                         },
                         new
@@ -119,7 +68,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 2,
                             Category = "Glavno jelo",
                             Description = "Kremasti rižoto s povrćem i parmezanom",
-                            ImageUrl = "https://example.com/images/rizoto.jpg",
+                            ImageUrl = "",
                             Name = "Vegetarijanski rižoto"
                         },
                         new
@@ -127,7 +76,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 3,
                             Category = "Glavno jelo",
                             Description = "Tradicionalni gulaš s domaćim rezancima",
-                            ImageUrl = "https://example.com/images/gulas.jpg",
+                            ImageUrl = "",
                             Name = "Goveđi gulaš"
                         },
                         new
@@ -135,7 +84,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 4,
                             Category = "Prilog",
                             Description = "Svježa salata s rajčicom, krastavcima i paprikom",
-                            ImageUrl = "https://example.com/images/salata.jpg",
+                            ImageUrl = "",
                             Name = "Miješana salata"
                         },
                         new
@@ -143,7 +92,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 5,
                             Category = "Prilog",
                             Description = "Kuhani krumpir s maslacem i vlascem",
-                            ImageUrl = "https://example.com/images/krumpir.jpg",
+                            ImageUrl = "",
                             Name = "Krumpir prilog"
                         },
                         new
@@ -151,7 +100,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 6,
                             Category = "Desert",
                             Description = "Bogati čokoladni kolač s glazurom",
-                            ImageUrl = "https://example.com/images/kolac.jpg",
+                            ImageUrl = "",
                             Name = "Čokoladni kolač"
                         },
                         new
@@ -159,7 +108,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 7,
                             Category = "Juha",
                             Description = "Domaća pileća juha s rezancima",
-                            ImageUrl = "https://example.com/images/juha.jpg",
+                            ImageUrl = "",
                             Name = "Pileća juha"
                         });
                 });
@@ -172,11 +121,11 @@ namespace SmartMenza.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CreatorId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
-
-                    b.Property<int>("EmployeeId")
-                        .HasColumnType("int");
 
                     b.Property<string>("MealType")
                         .IsRequired()
@@ -185,7 +134,7 @@ namespace SmartMenza.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmployeeId");
+                    b.HasIndex("CreatorId");
 
                     b.ToTable("Menus", (string)null);
 
@@ -193,29 +142,29 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateTime(2025, 11, 3, 0, 0, 0, 0, DateTimeKind.Local),
-                            EmployeeId = 1,
+                            CreatorId = 1,
+                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Doručak"
                         },
                         new
                         {
                             Id = 2,
-                            Date = new DateTime(2025, 11, 3, 0, 0, 0, 0, DateTimeKind.Local),
-                            EmployeeId = 1,
+                            CreatorId = 1,
+                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak"
                         },
                         new
                         {
                             Id = 3,
-                            Date = new DateTime(2025, 11, 3, 0, 0, 0, 0, DateTimeKind.Local),
-                            EmployeeId = 2,
+                            CreatorId = 2,
+                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera"
                         },
                         new
                         {
                             Id = 4,
-                            Date = new DateTime(2025, 11, 4, 0, 0, 0, 0, DateTimeKind.Local),
-                            EmployeeId = 2,
+                            CreatorId = 2,
+                            Date = new DateTime(2025, 11, 18, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak"
                         });
                 });
@@ -328,12 +277,12 @@ namespace SmartMenza.Data.Migrations
                     b.Property<int>("DailyProtein")
                         .HasColumnType("int");
 
-                    b.Property<int>("StudentId")
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("NutritionGoals", (string)null);
 
@@ -344,7 +293,7 @@ namespace SmartMenza.Data.Migrations
                             DailyCalories = 2500,
                             DailyFat = 70,
                             DailyProtein = 120,
-                            StudentId = 1
+                            UserId = 1
                         },
                         new
                         {
@@ -352,15 +301,7 @@ namespace SmartMenza.Data.Migrations
                             DailyCalories = 2000,
                             DailyFat = 60,
                             DailyProtein = 80,
-                            StudentId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            DailyCalories = 2800,
-                            DailyFat = 80,
-                            DailyProtein = 150,
-                            StudentId = 3
+                            UserId = 2
                         });
                 });
 
@@ -472,14 +413,14 @@ namespace SmartMenza.Data.Migrations
                     b.Property<int>("Rating")
                         .HasColumnType("int");
 
-                    b.Property<int>("StudentId")
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
                     b.HasIndex("MealId");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Reviews", (string)null);
 
@@ -488,50 +429,71 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2025, 11, 1, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 11, 15, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 1,
                             Rating = 5,
-                            StudentId = 1
+                            UserId = 1
                         },
                         new
                         {
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2025, 11, 2, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 11, 16, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 2,
                             Rating = 4,
-                            StudentId = 2
+                            UserId = 2
                         },
                         new
                         {
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2025, 10, 31, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 11, 14, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 3,
                             Rating = 5,
-                            StudentId = 1
+                            UserId = 1
                         },
                         new
                         {
                             Id = 4,
-                            Comment = "Solidno jelo, brza usluga.",
-                            Date = new DateTime(2025, 11, 2, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealId = 1,
-                            Rating = 4,
-                            StudentId = 3
-                        },
-                        new
-                        {
-                            Id = 5,
                             Comment = "Čokoladni kolač je savršen! 🍰",
-                            Date = new DateTime(2025, 11, 2, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 11, 16, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 6,
                             Rating = 5,
-                            StudentId = 2
+                            UserId = 2
                         });
                 });
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.Student", b =>
+            modelBuilder.Entity("SmartMenza.Data.Entities.Role", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Roles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Student"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Employee"
+                        });
+                });
+
+            modelBuilder.Entity("User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -564,49 +526,70 @@ namespace SmartMenza.Data.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Students", (string)null);
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("Users", (string)null);
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Email = "ivo.ivic@student.hr",
-                            FirstName = "Ivo",
-                            LastName = "Ivić",
+                            Email = "marko.horvat@menza.hr",
+                            FirstName = "Marko",
+                            LastName = "Horvat",
                             LoginType = "Email",
-                            PasswordHash = "test"
+                            PasswordHash = "$2a$11$ENRFhlT4SUYChvsPPJHy4.O1uJgMatwYRz9J2HUimApbmZvLyaZXS",
+                            RoleId = 2
                         },
                         new
                         {
                             Id = 2,
-                            Email = "petra.tomic@student.hr",
-                            FirstName = "Petra",
-                            LastName = "Tomić",
+                            Email = "ana.kovac@menza.hr",
+                            FirstName = "Ana",
+                            LastName = "Kovač",
                             LoginType = "Email",
-                            PasswordHash = "test"
+                            PasswordHash = "$2a$11$kflBLPiVvUGOe2O6MUjNEe7SCPvVo/f8MQTIe9rcAX4WPRpqp4rxm",
+                            RoleId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Email = "luka.babic@student.hr",
-                            FirstName = "Luka",
-                            LastName = "Babić",
+                            Email = "ivan.novak@student.hr",
+                            FirstName = "Ivan",
+                            LastName = "Novak",
                             LoginType = "Email",
-                            PasswordHash = "test"
+                            PasswordHash = "$2a$11$67WBdZ2F1oBeS.PLHOjaZOutjQJfFQm/1rLQDqet3QdqLx20dKYvC",
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Email = "petra.tomic@student.hr",
+                            FirstName = "Petra",
+                            LastName = "Tomić",
+                            LoginType = "Google",
+                            PasswordHash = "$2a$11$gKQd/ZKwHqQ88uFoPlqQ3OSCmpC.O077ZjulddnushYrYI1XB/9m6",
+                            RoleId = 1
                         });
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Menu", b =>
                 {
-                    b.HasOne("SmartMenza.Data.Entities.Employee", "Employee")
-                        .WithMany("Menus")
-                        .HasForeignKey("EmployeeId")
+                    b.HasOne("User", "Creator")
+                        .WithMany("CreatedMenus")
+                        .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Employee");
+                    b.Navigation("Creator");
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.MenuMeal", b =>
@@ -630,13 +613,13 @@ namespace SmartMenza.Data.Migrations
 
             modelBuilder.Entity("SmartMenza.Data.Entities.NutritionGoal", b =>
                 {
-                    b.HasOne("SmartMenza.Data.Entities.Student", "Student")
+                    b.HasOne("User", "User")
                         .WithMany("NutritionGoals")
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Student");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.NutritionalValue", b =>
@@ -658,20 +641,26 @@ namespace SmartMenza.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SmartMenza.Data.Entities.Student", "Student")
+                    b.HasOne("User", "User")
                         .WithMany("Reviews")
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Meal");
 
-                    b.Navigation("Student");
+                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.Employee", b =>
+            modelBuilder.Entity("User", b =>
                 {
-                    b.Navigation("Menus");
+                    b.HasOne("SmartMenza.Data.Entities.Role", "Role")
+                        .WithMany("Users")
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
@@ -688,8 +677,15 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("MenuMeals");
                 });
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.Student", b =>
+            modelBuilder.Entity("SmartMenza.Data.Entities.Role", b =>
                 {
+                    b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("User", b =>
+                {
+                    b.Navigation("CreatedMenus");
+
                     b.Navigation("NutritionGoals");
 
                     b.Navigation("Reviews");
