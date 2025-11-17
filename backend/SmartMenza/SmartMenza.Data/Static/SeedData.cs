@@ -1,0 +1,125 @@
+﻿using Microsoft.EntityFrameworkCore;
+using SmartMenza.Data.Entities;
+
+namespace SmartMenza.Data.Static
+{
+    public static class SeedData
+    {
+        public static void CreateData(ModelBuilder modelBuilder)
+        {
+            // ========= ROLES =========
+            modelBuilder.Entity<Role>().HasData(
+                new Role { Id = 1, Name = "Student" },
+                new Role { Id = 2, Name = "Employee" }
+            );
+
+            // ========= USERS =========
+            modelBuilder.Entity<User>().HasData(
+                new User
+                {
+                    Id = 1,
+                    FirstName = "Marko",
+                    LastName = "Horvat",
+                    Email = "marko@menza.hr",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    LoginType = "Email",
+                    RoleId = 2
+                },
+                new User
+                {
+                    Id = 2,
+                    FirstName = "Ivo",
+                    LastName = "Ivic",
+                    Email = "ivo@menza.hr",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    LoginType = "Email",
+                    RoleId = 2,
+                },
+                new User
+                {
+                    Id = 3,
+                    FirstName = "Ivan",
+                    LastName = "Novak",
+                    Email = "ivan@student.hr",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    LoginType = "Email",
+                    RoleId = 1
+                },
+                new User
+                {
+                    Id = 4,
+                    FirstName = "Petra",
+                    LastName = "Tomić",
+                    Email = "petra@student.hr",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    LoginType = "Google",
+                    RoleId = 1
+                }
+            );
+
+            // ========= MEALS =========
+            modelBuilder.Entity<Meal>().HasData(
+                new Meal { Id = 1, Name = "Pileći odrezak", Description = "Sočan pileći odrezak s povrćem", ImageUrl = "", Category = "Glavno jelo" },
+                new Meal { Id = 2, Name = "Vegetarijanski rižoto", Description = "Kremasti rižoto s povrćem i parmezanom", ImageUrl = "", Category = "Glavno jelo" },
+                new Meal { Id = 3, Name = "Goveđi gulaš", Description = "Tradicionalni gulaš s domaćim rezancima", ImageUrl = "", Category = "Glavno jelo" },
+                new Meal { Id = 4, Name = "Miješana salata", Description = "Svježa salata s rajčicom, krastavcima i paprikom", ImageUrl = "", Category = "Prilog" },
+                new Meal { Id = 5, Name = "Krumpir prilog", Description = "Kuhani krumpir s maslacem i vlascem", ImageUrl = "", Category = "Prilog" },
+                new Meal { Id = 6, Name = "Čokoladni kolač", Description = "Bogati čokoladni kolač s glazurom", ImageUrl = "", Category = "Desert" },
+                new Meal { Id = 7, Name = "Pileća juha", Description = "Domaća pileća juha s rezancima", ImageUrl = "", Category = "Juha" }
+            );
+
+            // ========= NUTRITIONAL VALUES =========
+            modelBuilder.Entity<NutritionalValue>().HasData(
+                new NutritionalValue { Id = 1, MealId = 1, Calories = 450, Protein = 35, Fat = 12 },
+                new NutritionalValue { Id = 2, MealId = 2, Calories = 380, Protein = 12, Fat = 8 },
+                new NutritionalValue { Id = 3, MealId = 3, Calories = 520, Protein = 42, Fat = 18 },
+                new NutritionalValue { Id = 4, MealId = 4, Calories = 80, Protein = 3, Fat = 2 },
+                new NutritionalValue { Id = 5, MealId = 5, Calories = 180, Protein = 4, Fat = 5 },
+                new NutritionalValue { Id = 6, MealId = 6, Calories = 320, Protein = 6, Fat = 15 },
+                new NutritionalValue { Id = 7, MealId = 7, Calories = 120, Protein = 8, Fat = 3 }
+            );
+
+            // ========= MENUS =========
+            var today = DateTime.Today;
+
+            modelBuilder.Entity<Menu>().HasData(
+                new Menu { Id = 1, Date = today.AddDays(1), MealType = "Večera", CreatorId = 2 },
+                new Menu { Id = 2, Date = today, MealType = "Ručak", CreatorId = 1 },
+                new Menu { Id = 3, Date = today, MealType = "Večera", CreatorId = 2 },
+                new Menu { Id = 4, Date = today.AddDays(1), MealType = "Ručak", CreatorId = 2 }
+            );
+
+            // ========= MENU MEALS =========
+            modelBuilder.Entity<MenuMeal>().HasData(
+                new MenuMeal { Id = 1, MenuId = 1, MealId = 7 },
+                new MenuMeal { Id = 2, MenuId = 1, MealId = 4 },
+
+                new MenuMeal { Id = 3, MenuId = 2, MealId = 1 },
+                new MenuMeal { Id = 4, MenuId = 2, MealId = 5 },
+                new MenuMeal { Id = 5, MenuId = 2, MealId = 4 },
+                new MenuMeal { Id = 6, MenuId = 2, MealId = 6 },
+
+                new MenuMeal { Id = 7, MenuId = 3, MealId = 2 },
+                new MenuMeal { Id = 8, MenuId = 3, MealId = 4 },
+
+                new MenuMeal { Id = 9, MenuId = 4, MealId = 3 },
+                new MenuMeal { Id = 10, MenuId = 4, MealId = 5 },
+                new MenuMeal { Id = 11, MenuId = 4, MealId = 6 }
+            );
+
+            // ========= NUTRITION GOALS =========
+            modelBuilder.Entity<NutritionGoal>().HasData(
+                new NutritionGoal { Id = 1, UserId = 1, DailyCalories = 2500, DailyProtein = 120, DailyFat = 70 },
+                new NutritionGoal { Id = 2, UserId = 2, DailyCalories = 2000, DailyProtein = 80, DailyFat = 60 }
+            );
+
+            // ========= REVIEWS =========
+            modelBuilder.Entity<Review>().HasData(
+                new Review { Id = 1, UserId = 1, MealId = 1, Rating = 5, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
+                new Review { Id = 2, UserId = 2, MealId = 2, Rating = 4, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
+                new Review { Id = 3, UserId = 1, MealId = 3, Rating = 5, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
+                new Review { Id = 4, UserId = 2, MealId = 6, Rating = 5, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-1) }
+            );
+        }
+    }
+}
