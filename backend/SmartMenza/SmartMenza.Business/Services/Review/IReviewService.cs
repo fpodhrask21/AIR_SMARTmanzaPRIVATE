@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SmartMenza.Business.Models.Review;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,5 +9,14 @@ namespace SmartMenza.Business.Services.Review
 {
     public interface IReviewService
     {
+        Task<ReviewResponseDto> GetReviewByIdAsync(int id);
+
+        Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto dto);
+
+        Task<ReviewCreateDto> UpdateReviewAsync(int reviewId, ReviewCreateDto dto);
+
+        Task DeleteReviewAsync(int mealId, int userId);
+
+        List<ReviewResponseDto> GetReviewsByMealIdAsync(int id);
     }
 }
