@@ -1,20 +1,36 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using NuGet.Protocol.Core.Types;
+using SmartMenza.Business.Services;
+using SmartMenza.Business.Services.Review;
 using SmartMenza.Data;
+using SmartMenza.Data.Entities;
+using SmartMenza.Data.Generic;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Dependency Injection of services
+builder.Services.AddScoped<IReviewService, ReviewService>();
+
+//Repositories
+builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
 
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>
 {
     options.UseSqlServer(builder.Configuration.GetConnectionString("SmartMenzaDb"));
 });
+
+// AutoMapper
+// Provide an explicit configuration lambda to resolve the overload ambiguity.
+builder.Services.AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
 
 var app = builder.Build();
 

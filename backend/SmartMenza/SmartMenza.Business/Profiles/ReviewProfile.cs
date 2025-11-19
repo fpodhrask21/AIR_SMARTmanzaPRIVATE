@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using SmartMenza.Business.Models.Review;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,11 @@ namespace SmartMenza.Business.Profiles
 {
     public class ReviewProfile : Profile
     {
-        public ReviewProfile() { }
+        public ReviewProfile() 
+        {
+            CreateMap<ReviewCreateDto, Data.Entities.Review>();
+            CreateMap<Data.Entities.Review, ReviewResponseDto>();
+            CreateMap<ReviewResponseDto, Data.Entities.Review>();
+        }
     }
 }
