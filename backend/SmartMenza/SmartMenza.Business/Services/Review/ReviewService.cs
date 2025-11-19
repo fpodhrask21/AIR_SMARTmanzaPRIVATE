@@ -21,22 +21,42 @@ namespace SmartMenza.Business.Services
             _mapper = mapper;
         }
 
-        public async Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto review)
+        public async Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto reviewDto)
         {
             var existingReview = await _repository.GetAll()
-                .FirstOrDefaultAsync(r => r.MealId == review.MealId && r.UserId == review.UserId);
+                .FirstOrDefaultAsync(r => r.MealId == reviewDto.MealId && r.UserId == reviewDto.UserId);
+
             if (existingReview != null)
             {
                 return null;
             }
 
-            var reviewEntity = _mapper.Map<Data.Entities.Review>(review);
-            _repository.Add(reviewEntity);
+            var newReviewEntity = _mapper.Map<Data.Entities.Review>(reviewDto);
 
+            _repository.Add(newReviewEntity);
             await _repository.SaveAsync();
 
-            return _mapper.Map<ReviewCreateDto>(review);
+            return _mapper.Map<ReviewCreateDto>(newReviewEntity);
         }
+
+        public async Task<ReviewCreateDto> UpdateReviewAsync(int reviewId, ReviewCreateDto reviewDto)
+        {
+            var existingReview = await _repository.GetAll()
+                .FirstOrDefaultAsync(r => r.Id == reviewId);
+
+            if (existingReview == null)
+                return null;
+
+            existingReview.Comment = reviewDto.Comment;
+            existingReview.Rating = reviewDto.Rating;
+            existingReview.Date = DateTime.UtcNow;
+
+            _repository.Update(existingReview);
+            await _repository.SaveAsync();
+
+            return _mapper.Map<ReviewCreateDto>(existingReview);
+        }
+
 
         public async Task DeleteReviewAsync(int mealId, int userId)
         {
@@ -60,11 +80,6 @@ namespace SmartMenza.Business.Services
             var reviews = _repository.GetAll();
             reviews = reviews.Where(x => x.MealId == mealId);
             return _mapper.Map<List<ReviewResponseDto>>(reviews);
-        }
-
-        public Task<bool> UpdateReviewAsync(int id, ReviewUpdateDto dto)
-        {
-            throw new NotImplementedException();
         }
     }
 }

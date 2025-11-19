@@ -15,6 +15,7 @@ namespace SmartMenza.Business.Profiles
             CreateMap<ReviewCreateDto, Data.Entities.Review>();
             CreateMap<Data.Entities.Review, ReviewResponseDto>();
             CreateMap<ReviewResponseDto, Data.Entities.Review>();
+            CreateMap<Data.Entities.Review, ReviewCreateDto>();
         }
     }
 }

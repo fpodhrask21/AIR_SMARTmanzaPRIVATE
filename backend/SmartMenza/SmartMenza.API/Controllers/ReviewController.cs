@@ -38,7 +38,18 @@ namespace SmartMenza.API.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{idReview&idUser}")]
+        [HttpPut("{reviewId}")]
+        public async Task<ActionResult<ReviewCreateDto>> UpdateReview(int reviewId, [FromBody] ReviewCreateDto review)
+        {
+            var result = await _reviewService.UpdateReviewAsync(reviewId, review);
+
+            if (result == null)
+                return NotFound("Review not found.");
+
+            return Ok(result);
+        }
+
+        [HttpDelete("{idReview}/{idUser}")]
         public async Task<ActionResult> DeleteReview([FromQuery] int mealId, [FromQuery] int userId)
         {
             await _reviewService.DeleteReviewAsync(mealId, userId);
