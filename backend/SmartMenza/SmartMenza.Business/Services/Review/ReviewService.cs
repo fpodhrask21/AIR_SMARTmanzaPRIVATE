@@ -23,6 +23,13 @@ namespace SmartMenza.Business.Services
 
         public async Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto review)
         {
+            var existingReview = await _repository.GetAll()
+                .FirstOrDefaultAsync(r => r.MealId == review.MealId && r.UserId == review.UserId);
+            if (existingReview != null)
+            {
+                return null;
+            }
+
             var reviewEntity = _mapper.Map<Data.Entities.Review>(review);
             _repository.Add(reviewEntity);
 
@@ -31,9 +38,15 @@ namespace SmartMenza.Business.Services
             return _mapper.Map<ReviewCreateDto>(review);
         }
 
-        public Task<bool> DeleteReviewAsync(int id, int userId)
+        public async Task DeleteReviewAsync(int mealId, int userId)
         {
-            throw new NotImplementedException();
+            var review = await _repository.GetAll().FirstOrDefaultAsync(r => r.MealId == mealId && r.UserId == userId);
+            if (review == null)
+            {
+                return;
+            }
+            _repository.Delete(review);
+            await _repository.SaveAsync();
         }
 
         public async Task<ReviewResponseDto> GetReviewByIdAsync(int id)
