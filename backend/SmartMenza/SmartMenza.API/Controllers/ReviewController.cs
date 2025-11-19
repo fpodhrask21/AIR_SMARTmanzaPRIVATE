@@ -16,7 +16,7 @@ namespace SmartMenza.API.Controllers
             _reviewService = reviewService;
         }
 
-        [HttpGet("reviews")]
+        [HttpGet("{id}")]
         public ActionResult<List<ReviewResponseDto>> GetReviews(int mealId)
         {
             var reviews = _reviewService.GetReviewsByMealIdAsync(mealId);
@@ -24,6 +24,13 @@ namespace SmartMenza.API.Controllers
                 return NotFound();
 
             return Ok(reviews);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<ReviewCreateDto>> CreateReview([FromBody] ReviewCreateDto review)
+        {
+            await _reviewService.CreateReviewAsync(review);
+            return Ok(review);
         }
     }
 }

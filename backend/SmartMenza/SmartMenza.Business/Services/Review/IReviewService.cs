@@ -11,7 +11,7 @@ namespace SmartMenza.Business.Services.Review
     {
         Task<ReviewResponseDto> GetReviewByIdAsync(int id);
 
-        Task<ReviewResponseDto> CreateReviewAsync(ReviewCreateDto dto);
+        Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto dto);
         Task<bool> UpdateReviewAsync(int id, ReviewUpdateDto dto);
         Task<bool> DeleteReviewAsync(int id, int userId);
 

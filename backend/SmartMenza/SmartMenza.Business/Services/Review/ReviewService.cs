@@ -21,14 +21,14 @@ namespace SmartMenza.Business.Services
             _mapper = mapper;
         }
 
-        public async Task<ReviewResponseDto> CreateReviewAsync(ReviewCreateDto review)
+        public async Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto review)
         {
             var reviewEntity = _mapper.Map<Data.Entities.Review>(review);
             _repository.Add(reviewEntity);
 
             await _repository.SaveAsync();
 
-            return _mapper.Map<ReviewResponseDto>(review);
+            return _mapper.Map<ReviewCreateDto>(review);
         }
 
         public Task<bool> DeleteReviewAsync(int id, int userId)
