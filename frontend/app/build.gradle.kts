@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "hr.foi.air.smartmenza"
-    compileSdk = 35
+    namespace = "hr.foi.ar.smartmenza"
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "hr.foi.air.smartmenza"
-        minSdk = 24
-        targetSdk = 35
+        minSdk = 28
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
