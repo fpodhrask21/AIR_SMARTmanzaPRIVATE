@@ -17,7 +17,7 @@ namespace SmartMenza.API.Controllers
             _reviewService = reviewService;
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("{mealId}")]
         public ActionResult<List<ReviewResponseDto>> GetReviews(int mealId)
         {
             var reviews = _reviewService.GetReviewsByMealIdAsync(mealId);
