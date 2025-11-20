@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
+using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
@@ -18,9 +19,11 @@ builder.Services.AddSwaggerGen();
 
 // Dependency Injection of services
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 
 //Repositories
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
+builder.Services.AddScoped<IRepository<NutritionGoal>, Repository<NutritionGoal>>();
 
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>
