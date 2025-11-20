@@ -18,9 +18,10 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("{mealId}")]
-        public ActionResult<List<ReviewResponseDto>> GetReviews(int mealId)
+        public async Task<ActionResult<List<ReviewResponseDto>>> GetReviews(int mealId)
         {
-            var reviews = _reviewService.GetReviewsByMealIdAsync(mealId);
+            var reviews = await _reviewService.GetReviewsByMealIdAsync(mealId);
+
             if (reviews == null)
                 return NotFound();
 
@@ -49,8 +50,8 @@ namespace SmartMenza.API.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{idReview}/{idUser}")]
-        public async Task<ActionResult> DeleteReview([FromQuery] int mealId, [FromQuery] int userId)
+        [HttpDelete("{mealId}/{userId}")]
+        public async Task<ActionResult> DeleteReview(int mealId, int userId)
         {
             await _reviewService.DeleteReviewAsync(mealId, userId);
          
