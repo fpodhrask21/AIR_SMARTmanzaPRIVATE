@@ -1,4 +1,3 @@
 package hr.foi.air.core.network.models
 
-class ResponseBody {
-}
+open class ResponseBody(val success: Boolean, val message: String)
