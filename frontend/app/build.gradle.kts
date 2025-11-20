@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "hr.foi.ar.smartmenza"
+    namespace = "hr.foi.air.smartmenza"
     compileSdk = 36
 
     defaultConfig {

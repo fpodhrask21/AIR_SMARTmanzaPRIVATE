@@ -1,0 +1,4 @@
+package hr.foi.air.core.network.models
+
+class ResponseBody {
+}
