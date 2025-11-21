@@ -3,11 +3,11 @@ using SmartMenza.Business.Models;
 using System.Net;
 using System.Net.Http.Json;
 
-public class NutritionalGoalTests : IClassFixture<TestWebApplicationFactory>
+public class NutritionalGoalControllerTests : IClassFixture<TestWebApplicationFactory>
 {
     private readonly HttpClient _client;
 
-    public NutritionalGoalTests(TestWebApplicationFactory factory)
+    public NutritionalGoalControllerTests(TestWebApplicationFactory factory)
     {
         _client = factory.CreateClient();
     }
