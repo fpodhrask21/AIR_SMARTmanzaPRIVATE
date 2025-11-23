@@ -16,7 +16,6 @@ namespace SmartMenza.Business.Models.Menu
         public int Calories { get; set; }
         public int Proteins { get; set; }
 
-        // Prosjek recenzija
         public double AverageRating { get; set; }
         public int ReviewCount { get; set; }
     }
