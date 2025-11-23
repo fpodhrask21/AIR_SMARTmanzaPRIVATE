@@ -14,8 +14,6 @@ namespace SmartMenza.Business.Profiles
         public MenuProfile()
         {
             CreateMap<Menu, DailyMenuListDto>()
-                .ForMember(dest => dest.Name,
-                    opt => opt.MapFrom(src => $"Meni {src.Id}"))
                 .ForMember(dest => dest.Summary,
                     opt => opt.MapFrom(src =>
                         string.Join(", ",
@@ -23,8 +21,6 @@ namespace SmartMenza.Business.Profiles
                                 mm.Meal.Name))));
 
             CreateMap<Menu, MenuDetailsDto>()
-                .ForMember(dest => dest.Name,
-                    opt => opt.MapFrom(src => $"Meni {src.Id}"))
                 .ForMember(dest => dest.Meals,
                     opt => opt.MapFrom(src => src.MenuMeals));
 
@@ -35,6 +31,8 @@ namespace SmartMenza.Business.Profiles
                     opt => opt.MapFrom(src => src.Meal.Name))
                 .ForMember(dest => dest.ImageUrl,
                     opt => opt.MapFrom(src => src.Meal.ImageUrl))
+                .ForMember(dest => dest.Category,
+                    opt => opt.MapFrom(src => src.Meal.Category))
                 .ForMember(dest => dest.Calories,
                     opt => opt.MapFrom(src => src.Meal.NutritionalValue != null
                         ? src.Meal.NutritionalValue.Calories

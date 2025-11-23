@@ -12,6 +12,7 @@ namespace SmartMenza.Business.Models.Menu
 
         public string Name { get; set; } = string.Empty;
         public string ImageUrl { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
 
         public int Calories { get; set; }
         public int Proteins { get; set; }
