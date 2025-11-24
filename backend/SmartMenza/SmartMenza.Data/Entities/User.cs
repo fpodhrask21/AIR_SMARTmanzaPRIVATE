@@ -8,14 +8,10 @@ public class User
     public string FirstName { get; set; } = string.Empty;
     public string LastName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
-    public string LoginType { get; set; } = string.Empty; // "Email" ili "Google"
-
-    public string? GoogleId { get; set; }
-
     public int RoleId { get; set; }
     public Role Role { get; set; } = null!;
 
+    public ICollection<UserAuthProvider> AuthProviders { get; set; } = new List<UserAuthProvider>();
     public ICollection<NutritionGoal> NutritionGoals { get; set; } = new List<NutritionGoal>();
     public ICollection<Review> Reviews { get; set; } = new List<Review>();
     public ICollection<Menu> CreatedMenus { get; set; } = new List<Menu>();
@@ -42,13 +38,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.HasIndex(u => u.Email)
                .IsUnique();
-
-        builder.Property(u => u.PasswordHash)
-               .HasMaxLength(100)
-               .IsRequired();
-
-        builder.Property(u => u.LoginType)
-               .HasMaxLength(20);
+        
 
         // Relacija: User -> Reviews
         builder.HasMany(u => u.Reviews)
