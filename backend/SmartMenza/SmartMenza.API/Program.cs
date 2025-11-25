@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
+using SmartMenza.Business.Services.Menu;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
@@ -18,6 +19,7 @@ builder.Services.AddSwaggerGen();
 
 // Dependency Injection of services
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IMenuService, MenuService>();
 
 //Repositories
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
