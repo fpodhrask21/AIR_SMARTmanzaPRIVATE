@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
+using SmartMenza.Business.Services.Authentication;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
@@ -18,9 +19,14 @@ builder.Services.AddSwaggerGen();
 
 // Dependency Injection of services
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IJwtService, JwtService>(); // Mora postojati implementacija
+
 
 //Repositories
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
+builder.Services.AddScoped<IRepository<User>, Repository<User>>();
+builder.Services.AddScoped<IRepository<UserAuthProvider>, Repository<UserAuthProvider>>();
 
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>
@@ -37,9 +43,11 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    Console.WriteLine("Development environment");
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+Console.WriteLine("non Development environment");
 
 app.UseHttpsRedirection();
 
