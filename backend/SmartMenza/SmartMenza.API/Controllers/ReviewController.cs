@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SmartMenza.Business.Models.ResponseWrappers;
 using SmartMenza.Business.Models.Review;
 using SmartMenza.Business.Services.Review;
 
@@ -25,7 +24,7 @@ namespace SmartMenza.API.Controllers
             if (reviews == null)
                 return NotFound();
 
-            return Ok(reviews);
+            return Ok(new SuccessfulResponseBody<ReviewResponseDto>(reviews));
         }
 
         [HttpPost]
