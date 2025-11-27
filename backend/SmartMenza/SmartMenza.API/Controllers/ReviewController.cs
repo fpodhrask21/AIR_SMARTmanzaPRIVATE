@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SmartMenza.Business.Models.ResponseWrappers;
 using SmartMenza.Business.Models.Review;
 using SmartMenza.Business.Services.Review;
 
@@ -18,13 +17,14 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("{mealId}")]
-        public ActionResult<List<ReviewResponseDto>> GetReviews(int mealId)
+        public async Task<ActionResult<List<ReviewResponseDto>>> GetReviews(int mealId)
         {
-            var reviews = _reviewService.GetReviewsByMealIdAsync(mealId);
+            var reviews = await _reviewService.GetReviewsByMealIdAsync(mealId);
+
             if (reviews == null)
                 return NotFound();
 
-            return Ok(reviews);
+            return Ok(new SuccessfulResponseBody<ReviewResponseDto>(reviews));
         }
 
         [HttpPost]
@@ -49,8 +49,8 @@ namespace SmartMenza.API.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{idReview}/{idUser}")]
-        public async Task<ActionResult> DeleteReview([FromQuery] int mealId, [FromQuery] int userId)
+        [HttpDelete("{mealId}/{userId}")]
+        public async Task<ActionResult> DeleteReview(int mealId, int userId)
         {
             await _reviewService.DeleteReviewAsync(mealId, userId);
          
