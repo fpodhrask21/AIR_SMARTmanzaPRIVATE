@@ -11,8 +11,6 @@ public class User
     public string PasswordHash { get; set; } = string.Empty;
     public string LoginType { get; set; } = string.Empty; // "Email" ili "Google"
 
-    public string? GoogleId { get; set; }
-
     public int RoleId { get; set; }
     public Role Role { get; set; } = null!;
 
