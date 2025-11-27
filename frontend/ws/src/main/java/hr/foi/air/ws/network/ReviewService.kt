@@ -5,9 +5,10 @@ import hr.foi.air.ws.models.Review
 import retrofit2.Call
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Path
 
 interface ReviewService {
     //GET POST PUT DELETE
-    @GET("reviews")
-    fun getProducts(@Header("Authorization") authHeader: String): Call<SuccessfulResponseBody<Array<Review>>>
+    @GET("review/{mealId}")
+    fun getReviews(@Path("mealId") mealId: Int) : Call<SuccessfulResponseBody<Review>>
 }
