@@ -47,7 +47,11 @@ namespace SmartMenza.Business.Services
 
         public async Task<List<ReviewResponseDto>> GetReviewsByMealIdAsync(int mealId)
         {
-            var reviews = await _repository.GetAll().Where(x => x.MealId == mealId).ToListAsync();
+            var reviews = await _repository.GetAll()
+                .Where(x => x.MealId == mealId)
+                .Include(x => x.User)
+                .Include(x => x.Meal)
+                .ToListAsync();
     
             return _mapper.Map<List<ReviewResponseDto>>(reviews);
         }
