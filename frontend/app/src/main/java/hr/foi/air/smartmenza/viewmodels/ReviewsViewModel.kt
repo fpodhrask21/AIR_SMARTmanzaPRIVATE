@@ -15,11 +15,11 @@ class ReviewsViewModel : ViewModel() {
     val reviews: LiveData<List<Review>> = _reviews
 
     init {
-        loadReviews()
+
     }
 
-    private fun loadReviews() {
-        val reviewsRequestHandler = ReviewRequestHandler(1)
+    fun loadReviews(mealId: Int) {
+        val reviewsRequestHandler = ReviewRequestHandler(mealId)
 
         reviewsRequestHandler.sendRequest(object : ResponseListener<Review> {
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
@@ -33,5 +33,10 @@ class ReviewsViewModel : ViewModel() {
                 Log.e("Backend", "Backend error: ${response.message}")
             }
         })
+    }
+
+    fun createReview(review: Review) {
+        //val reviewRequestHandler = ReviewRequestHandler(review)
+        // TODO: implement POST request
     }
 }
