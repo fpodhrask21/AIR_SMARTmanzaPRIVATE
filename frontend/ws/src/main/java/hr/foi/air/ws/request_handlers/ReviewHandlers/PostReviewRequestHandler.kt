@@ -13,6 +13,6 @@ class PostReviewRequestHandler(
 
     override fun getServiceCall(): Call<SuccessfulResponseBody<Review>> {
         val service = NetworkService.reviewService
-        return service.postReview(body)
+        return service.createReview(body)
     }
 }

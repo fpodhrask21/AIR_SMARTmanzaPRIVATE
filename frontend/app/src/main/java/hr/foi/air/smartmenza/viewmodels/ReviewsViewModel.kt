@@ -11,6 +11,7 @@ import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.models.ReviewCreate
 import hr.foi.air.ws.request_handlers.ReviewHandlers.PostReviewRequestHandler
 import hr.foi.air.ws.request_handlers.ReviewHandlers.GetReviewRequestHandler
+import hr.foi.air.ws.request_handlers.ReviewHandlers.PutReviewRequestHandler
 
 class ReviewsViewModel : ViewModel() {
     private val _reviews = MutableLiveData<List<Review>>(emptyList())
@@ -37,6 +38,26 @@ class ReviewsViewModel : ViewModel() {
         val handler = PostReviewRequestHandler(body)
 
         handler.sendRequest(object : ResponseListener<Review> {
+            override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
+                Log.d("Backend", "Succesful response")
+                loadReviews(body.mealId)
+            }
+
+            override fun onErrorResponse(response: ErrorResponseBody) {
+                Log.d("Backend", "Error response")
+            }
+
+            override fun onNetworkFailure(t: Throwable) {
+                Log.d("Backend", "Network error response")
+            }
+        })
+    }
+
+    fun updateReview(mealId: Int, body: ReviewCreate) {
+        val handler = PutReviewRequestHandler(mealId, body)
+
+        handler.sendRequest(object : ResponseListener<Review> {
+
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
                 Log.d("Backend", "Succesful response")
                 loadReviews(body.mealId)

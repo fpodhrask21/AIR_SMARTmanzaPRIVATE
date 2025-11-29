@@ -5,9 +5,11 @@ import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.models.ReviewCreate
 import retrofit2.Call
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.PUT
 import retrofit2.http.Path
 
 interface ReviewService {
@@ -16,5 +18,11 @@ interface ReviewService {
     fun getReviews(@Path("mealId") mealId: Int): Call<SuccessfulResponseBody<Review>>
 
     @POST("review")
-    fun postReview(@Body body: ReviewCreate): Call<SuccessfulResponseBody<Review>>
+    fun createReview(@Body body: ReviewCreate): Call<SuccessfulResponseBody<Review>>
+
+    @PUT("review/{reviewId}")
+    fun updateReview(@Path("reviewId") reviewId: Int, @Body body: ReviewCreate): Call<SuccessfulResponseBody<Review>>
+
+    @DELETE("review/{mealId/{reviewId}")
+    fun deleteReview(@Path("mealId") mealId: Int, @Path("reviewId") reviewId: Int): Call<SuccessfulResponseBody<Review>>
 }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -34,6 +33,9 @@ fun ReviewsPage(
     val reviews by viewModel.reviews.observeAsState(emptyList())
 
     var inputMealId by remember { mutableStateOf("") }
+
+    var selectedReview by remember { mutableStateOf<Review?>(null) }
+
 
     // Fields for new review
     var userId by remember { mutableStateOf("") }
@@ -141,10 +143,83 @@ fun ReviewsPage(
             Text("Nema recenzija za ovo jelo.", modifier = Modifier.padding(8.dp))
         } else {
             reviews.forEach { review ->
-                ReviewCard(review = review)
+                ReviewCard(
+                    review = review,
+                    onEditClick = {
+                        selectedReview = review
+                    }
+                )
                 Spacer(Modifier.height(8.dp))
             }
         }
+
+
+        // -------------------------
+        // 3) EDIT REVIEW SECTION
+        // -------------------------
+
+        selectedReview?.let { reviewToEdit ->
+
+            var updateUserId by remember { mutableStateOf(reviewToEdit.userId.toString()) }
+            var updateMealId by remember { mutableStateOf(reviewToEdit.mealId.toString()) }
+            var updateComment by remember { mutableStateOf(reviewToEdit.comment.toString()) }
+            var updateRating by remember { mutableStateOf(reviewToEdit.rating.toString()) }
+
+            Text("Uredi recenziju", style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.height(8.dp))
+
+            OutlinedTextField(
+                value = updateUserId,
+                onValueChange = { updateUserId = it },
+                label = { Text("User ID") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = updateMealId,
+                onValueChange = { updateMealId = it },
+                label = { Text("Meal ID") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = updateComment,
+                onValueChange = { updateComment = it },
+                label = { Text("Komentar") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            OutlinedTextField(
+                value = updateRating,
+                onValueChange = { updateRating = it },
+                label = { Text("Rating (1-5)") },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(8.dp))
+
+            Button(
+                onClick = {
+                    val updated = ReviewCreate(
+                        userId = updateUserId.toIntOrNull() ?: 0,
+                        mealId = updateMealId.toIntOrNull() ?: 0,
+                        comment = updateComment,
+                        rating = updateRating.toIntOrNull() ?: 0
+                    )
+
+                    reviewToEdit.id?.let { id ->
+                        viewModel.updateReview(id, updated)
+                        selectedReview = null // zatvori formu nakon spremanja
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Spremi promjene")
+            }
+
+            Spacer(Modifier.height(24.dp))
+        }
+
     }
 }
 

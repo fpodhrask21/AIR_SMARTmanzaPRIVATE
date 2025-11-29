@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,24 +18,25 @@ import hr.foi.air.smartmenza.ui.theme.Typography
 import hr.foi.air.ws.models.Review
 
 @Composable
-fun ReviewCard(review: Review) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        shape = Shapes.medium
+fun ReviewCard(
+    review: Review,
+    onEditClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
     ) {
-        Column {
-            Text(
-                text = "Review ID: ${review.id}",
-                style = Typography.titleSmall,
-                color = Color.Gray
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(review.comment!!)
-            Spacer(modifier = Modifier.height(8.dp))
-            Row {
-                Text("Naziv jela: $${review.mealName}")
-                Text("Rating: ${review.rating}")
-            }
+        Text("ID: ${review.id}")
+        Text("User: ${review.userId}")
+        Text("Meal: ${review.mealId}")
+        Text("Rating: ${review.rating}")
+        Text("Komentar: ${review.comment}")
+
+        Spacer(Modifier.height(6.dp))
+
+        Button(onClick = onEditClick) {
+            Text("Uredi")
         }
     }
 }
