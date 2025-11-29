@@ -8,20 +8,18 @@ import hr.foi.air.core.network.ResponseListener
 import hr.foi.air.core.network.models.ErrorResponseBody
 import hr.foi.air.core.network.models.SuccessfulResponseBody
 import hr.foi.air.ws.models.Review
-import hr.foi.air.ws.request_handlers.ReviewRequestHandler
+import hr.foi.air.ws.models.ReviewCreate
+import hr.foi.air.ws.request_handlers.ReviewHandlers.PostReviewRequestHandler
+import hr.foi.air.ws.request_handlers.ReviewHandlers.GetReviewRequestHandler
 
 class ReviewsViewModel : ViewModel() {
     private val _reviews = MutableLiveData<List<Review>>(emptyList())
     val reviews: LiveData<List<Review>> = _reviews
 
-    init {
-
-    }
-
     fun loadReviews(mealId: Int) {
-        val reviewsRequestHandler = ReviewRequestHandler(mealId)
+        val handler = GetReviewRequestHandler(mealId)
 
-        reviewsRequestHandler.sendRequest(object : ResponseListener<Review> {
+        handler.sendRequest(object : ResponseListener<Review> {
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
                 _reviews.value = response.data.toList()
                 Log.d("Backend", "Reviews: ${_reviews.value}")
@@ -35,8 +33,22 @@ class ReviewsViewModel : ViewModel() {
         })
     }
 
-    fun createReview(review: Review) {
-        //val reviewRequestHandler = ReviewRequestHandler(review)
-        // TODO: implement POST request
+    fun createReview(body: ReviewCreate) {
+        val handler = PostReviewRequestHandler(body)
+
+        handler.sendRequest(object : ResponseListener<Review> {
+            override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
+                Log.d("Backend", "Succesful response")
+                loadReviews(body.mealId)
+            }
+
+            override fun onErrorResponse(response: ErrorResponseBody) {
+                Log.d("Backend", "Error response")
+            }
+
+            override fun onNetworkFailure(t: Throwable) {
+                Log.d("Backend", "Network error response")
+            }
+        })
     }
 }

@@ -25,6 +25,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.air.smartmenza.viewmodels.ReviewsViewModel
 import hr.foi.air.smartmenza.ui.theme.components.ReviewCard
 import hr.foi.air.ws.models.Review
+import hr.foi.air.ws.models.ReviewCreate
 
 @Composable
 fun ReviewsPage(
@@ -86,16 +87,11 @@ fun ReviewsPage(
 
         Button(
             onClick = {
-                val review = Review(
-                    id = 0,
+                val review = ReviewCreate(
                     userId = userId.toIntOrNull() ?: 0,
                     mealId = mealId.toIntOrNull() ?: 0,
                     comment = comment,
                     rating = rating.toIntOrNull() ?: 0,
-                    date = "",
-                    firstName = "",
-                    lastName = "",
-                    mealName = ""
                 )
                 viewModel.createReview(review)
             },

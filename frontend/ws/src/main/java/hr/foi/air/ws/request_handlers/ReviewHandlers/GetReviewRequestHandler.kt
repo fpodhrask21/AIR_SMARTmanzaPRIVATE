@@ -1,4 +1,4 @@
-package hr.foi.air.ws.request_handlers
+package hr.foi.air.ws.request_handlers.ReviewHandlers
 
 import com.google.gson.Gson
 import hr.foi.air.core.network.RequestHandler
@@ -11,7 +11,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class ReviewRequestHandler(private val mealId: Int) : RequestHandler<Review> {
+class GetReviewRequestHandler(private val mealId: Int) : RequestHandler<Review> {
     override fun sendRequest(responseListener: ResponseListener<Review>) {
         val service = NetworkService.reviewService
         val serviceCall = service.getReviews(mealId)
