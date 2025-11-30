@@ -23,6 +23,6 @@ interface ReviewService {
     @PUT("review/{reviewId}")
     fun updateReview(@Path("reviewId") reviewId: Int, @Body body: ReviewCreate): Call<SuccessfulResponseBody<Review>>
 
-    @DELETE("review/{mealId/{reviewId}")
-    fun deleteReview(@Path("mealId") mealId: Int, @Path("reviewId") reviewId: Int): Call<SuccessfulResponseBody<Review>>
+    @DELETE("review/{mealId}/{userId}")
+    fun deleteReview(@Path("mealId") mealId: Int, @Path("userId") userId: Int): Call<SuccessfulResponseBody<Any>>
 }

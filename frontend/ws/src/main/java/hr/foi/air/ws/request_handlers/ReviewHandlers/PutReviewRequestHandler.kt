@@ -1,6 +1,5 @@
 package hr.foi.air.ws.request_handlers.ReviewHandlers
 
-import hr.foi.air.core.network.RequestHandler
 import hr.foi.air.core.network.models.SuccessfulResponseBody
 import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.models.ReviewCreate

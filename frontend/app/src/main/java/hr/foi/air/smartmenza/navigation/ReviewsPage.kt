@@ -1,14 +1,21 @@
 package hr.foi.air.smartmenza.navigation
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -21,8 +28,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import hr.foi.air.smartmenza.viewmodels.ReviewsViewModel
 import hr.foi.air.smartmenza.ui.theme.components.ReviewCard
+import hr.foi.air.smartmenza.viewmodels.ReviewsViewModel
 import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.models.ReviewCreate
 
@@ -78,12 +85,25 @@ fun ReviewsPage(
             modifier = Modifier.fillMaxWidth()
         )
 
-        OutlinedTextField(
-            value = rating,
-            onValueChange = { rating = it },
-            label = { Text("Rating (1-5)") },
-            modifier = Modifier.fillMaxWidth()
-        )
+        // ⭐⭐⭐⭐⭐ RATING ZA NOVU RECENZIJU
+        Text("Ocjena:", style = MaterialTheme.typography.bodyMedium)
+
+        var ratingInt = rating.toIntOrNull() ?: 0
+
+        Row {
+            (1..5).forEach { star ->
+                Icon(
+                    imageVector = if (star <= ratingInt) Icons.Filled.Star else Icons.Filled.StarBorder,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clickable {
+                            rating = star.toString()
+                        }
+                        .padding(4.dp)
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -125,7 +145,7 @@ fun ReviewsPage(
             onClick = {
                 val id = inputMealId.toIntOrNull()
                 if (id != null) {
-                    viewModel.loadReviews(id)
+                    viewModel.getReviews(id)
                 }
             },
             modifier = Modifier.fillMaxWidth()
@@ -147,12 +167,14 @@ fun ReviewsPage(
                     review = review,
                     onEditClick = {
                         selectedReview = review
+                    },
+                    onDeleteClick = {
+                        viewModel.deleteReview(review.mealId, review.userId)
                     }
                 )
                 Spacer(Modifier.height(8.dp))
             }
         }
-
 
         // -------------------------
         // 3) EDIT REVIEW SECTION

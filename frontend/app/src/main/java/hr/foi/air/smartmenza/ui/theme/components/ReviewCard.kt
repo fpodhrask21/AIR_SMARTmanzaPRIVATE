@@ -20,7 +20,8 @@ import hr.foi.air.ws.models.Review
 @Composable
 fun ReviewCard(
     review: Review,
-    onEditClick: () -> Unit
+    onEditClick: () -> Unit,
+    onDeleteClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -35,8 +36,21 @@ fun ReviewCard(
 
         Spacer(Modifier.height(6.dp))
 
-        Button(onClick = onEditClick) {
+        Button(
+            onClick = onEditClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Text("Uredi")
+        }
+
+        Spacer(Modifier.height(4.dp))
+
+        Button(
+            onClick = onDeleteClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Obriši")
         }
     }
 }
+
