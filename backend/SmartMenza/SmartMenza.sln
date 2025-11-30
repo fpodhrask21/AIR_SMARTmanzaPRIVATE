@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartMenza.Business", "Smar
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartMenza.Data", "SmartMenza.Data\SmartMenza.Data.csproj", "{1D8DC0E5-B50F-4E35-8378-4987A2BA2EDB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IntegrationTests", "IntegrationTests\IntegrationTests.csproj", "{1E642BBD-24EC-41DB-A564-A02CD27ECF9D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{1D8DC0E5-B50F-4E35-8378-4987A2BA2EDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1D8DC0E5-B50F-4E35-8378-4987A2BA2EDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1D8DC0E5-B50F-4E35-8378-4987A2BA2EDB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E642BBD-24EC-41DB-A564-A02CD27ECF9D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E642BBD-24EC-41DB-A564-A02CD27ECF9D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E642BBD-24EC-41DB-A564-A02CD27ECF9D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E642BBD-24EC-41DB-A564-A02CD27ECF9D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,5 +1,6 @@
 package hr.foi.air.ws.request_handlers
 
+import android.util.Log
 import com.google.gson.Gson
 import hr.foi.air.core.network.RequestHandler
 import hr.foi.air.core.network.ResponseListener
@@ -21,8 +22,10 @@ abstract class TemplateRequestHandler<T> : RequestHandler<T> {
                 if (response.isSuccessful) {
                     responseListener.onSuccessfulResponse(response.body() as SuccessfulResponseBody<T>)
                 } else {
+                    val rawError = response.errorBody()?.string()
+                    Log.d("Backend_RAW", rawError ?: "no error body, check backend what's returning (you need to return an object)")
                     val errorResponse = Gson().fromJson(
-                        response.errorBody()?.string(),
+                        rawError,
                         ErrorResponseBody::class.java
                     )
                     responseListener.onErrorResponse(errorResponse)

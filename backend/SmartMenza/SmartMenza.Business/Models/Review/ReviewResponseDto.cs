@@ -14,7 +14,8 @@ namespace SmartMenza.Business.Models.Review
         public int Rating { get; set; }
 
         public int UserId { get; set; }
-        public string UserName { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string LastName { get; set; } = string.Empty;
 
         public int MealId { get; set; }
         public string MealName { get; set; } = string.Empty;
