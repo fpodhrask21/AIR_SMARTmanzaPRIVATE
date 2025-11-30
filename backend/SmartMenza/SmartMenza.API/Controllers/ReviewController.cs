@@ -60,5 +60,12 @@ namespace SmartMenza.API.Controllers
                 message = "Review deleted"
             });
         }
+
+        [HttpGet("{mealId}/average-rating")]
+        public async Task<ActionResult<double>> GetAverageRating(int mealId)
+        {
+            var averageRating = await _reviewService.GetAverageRatingForMealAsync(mealId);
+            return Ok(new SuccessfulResponseBody<double>(averageRating));
+        }
     }
 }

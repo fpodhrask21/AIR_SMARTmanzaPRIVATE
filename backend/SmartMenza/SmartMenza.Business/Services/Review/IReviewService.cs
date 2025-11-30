@@ -18,5 +18,7 @@ namespace SmartMenza.Business.Services.Review
         Task DeleteReviewAsync(int mealId, int userId);
 
         Task<List<ReviewResponseDto>> GetReviewsByMealIdAsync(int id);
+
+        Task<double> GetAverageRatingForMealAsync(int mealId);
     }
 }
