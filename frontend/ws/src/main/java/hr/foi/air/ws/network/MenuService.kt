@@ -14,7 +14,7 @@ interface MenuService {
     fun getDailyMenus(
         @Query("date") date: String,
         @Query("mealType") mealType: String
-    ): Call<SuccessfulResponseBody<Array<DailyMenu>>>
+    ): Call<SuccessfulResponseBody<DailyMenu>>
 
     @GET("api/menu/{id}")
     fun getMenuDetails(
