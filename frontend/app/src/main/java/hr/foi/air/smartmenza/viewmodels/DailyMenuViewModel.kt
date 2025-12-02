@@ -9,6 +9,7 @@ import hr.foi.air.ws.models.DailyMenu
 import hr.foi.air.ws.models.MenuDetails
 import hr.foi.air.ws.request_handlers.GetDailyMenusRequestHandler
 import hr.foi.air.ws.request_handlers.GetMenuDetailsRequestHandler
+import android.util.Log
 
 class DailyMenuViewModel : ViewModel() {
 
@@ -41,6 +42,7 @@ class DailyMenuViewModel : ViewModel() {
             }
 
             override fun onNetworkFailure(t: Throwable) {
+                Log.e("DailyMenu", "Network failure,", t)
                 isLoading.postValue(false)
                 errorMessage.postValue(
                     "Provjerite internetsku vezu i pokušajte ponovno."
