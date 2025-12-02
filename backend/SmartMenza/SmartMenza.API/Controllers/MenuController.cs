@@ -32,14 +32,17 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<MenuDetailsDto>> GetMenuDetails(int id)
+        public async Task<ActionResult> GetMenuDetails(int id)
         {
             var result = await _menuService.GetMenuDetailsAsync(id);
 
             if (result == null)
-                return NotFound();
+            {
+                return NotFound(new { message = "Meni nije pronađen." });
+            }
 
-            return Ok(result);
+            var response = new SuccessfulResponseBody<MenuDetailsDto>(new List<MenuDetailsDto> { result });
+            return Ok(response);
         }
     }
 }
