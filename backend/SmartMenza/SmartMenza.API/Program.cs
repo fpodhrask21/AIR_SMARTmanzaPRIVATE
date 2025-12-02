@@ -24,8 +24,7 @@ builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 
 //Repositories
-builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
-
+builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>
 {
