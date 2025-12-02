@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">SmartMenza</string>
+    <string name="title_activity_validation_test_page">ValidationTestPage</string>
 </resources>

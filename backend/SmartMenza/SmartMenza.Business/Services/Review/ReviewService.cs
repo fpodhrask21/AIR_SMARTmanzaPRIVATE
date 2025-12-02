@@ -52,7 +52,7 @@ namespace SmartMenza.Business.Services
                 .Include(x => x.User)
                 .Include(x => x.Meal)
                 .ToListAsync();
-    
+
             return _mapper.Map<List<ReviewResponseDto>>(reviews);
         }
 
@@ -83,6 +83,19 @@ namespace SmartMenza.Business.Services
             }
             _repository.Delete(review);
             await _repository.SaveAsync();
+        }
+
+        public async Task<double> GetAverageRatingForMealAsync(int mealId)
+        {
+            var reviews = await _repository.GetAll()
+                .Where(r => r.MealId == mealId)
+                .ToListAsync();
+            if (reviews.Count == 0)
+            {
+                return 0;
+            }
+            double averageRating = reviews.Average(r => r.Rating);
+            return averageRating;
         }
 
     }

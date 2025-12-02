@@ -15,6 +15,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import hr.foi.air.smartmenza.navigation.ReviewsPage
+import hr.foi.air.smartmenza.navigation.ValidationTestPage
 import hr.foi.air.smartmenza.ui.theme.SmartMenzaTheme
 import hr.foi.air.smartmenza.navigation.DailyMenuPage
 
@@ -49,6 +50,10 @@ class MainActivity : ComponentActivity() {
                         }
                         composable("reviews") {
                             ReviewsPage()
+                        }
+                        //napravio za 7. vjezbu za AIR
+                        composable("validacijaTest") {
+                            ValidationTestPage()
                         }
                     }
                 }

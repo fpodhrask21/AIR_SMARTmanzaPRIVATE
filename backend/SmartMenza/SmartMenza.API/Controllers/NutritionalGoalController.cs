@@ -25,7 +25,7 @@ namespace SmartMenza.API.Controllers
             var nutritionalGoals = await _nutritionalGoalService.GetAllNutritionalGoals();
 
             if (nutritionalGoals == null)
-                return NotFound();
+                return NotFound(new { message = "There are no nutritional goals"});
 
             return Ok(nutritionalGoals);
         }
@@ -37,7 +37,7 @@ namespace SmartMenza.API.Controllers
             var nutritionGoal = await _nutritionalGoalService.GetNutritionalGoalByUserIdAsync(userId);
             
             if (nutritionGoal == null)
-                return NotFound();
+                return NotFound(new { message = "There is no nutritional goal for given userId"});
 
             return Ok(nutritionGoal);
         }
@@ -49,7 +49,7 @@ namespace SmartMenza.API.Controllers
             var result = await _nutritionalGoalService.CreateNutritionalGoalAsync(nutritionalGoal);
 
             if (result == null)
-                return Conflict("Nutritional goal for this user already exists.");
+                return Conflict(new { message = "Nutritional goal for this user already exists." });
 
             return Ok(result);
         }
@@ -61,7 +61,7 @@ namespace SmartMenza.API.Controllers
             var result = await _nutritionalGoalService.UpdateNutritionalGoalAsync(nutritionalGoalId, nutritionalGoal);
 
             if (result == null)
-                return NotFound("Nutritional goal not found.");
+                return NotFound(new { message = "Nutritional goal not found." });
 
             return Ok(result);
         }
@@ -72,7 +72,7 @@ namespace SmartMenza.API.Controllers
         {
             await _nutritionalGoalService.DeleteNutritionalGoalAsync(userId);
 
-            return NoContent();
+            return Ok(new { message = "Nutritional goal successfuly delete."});
         }
     }
 }

@@ -22,7 +22,7 @@ namespace SmartMenza.API.Controllers
             var reviews = await _reviewService.GetReviewsByMealIdAsync(mealId);
 
             if (reviews == null)
-                return NotFound();
+                return NotFound(new { message = "There are no meal reviews for given mealId"});
 
             return Ok(new SuccessfulResponseBody<ReviewResponseDto>(reviews));
         }
@@ -33,7 +33,7 @@ namespace SmartMenza.API.Controllers
             var result = await _reviewService.CreateReviewAsync(review);
 
             if (result == null)
-                return Conflict("You have already reviewed this meal.");
+                return Conflict(new { message = "You have already reviewed this meal." });
 
             return Ok(result);
         }
@@ -44,7 +44,7 @@ namespace SmartMenza.API.Controllers
             var result = await _reviewService.UpdateReviewAsync(reviewId, review);
 
             if (result == null)
-                return NotFound("Review not found.");
+                return NotFound(new { message = "Review not found." });
 
             return Ok(result);
         }
@@ -53,8 +53,19 @@ namespace SmartMenza.API.Controllers
         public async Task<ActionResult> DeleteReview(int mealId, int userId)
         {
             await _reviewService.DeleteReviewAsync(mealId, userId);
-         
-            return NoContent();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Review deleted"
+            });
+        }
+
+        [HttpGet("{mealId}/average-rating")]
+        public async Task<ActionResult<double>> GetAverageRating(int mealId)
+        {
+            var averageRating = await _reviewService.GetAverageRatingForMealAsync(mealId);
+            return Ok(new SuccessfulResponseBody<double>(averageRating));
         }
     }
 }
