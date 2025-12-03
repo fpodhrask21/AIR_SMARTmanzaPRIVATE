@@ -186,6 +186,34 @@ namespace SmartMenza.Data.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "ReviewReports",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Reason = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ReporterUserId = table.Column<int>(type: "int", nullable: false),
+                    ReviewId = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ReviewReports", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ReviewReports_Reviews_ReviewId",
+                        column: x => x.ReviewId,
+                        principalTable: "Reviews",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_ReviewReports_Users_ReporterUserId",
+                        column: x => x.ReporterUserId,
+                        principalTable: "Users",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
             migrationBuilder.InsertData(
                 table: "Meals",
                 columns: new[] { "Id", "Category", "Description", "ImageUrl", "Name" },
@@ -228,10 +256,10 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "Email", "FirstName", "LastName", "LoginType", "PasswordHash", "RoleId" },
                 values: new object[,]
                 {
-                    { 1, "marko@menza.hr", "Marko", "Horvat", "Email", "$2a$11$7l6Gc/6ulNI5Hvv7i6oLBuLqvAp11ltBiIrxRSF70X0qXu1VVqpoK", 2 },
-                    { 2, "ivo@menza.hr", "Ivo", "Ivic", "Email", "$2a$11$ZYv6L6LUoGadmuMsHeBmG.ITSK6k/WWr.S6sY7nrJuXUb0tHHZTle", 2 },
-                    { 3, "ivan@student.hr", "Ivan", "Novak", "Email", "$2a$11$2SqCEzydOf0H1VNVhRKlAejlIK3AhqD17svSfBDIN8xQkrb3CHRHG", 1 },
-                    { 4, "petra@student.hr", "Petra", "Tomić", "Google", "$2a$11$DmVtYmMYks/oZD5XibJDQuidenUHcK/PqGEse2fpBvymWj9WTgNbS", 1 }
+                    { 1, "marko@menza.hr", "Marko", "Horvat", "Email", "$2a$11$ufgFoNbyUq41AJUXxCPMremDYHDb0zeeUn849a.9..SgbNAA8EqbK", 2 },
+                    { 2, "ivo@menza.hr", "Ivo", "Ivic", "Email", "$2a$11$.KZLa0My9CPoD7EoBHgTbud.sBaDMdzBXmysQScEX6wJ1zbv4OylO", 2 },
+                    { 3, "ivan@student.hr", "Ivan", "Novak", "Email", "$2a$11$/80IRwN/j5ughXNW84BCAuUMfgmVZxAH8Myif5wIg0Kpi.VWw9Ti6", 1 },
+                    { 4, "petra@student.hr", "Petra", "Tomić", "Google", "$2a$11$iRDbNg0UM3AiKaG690n8deqItRJKk85vRq5Its/OEn0XJTMDUjExS", 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -287,6 +315,11 @@ namespace SmartMenza.Data.Migrations
                     { 11, 6, 4 }
                 });
 
+            migrationBuilder.InsertData(
+                table: "ReviewReports",
+                columns: new[] { "Id", "CreatedAt", "Reason", "ReporterUserId", "ReviewId" },
+                values: new object[] { 1, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local), "Uvredljiv komentar", 3, 4 });
+
             migrationBuilder.CreateIndex(
                 name: "IX_MenuMeals_MealId",
                 table: "MenuMeals",
@@ -312,6 +345,16 @@ namespace SmartMenza.Data.Migrations
                 name: "IX_NutritionGoals_UserId",
                 table: "NutritionGoals",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReviewReports_ReporterUserId",
+                table: "ReviewReports",
+                column: "ReporterUserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ReviewReports_ReviewId",
+                table: "ReviewReports",
+                column: "ReviewId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Reviews_MealId",
@@ -348,10 +391,13 @@ namespace SmartMenza.Data.Migrations
                 name: "NutritionGoals");
 
             migrationBuilder.DropTable(
-                name: "Reviews");
+                name: "ReviewReports");
 
             migrationBuilder.DropTable(
                 name: "Menus");
+
+            migrationBuilder.DropTable(
+                name: "Reviews");
 
             migrationBuilder.DropTable(
                 name: "Meals");

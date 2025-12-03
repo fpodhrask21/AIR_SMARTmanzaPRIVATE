@@ -124,6 +124,19 @@ namespace SmartMenza.Data.Static
                 new Review { Id = 7, UserId = 2, MealId = 3, Rating = 5, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-6) },
                 new Review { Id = 8, UserId = 1, MealId = 6, Rating = 3, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-7) }
             );
+
+            // ========= REVIEW REPORTS =========
+            modelBuilder.Entity<ReviewReport>().HasData(
+                new ReviewReport
+                {
+                    Id = 1,
+                    ReporterUserId = 3,
+                    ReviewId = 4,
+                    Reason = "Uvredljiv komentar",
+                    CreatedAt = DateTime.Today
+                }
+            );
+
         }
     }
 }

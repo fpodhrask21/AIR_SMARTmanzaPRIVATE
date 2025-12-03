@@ -24,6 +24,8 @@ namespace SmartMenza.Data
         public DbSet<Review> Reviews { get; set; }
         public DbSet<MenuMeal> MenuMeals { get; set; } //treba ili ne treba?
         public DbSet<Role> Roles { get; set; }
+        public DbSet<ReviewReport> ReviewReports { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

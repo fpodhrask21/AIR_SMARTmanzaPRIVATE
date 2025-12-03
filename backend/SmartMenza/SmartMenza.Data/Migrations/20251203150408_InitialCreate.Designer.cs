@@ -12,7 +12,7 @@ using SmartMenza.Data;
 namespace SmartMenza.Data.Migrations
 {
     [DbContext(typeof(SmartMenzaContext))]
-    [Migration("20251203145551_InitialCreate")]
+    [Migration("20251203150408_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -502,6 +502,47 @@ namespace SmartMenza.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ReporterUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReviewId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReporterUserId");
+
+                    b.HasIndex("ReviewId");
+
+                    b.ToTable("ReviewReports", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local),
+                            Reason = "Uvredljiv komentar",
+                            ReporterUserId = 3,
+                            ReviewId = 4
+                        });
+                });
+
             modelBuilder.Entity("SmartMenza.Data.Entities.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -585,7 +626,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Marko",
                             LastName = "Horvat",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$7l6Gc/6ulNI5Hvv7i6oLBuLqvAp11ltBiIrxRSF70X0qXu1VVqpoK",
+                            PasswordHash = "$2a$11$ufgFoNbyUq41AJUXxCPMremDYHDb0zeeUn849a.9..SgbNAA8EqbK",
                             RoleId = 2
                         },
                         new
@@ -595,7 +636,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Ivo",
                             LastName = "Ivic",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$ZYv6L6LUoGadmuMsHeBmG.ITSK6k/WWr.S6sY7nrJuXUb0tHHZTle",
+                            PasswordHash = "$2a$11$.KZLa0My9CPoD7EoBHgTbud.sBaDMdzBXmysQScEX6wJ1zbv4OylO",
                             RoleId = 2
                         },
                         new
@@ -605,7 +646,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Ivan",
                             LastName = "Novak",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$2SqCEzydOf0H1VNVhRKlAejlIK3AhqD17svSfBDIN8xQkrb3CHRHG",
+                            PasswordHash = "$2a$11$/80IRwN/j5ughXNW84BCAuUMfgmVZxAH8Myif5wIg0Kpi.VWw9Ti6",
                             RoleId = 1
                         },
                         new
@@ -615,7 +656,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Petra",
                             LastName = "Tomić",
                             LoginType = "Google",
-                            PasswordHash = "$2a$11$DmVtYmMYks/oZD5XibJDQuidenUHcK/PqGEse2fpBvymWj9WTgNbS",
+                            PasswordHash = "$2a$11$iRDbNg0UM3AiKaG690n8deqItRJKk85vRq5Its/OEn0XJTMDUjExS",
                             RoleId = 1
                         });
                 });
@@ -689,6 +730,25 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("Meal");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
+                {
+                    b.HasOne("User", "ReporterUser")
+                        .WithMany()
+                        .HasForeignKey("ReporterUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SmartMenza.Data.Entities.Review", "Review")
+                        .WithMany()
+                        .HasForeignKey("ReviewId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ReporterUser");
+
+                    b.Navigation("Review");
                 });
 
             modelBuilder.Entity("User", b =>
