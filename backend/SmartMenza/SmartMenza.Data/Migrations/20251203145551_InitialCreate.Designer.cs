@@ -12,7 +12,7 @@ using SmartMenza.Data;
 namespace SmartMenza.Data.Migrations
 {
     [DbContext(typeof(SmartMenzaContext))]
-    [Migration("20251117191431_InitialCreate")]
+    [Migration("20251203145551_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -145,29 +145,29 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatorId = 1,
-                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Doručak"
+                            CreatorId = 2,
+                            Date = new DateTime(2025, 12, 4, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera"
                         },
                         new
                         {
                             Id = 2,
                             CreatorId = 1,
-                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak"
                         },
                         new
                         {
                             Id = 3,
                             CreatorId = 2,
-                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera"
                         },
                         new
                         {
                             Id = 4,
                             CreatorId = 2,
-                            Date = new DateTime(2025, 11, 18, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 4, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak"
                         });
                 });
@@ -432,7 +432,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2025, 11, 15, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 1, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 1,
                             Rating = 5,
                             UserId = 1
@@ -441,7 +441,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2025, 11, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 2, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 2,
                             Rating = 4,
                             UserId = 2
@@ -450,7 +450,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2025, 11, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 3,
                             Rating = 5,
                             UserId = 1
@@ -458,11 +458,47 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 4,
-                            Comment = "Čokoladni kolač je savršen! 🍰",
-                            Date = new DateTime(2025, 11, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            Comment = "Čokoladni kolač je savršen!",
+                            Date = new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 6,
+                            Rating = 2,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Comment = "Odličan pileći odrezak, very juicy!",
+                            Date = new DateTime(2025, 11, 29, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 1,
+                            Rating = 3,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Comment = "Dobar rižoto, moglo bi biti više sira.",
+                            Date = new DateTime(2025, 11, 28, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 2,
+                            Rating = 1,
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Comment = "Najbolji gulaš u menzi!",
+                            Date = new DateTime(2025, 11, 27, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 3,
                             Rating = 5,
                             UserId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Comment = "Čokoladni kolač je savršen!",
+                            Date = new DateTime(2025, 11, 26, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 6,
+                            Rating = 3,
+                            UserId = 1
                         });
                 });
 
@@ -545,41 +581,41 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Email = "marko.horvat@menza.hr",
+                            Email = "marko@menza.hr",
                             FirstName = "Marko",
                             LastName = "Horvat",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$ENRFhlT4SUYChvsPPJHy4.O1uJgMatwYRz9J2HUimApbmZvLyaZXS",
+                            PasswordHash = "$2a$11$7l6Gc/6ulNI5Hvv7i6oLBuLqvAp11ltBiIrxRSF70X0qXu1VVqpoK",
                             RoleId = 2
                         },
                         new
                         {
                             Id = 2,
-                            Email = "ana.kovac@menza.hr",
-                            FirstName = "Ana",
-                            LastName = "Kovač",
+                            Email = "ivo@menza.hr",
+                            FirstName = "Ivo",
+                            LastName = "Ivic",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$kflBLPiVvUGOe2O6MUjNEe7SCPvVo/f8MQTIe9rcAX4WPRpqp4rxm",
+                            PasswordHash = "$2a$11$ZYv6L6LUoGadmuMsHeBmG.ITSK6k/WWr.S6sY7nrJuXUb0tHHZTle",
                             RoleId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Email = "ivan.novak@student.hr",
+                            Email = "ivan@student.hr",
                             FirstName = "Ivan",
                             LastName = "Novak",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$67WBdZ2F1oBeS.PLHOjaZOutjQJfFQm/1rLQDqet3QdqLx20dKYvC",
+                            PasswordHash = "$2a$11$2SqCEzydOf0H1VNVhRKlAejlIK3AhqD17svSfBDIN8xQkrb3CHRHG",
                             RoleId = 1
                         },
                         new
                         {
                             Id = 4,
-                            Email = "petra.tomic@student.hr",
+                            Email = "petra@student.hr",
                             FirstName = "Petra",
                             LastName = "Tomić",
                             LoginType = "Google",
-                            PasswordHash = "$2a$11$gKQd/ZKwHqQ88uFoPlqQ3OSCmpC.O077ZjulddnushYrYI1XB/9m6",
+                            PasswordHash = "$2a$11$DmVtYmMYks/oZD5XibJDQuidenUHcK/PqGEse2fpBvymWj9WTgNbS",
                             RoleId = 1
                         });
                 });
