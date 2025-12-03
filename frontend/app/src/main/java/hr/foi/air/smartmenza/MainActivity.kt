@@ -22,35 +22,38 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             SmartMenzaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
                 val navController = rememberNavController()
-                    NavHost(navController, startDestination = "reviews") {
-                        //dodavanje stranica za navigaciju
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    NavHost(
+                        navController = navController,
+                        startDestination = "reviews",
+                        modifier = Modifier.padding(innerPadding)
+                    ) {
                         composable("entry") {
-                            //EntryScreen(navController) //napraviti entryscreen
+                            //EntryScreen(navController)
                         }
 
                         composable("register") {
-                            //RegisterScreen(navController) //napraviti register screen
+                            //RegisterScreen(navController)
                         }
 
                         composable("login") {
-                            //LoginScreen(navController) //napraviti login screen
+                            //LoginScreen(navController)
                         }
 
                         composable("home") {
-                            //HomeScreen(navController) //napraviti home screen
+                            //HomeScreen(navController)
                         }
+
                         composable("reviews") {
                             ReviewsPage()
                         }
-                        //napravio za 7. vjezbu za AIR
+
                         composable("validacijaTest") {
                             ValidationTestPage()
                         }
@@ -58,21 +61,5 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SmartMenzaTheme {
-        Greeting("Android")
     }
 }
