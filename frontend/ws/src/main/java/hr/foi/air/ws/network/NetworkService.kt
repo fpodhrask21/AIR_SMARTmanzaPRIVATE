@@ -6,7 +6,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object NetworkService {
-    private const val BASE_URL = "http://10.0.2.2:52041/api/"
+    private const val BASE_URL = "http://10.0.2.2:7217/api/"
 
     private var instance: Retrofit = Retrofit.Builder()
         .baseUrl(BASE_URL)
