@@ -24,19 +24,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.air.smartmenza.viewmodels.DailyMenuViewModel
+import hr.foi.air.smartmenza.ui.theme.components.MenuCard
+import hr.foi.air.smartmenza.ui.theme.components.MealCard
 import hr.foi.air.ws.models.DailyMenu
-import hr.foi.air.ws.models.MealInMenu
 import hr.foi.air.ws.models.MenuDetails
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
-/* ---------- pomoćna ekstenzija za pretvorbu datuma u string za API ---------- */
 
 private fun LocalDate.toApiString(): String = this.toString() // "yyyy-MM-dd"
-
-/* -------------------------------- Glavni ekran -------------------------------- */
 
 @Composable
 fun DailyMenuPage(
@@ -221,80 +219,15 @@ private fun DailyMenuList(
     ) {
         items(menus) { menu ->
             val isExpanded = selectedDetails?.id == menu.id
+            val meals = if (isExpanded) selectedDetails?.meals else null
 
             MenuCard(
                 menu = menu,
-                details = if (isExpanded) selectedDetails else null,
-                onClick = { onMenuClick(menu) }
+                isExpanded = isExpanded,
+                meals = meals,
+                onHeaderClick = { onMenuClick(menu) }
             )
-
-            Spacer(Modifier.height(8.dp))
         }
-    }
-}
-
-/* -------------------------- Kartica pojedinog menija -------------------------- */
-
-@Composable
-private fun MenuCard(
-    menu: DailyMenu,
-    details: MenuDetails?,
-    onClick: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() }
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = menu.name ?: "Meni",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(Modifier.height(4.dp))
-
-            Text(
-                text = menu.summary ?: "",
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            if (details != null) {
-                Spacer(Modifier.height(8.dp))
-                Divider()
-                Spacer(Modifier.height(8.dp))
-
-                details.meals?.forEach { meal ->
-                    MealInMenuRow(meal)
-                    Spacer(Modifier.height(4.dp))
-                }
-            }
-        }
-    }
-}
-
-/* -------------------------- Redak za pojedino jelo -------------------------- */
-
-@Composable
-private fun MealInMenuRow(meal: MealInMenu) {
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Text(
-            text = meal.name ?: "",
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold
-        )
-        Spacer(Modifier.height(2.dp))
-        Text(
-            text = "${meal.calories ?: 0} kcal | Proteini: ${meal.proteins ?: 0} g",
-            style = MaterialTheme.typography.bodySmall
-        )
-        Text(
-            text = "Ocjena: ${meal.averageRating ?: 0.0} (${meal.reviewCount ?: 0})",
-            style = MaterialTheme.typography.bodySmall
-        )
     }
 }
 
