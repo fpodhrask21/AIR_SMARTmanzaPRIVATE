@@ -67,5 +67,19 @@ namespace SmartMenza.API.Controllers
             var averageRating = await _reviewService.GetAverageRatingForMealAsync(mealId);
             return Ok(new SuccessfulResponseBody<double>(averageRating));
         }
+
+        [HttpGet("{mealId}/{sortId}")]
+        public async Task<ActionResult<List<ReviewResponseDto>>> GetSortedReviews(int mealId, int sortId)
+        {
+            var reviews = await _reviewService.GetReviewsByMealIdSortIdAsync(mealId, sortId);
+
+            if (reviews == null)
+                return NotFound(new { message = "There are no meal reviews for given mealId"});
+
+
+
+            return Ok(new SuccessfulResponseBody<ReviewResponseDto>(reviews));
+
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using SmartMenza.Business.Models.Review;
+using SmartMenza.Data.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,5 +21,7 @@ namespace SmartMenza.Business.Services.Review
         Task<List<ReviewResponseDto>> GetReviewsByMealIdAsync(int id);
 
         Task<double> GetAverageRatingForMealAsync(int mealId);
+
+        Task<List<ReviewResponseDto>> GetReviewsByMealIdSortIdAsync(int mealId, int sortId);
     }
 }

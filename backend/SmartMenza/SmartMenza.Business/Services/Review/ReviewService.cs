@@ -14,7 +14,7 @@ namespace SmartMenza.Business.Services
     {
         private readonly IRepository<Data.Entities.Review> _repository;
         private readonly IMapper _mapper;
-            
+
         public ReviewService(IRepository<Data.Entities.Review> repository, IMapper mapper)
         {
             _repository = repository;
@@ -98,5 +98,26 @@ namespace SmartMenza.Business.Services
             return averageRating;
         }
 
+        public async Task<List<ReviewResponseDto>> GetReviewsByMealIdSortIdAsync(int mealId, int sortId)
+        {
+            var reviewsQuery = _repository.GetAll()
+                .Where(x => x.MealId == mealId)
+                .Include(x => x.User)
+                .Include(x => x.Meal);
+
+            IQueryable<Data.Entities.Review> sortedQuery = sortId switch
+            {
+                1 => reviewsQuery.OrderByDescending(r => r.Date),
+                2 => reviewsQuery.OrderBy(r => r.Date),
+                3 => reviewsQuery.OrderByDescending(r => r.Rating),
+                4 => reviewsQuery.OrderBy(r => r.Rating),
+                _ => reviewsQuery
+            }; //dokumentirati
+
+            var reviews = await sortedQuery.ToListAsync();
+
+            return _mapper.Map<List<ReviewResponseDto>>(reviews);
+
+        }
     }
 }
