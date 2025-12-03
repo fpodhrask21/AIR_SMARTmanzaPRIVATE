@@ -26,10 +26,6 @@ class MainActivity : ComponentActivity() {
         setContent {
             SmartMenzaTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
                 val navController = rememberNavController()
                     NavHost(navController, startDestination = "home") {
                         //dodavanje stranica za navigaciju
@@ -59,21 +55,5 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SmartMenzaTheme {
-        Greeting("Android")
     }
 }
