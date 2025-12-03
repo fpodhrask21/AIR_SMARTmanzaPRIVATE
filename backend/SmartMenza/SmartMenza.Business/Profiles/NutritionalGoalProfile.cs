@@ -1,4 +1,6 @@
 ﻿using AutoMapper;
+using SmartMenza.Business.Models;
+using SmartMenza.Data.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +11,10 @@ namespace SmartMenza.Business.Profiles
 {
     public class NutritionalGoalProfile : Profile
     {
-        public NutritionalGoalProfile() { }
+        public NutritionalGoalProfile() 
+        {
+            CreateMap<NutritionalGoalDto, NutritionGoal>();
+            CreateMap<NutritionGoal, NutritionalGoalDto>();
+        }
     }
 }

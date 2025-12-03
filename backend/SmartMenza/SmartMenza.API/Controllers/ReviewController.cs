@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SmartMenza.Business.Models.ResponseWrappers;
 using SmartMenza.Business.Models.Review;
 using SmartMenza.Business.Services.Review;
 
@@ -18,13 +17,14 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("{mealId}")]
-        public ActionResult<List<ReviewResponseDto>> GetReviews(int mealId)
+        public async Task<ActionResult<List<ReviewResponseDto>>> GetReviews(int mealId)
         {
-            var reviews = _reviewService.GetReviewsByMealIdAsync(mealId);
-            if (reviews == null)
-                return NotFound();
+            var reviews = await _reviewService.GetReviewsByMealIdAsync(mealId);
 
-            return Ok(reviews);
+            if (reviews == null)
+                return NotFound(new { message = "There are no meal reviews for given mealId"});
+
+            return Ok(new SuccessfulResponseBody<ReviewResponseDto>(reviews));
         }
 
         [HttpPost]
@@ -33,7 +33,7 @@ namespace SmartMenza.API.Controllers
             var result = await _reviewService.CreateReviewAsync(review);
 
             if (result == null)
-                return Conflict("You have already reviewed this meal.");
+                return Conflict(new { message = "You have already reviewed this meal." });
 
             return Ok(result);
         }
@@ -44,17 +44,28 @@ namespace SmartMenza.API.Controllers
             var result = await _reviewService.UpdateReviewAsync(reviewId, review);
 
             if (result == null)
-                return NotFound("Review not found.");
+                return NotFound(new { message = "Review not found." });
 
             return Ok(result);
         }
 
-        [HttpDelete("{idReview}/{idUser}")]
-        public async Task<ActionResult> DeleteReview([FromQuery] int mealId, [FromQuery] int userId)
+        [HttpDelete("{mealId}/{userId}")]
+        public async Task<ActionResult> DeleteReview(int mealId, int userId)
         {
             await _reviewService.DeleteReviewAsync(mealId, userId);
-         
-            return NoContent();
+
+            return Ok(new
+            {
+                success = true,
+                message = "Review deleted"
+            });
+        }
+
+        [HttpGet("{mealId}/average-rating")]
+        public async Task<ActionResult<double>> GetAverageRating(int mealId)
+        {
+            var averageRating = await _reviewService.GetAverageRatingForMealAsync(mealId);
+            return Ok(new SuccessfulResponseBody<double>(averageRating));
         }
     }
 }
