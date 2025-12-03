@@ -10,13 +10,13 @@ import retrofit2.http.Query
 
 interface MenuService {
 
-    @GET("api/menu/daily")
+    @GET("Menu/daily")
     fun getDailyMenus(
         @Query("date") date: String,
         @Query("mealType") mealType: String
-    ): Call<SuccessfulResponseBody<Array<DailyMenu>>>
+    ): Call<SuccessfulResponseBody<DailyMenu>>
 
-    @GET("api/menu/{id}")
+    @GET("Menu/{id}")
     fun getMenuDetails(
         @Path("id") menuId: Int
     ): Call<SuccessfulResponseBody<MenuDetails>>

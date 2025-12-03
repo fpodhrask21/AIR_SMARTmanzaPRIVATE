@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 import hr.foi.air.smartmenza.navigation.ReviewsPage
 import hr.foi.air.smartmenza.navigation.ValidationTestPage
 import hr.foi.air.smartmenza.ui.theme.SmartMenzaTheme
+import hr.foi.air.smartmenza.navigation.DailyMenuPage
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +31,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     )
                 val navController = rememberNavController()
-                    NavHost(navController, startDestination = "reviews") {
+                    NavHost(navController, startDestination = "home") {
                         //dodavanje stranica za navigaciju
                         composable("entry") {
                             //EntryScreen(navController) //napraviti entryscreen
@@ -45,7 +46,7 @@ class MainActivity : ComponentActivity() {
                         }
 
                         composable("home") {
-                            //HomeScreen(navController) //napraviti home screen
+                            DailyMenuPage()
                         }
                         composable("reviews") {
                             ReviewsPage()
