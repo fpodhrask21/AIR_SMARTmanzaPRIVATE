@@ -15,6 +15,5 @@ object NetworkService {
             HttpLoggingInterceptor.Level.BODY)).build())
         .build()
 
-    val authService: AuthenticationService = instance.create(AuthenticationService::class.java)
     val reviewService: ReviewService = instance.create(ReviewService::class.java)
 }

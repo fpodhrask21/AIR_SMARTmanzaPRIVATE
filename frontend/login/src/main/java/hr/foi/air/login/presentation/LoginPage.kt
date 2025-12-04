@@ -1,4 +1,4 @@
-package hr.foi.air.login
+package hr.foi.air.login.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -15,12 +15,20 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import hr.foi.air.login.LoginModule
+import hr.foi.air.login.R
 
 @Composable
-fun LoginScreen() {
+fun LoginPage(
+    viewModel: LoginViewModel = viewModel(
+        factory = LoginViewModel.Factory(LoginModule.authRepository)
+    )
+) {
+    val state by viewModel.state.collectAsState()
+
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var rememberMe by remember { mutableStateOf(false) }
@@ -33,6 +41,7 @@ fun LoginScreen() {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+
         Text(
             text = "Pozdrav, dobrodošao!",
             fontSize = 24.sp,
@@ -45,7 +54,6 @@ fun LoginScreen() {
             value = email,
             onValueChange = { email = it },
             label = { Text("E-mail Adresa") },
-            placeholder = { Text("Tvoj e-mail") },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(8.dp)
         )
@@ -56,15 +64,15 @@ fun LoginScreen() {
             value = password,
             onValueChange = { password = it },
             label = { Text("Lozinka") },
-            placeholder = { Text("Tvoja lozinka") },
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(8.dp),
             visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
-                val image = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-                val description = if (passwordVisible) "Sakrij lozinku" else "Prikaži lozinku"
                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                    Icon(imageVector = image, contentDescription = description)
+                    Icon(
+                        imageVector = if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff,
+                        contentDescription = null
+                    )
                 }
             }
         )
@@ -80,73 +88,45 @@ fun LoginScreen() {
                 Checkbox(checked = rememberMe, onCheckedChange = { rememberMe = it })
                 Text("Zapamti me")
             }
-            TextButton(onClick = { /*TODO*/ }) {
-                Text("Zaboravljena lozinka?",
-                    color = Color.Black)
+            TextButton(onClick = { /* TODO forgot password */ }) {
+                Text("Zaboravljena lozinka?", color = Color.Black)
             }
         }
 
         Spacer(modifier = Modifier.height(32.dp))
 
         Button(
-            onClick = { /* TODO: Login logika */ },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp),
+            onClick = { viewModel.login(email, password) },
+            modifier = Modifier.fillMaxWidth().height(50.dp),
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Black,
                 contentColor = Color.White
             )
         ) {
-            Text("Prijavi se", fontSize = 16.sp)
+            if (state is LoginUiState.Loading) {
+                CircularProgressIndicator(color = Color.White)
+            } else {
+                Text("Prijavi se", fontSize = 16.sp)
+            }
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
-
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            HorizontalDivider(modifier = Modifier.weight(1f))
-            Text("ili nastavi sa", modifier = Modifier.padding(horizontal = 8.dp), color = Color.Gray)
-            HorizontalDivider(modifier = Modifier.weight(1f))
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        OutlinedButton(
-            onClick = { /* TODO: Google Logika*/ },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp),
-            shape = RoundedCornerShape(8.dp)
-        ) {
-            Image(painter = painterResource(id = R.drawable.google_icon),
-                contentDescription = "Google Logo",
-                modifier = Modifier.size(32.dp)
-                    .padding(end = 8.dp)
-
+        if (state is LoginUiState.Error) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                text = (state as LoginUiState.Error).message,
+                color = Color.Red,
+                fontSize = 14.sp
             )
-            Text("Google", fontSize = 16.sp)
         }
 
         Spacer(modifier = Modifier.weight(1f))
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Nemaš račun?",
-                fontSize = 16.sp)
-            TextButton(onClick = { /*TODO: Navigate to Register*/ }) {
-                Text("Registriraj se",
-                    fontSize = 16.sp)
+            Text("Nemaš račun?", fontSize = 16.sp)
+            TextButton(onClick = { /* TODO register */ }) {
+                Text("Registriraj se", fontSize = 16.sp)
             }
         }
-        Spacer(modifier = Modifier.height(16.dp))
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun DefaultPreview() {
-    LoginScreen()
 }
