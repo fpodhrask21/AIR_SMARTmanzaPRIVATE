@@ -91,5 +91,16 @@ namespace SmartMenza.Business.Services
 
             return dto;
         }
+        public async Task<List<DailyMenuListDto>> GetAllMenusAsync()
+        {
+            var menus = await _context.Menus
+                .OrderBy(m => m.Id)
+                .ToListAsync();
+
+            var dtoList = _mapper.Map<List<DailyMenuListDto>>(menus);
+
+            return dtoList;
+        }
+
     }
 }

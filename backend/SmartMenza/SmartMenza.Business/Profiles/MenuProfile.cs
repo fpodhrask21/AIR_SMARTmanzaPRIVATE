@@ -13,17 +13,6 @@ namespace SmartMenza.Business.Profiles
     {
         public MenuProfile()
         {
-            CreateMap<Menu, DailyMenuListDto>()
-                .ForMember(dest => dest.Summary,
-                    opt => opt.MapFrom(src =>
-                        string.Join(", ",
-                            src.MenuMeals.Select(mm =>
-                                mm.Meal.Name))));
-
-            CreateMap<Menu, MenuDetailsDto>()
-                .ForMember(dest => dest.Meals,
-                    opt => opt.MapFrom(src => src.MenuMeals));
-
             CreateMap<MenuMeal, MealInMenuDto>()
                 .ForMember(dest => dest.Id,
                     opt => opt.MapFrom(src => src.Meal.Id))

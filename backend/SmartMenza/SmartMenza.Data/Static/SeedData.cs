@@ -80,14 +80,23 @@ namespace SmartMenza.Data.Static
             );
 
             // ========= MENUS =========
+            modelBuilder.Entity<Menu>().HasData(
+                new Menu { Id = 1, CreatorId = 2 },
+                new Menu { Id = 2, CreatorId = 1 },
+                new Menu { Id = 3, CreatorId = 2 },
+                new Menu { Id = 4, CreatorId = 2 }
+            );
+
+            // ========= DAILY MENUS =========
             var today = DateTime.Today;
 
-            modelBuilder.Entity<Menu>().HasData(
-                new Menu { Id = 1, Date = today.AddDays(1), MealType = "Večera", CreatorId = 2 },
-                new Menu { Id = 2, Date = today, MealType = "Ručak", CreatorId = 1 },
-                new Menu { Id = 3, Date = today, MealType = "Večera", CreatorId = 2 },
-                new Menu { Id = 4, Date = today.AddDays(1), MealType = "Ručak", CreatorId = 2 }
+            modelBuilder.Entity<DailyMenu>().HasData(
+                new DailyMenu { Id = 1, Date = today, MealType = "Ručak", MenuId = 2 },
+                new DailyMenu { Id = 2, Date = today, MealType = "Večera", MenuId = 3 },
+                new DailyMenu { Id = 3, Date = today.AddDays(1), MealType = "Večera", MenuId = 1 },
+                new DailyMenu { Id = 4, Date = today.AddDays(1), MealType = "Ručak", MenuId = 4 }
             );
+
 
             // ========= MENU MEALS =========
             modelBuilder.Entity<MenuMeal>().HasData(
