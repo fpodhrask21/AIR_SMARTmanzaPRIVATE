@@ -1,7 +1,11 @@
 package hr.foi.air.smartmenza.navigation
 
+import android.R
+import android.graphics.Color
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
@@ -19,6 +23,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,7 +38,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
-
 
 private fun LocalDate.toApiString(): String = this.toString() // "yyyy-MM-dd"
 
@@ -57,8 +62,11 @@ fun DailyMenuPage(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
     ) {
+        Title()
+
+        Spacer(Modifier.height(16.dp))
+
         DateSelector(
             selectedDate = selectedDate,
             onDateChange = { selectedDate = it }
@@ -106,6 +114,21 @@ fun DailyMenuPage(
 }
 
 /* ------------------------- Navigacija po datumima ------------------------- */
+@Composable
+private fun Title() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(color = androidx.compose.ui.graphics.Color.LightGray, shape = RectangleShape),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.Top
+    ) {
+        Text(
+            "Jelovnik",
+            style = MaterialTheme.typography.headlineLarge)
+    }
+}
+
 
 @Composable
 private fun DateSelector(
@@ -129,13 +152,15 @@ private fun DateSelector(
     }
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(all = 24.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             text = "<",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.clickable {
                 onDateChange(selectedDate.minusDays(1))
             }
@@ -145,20 +170,20 @@ private fun DateSelector(
             val parts = label.split("\n")
             Text(
                 text = parts[0],
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
             if (parts.size > 1) {
                 Text(
                     text = parts[1],
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.titleLarge
                 )
             }
         }
 
         Text(
             text = ">",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.clickable {
                 onDateChange(selectedDate.plusDays(1))
             }
@@ -176,7 +201,9 @@ private fun MealTypeTabs(
     val types = listOf("Doručak", "Ručak", "Večera")
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(24.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         types.forEach { type ->
