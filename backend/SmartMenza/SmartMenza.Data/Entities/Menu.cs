@@ -38,5 +38,3 @@ namespace SmartMenza.Data.Entities
     }
 
 }
-
-}

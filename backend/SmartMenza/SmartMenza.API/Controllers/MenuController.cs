@@ -44,19 +44,5 @@ namespace SmartMenza.API.Controllers
             var response = new SuccessfulResponseBody<MenuDetailsDto>(new List<MenuDetailsDto> { result });
             return Ok(response);
         }
-
-        [HttpGet()]
-        public async Task<ActionResult> GetAllMenus()
-        {
-            var result = await _menuService.GetAllMenusAsync();
-
-            if (result == null)
-            {
-                return NotFound(new { message = "Nijedan meni nije pronaden." });
-            }
-
-            var response = new SuccessfulResponseBody<DailyMenuListDto>(result);
-            return Ok(response);
-        }
     }
 }

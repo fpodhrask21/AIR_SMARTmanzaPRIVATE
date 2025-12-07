@@ -12,15 +12,6 @@ namespace SmartMenza.Business.Services
         private readonly SmartMenzaContext _context;
         private readonly IMapper _mapper;
 
-        private readonly Dictionary<string, int> _mealOrder = new()
-        {
-            { "Predjelo",    1 },
-            { "Glavno jelo", 2 },
-            { "Salata",      3 },
-            { "Desert",      4 },
-            { "Prilog",      5 }
-        };
-
         public MenuService(SmartMenzaContext context, IMapper mapper)
         {
             _context = context;
@@ -29,77 +20,64 @@ namespace SmartMenza.Business.Services
 
         public async Task<List<DailyMenuListDto>> GetDailyMenusAsync(DateTime date, string mealType)
         {
-            var menus = await _context.Menus
-                .Where(m => m.Date.Date == date.Date && m.MealType == mealType)
-                .Include(m => m.MenuMeals)
-                    .ThenInclude(mm => mm.Meal)
-                .OrderBy(m => m.Id)
+            date = date.Date;
+            mealType = mealType.Trim();
+
+            var query = _context.DailyMenus
+                .Include(dm => dm.Menu)
+                    .ThenInclude(m => m.MenuMeals)
+                        .ThenInclude(mm => mm.Meal)
+                .Where(dm => dm.Date == date && dm.MealType == mealType);
+
+            var dailyMenus = await query
+                .OrderBy(dm => dm.MenuId)
                 .ToListAsync();
 
-            var dtoList = _mapper.Map<List<DailyMenuListDto>>(menus);
+            var result = dailyMenus
+                .Select((dm, index) => new DailyMenuListDto
+                {
+                    Id = dm.MenuId,
+                    Date = dm.Date,
+                    MealType = dm.MealType,
+                    Name = $"Meni {index + 1}",
+                    Summary = string.Join(", ",
+                        dm.Menu.MenuMeals
+                            .OrderBy(mm => mm.Meal.Category)
+                            .Select(mm => mm.Meal.Name))
+                })
+                .ToList();
 
-            for (int i = 0; i < dtoList.Count; i++)
-            {
-                dtoList[i].Name = $"Meni {i + 1}";
-            }
-
-            return dtoList;
+            return result;
         }
 
-        public async Task<MenuDetailsDto?> GetMenuDetailsAsync(int menuId)
+
+        public async Task<MenuDetailsDto?> GetMenuDetailsAsync(int id)
         {
             var menu = await _context.Menus
-                .Where(m => m.Id == menuId)
                 .Include(m => m.MenuMeals)
                     .ThenInclude(mm => mm.Meal)
+                        .ThenInclude(meal => meal.NutritionalValue)
                 .Include(m => m.MenuMeals)
-                    .ThenInclude(mm => mm.Meal.NutritionalValue)
-                .Include(m => m.MenuMeals)
-                    .ThenInclude(mm => mm.Meal.Reviews)
-                .FirstOrDefaultAsync();
+                    .ThenInclude(mm => mm.Meal)
+                        .ThenInclude(meal => meal.Reviews)
+                .FirstOrDefaultAsync(m => m.Id == id);
 
             if (menu == null)
                 return null;
 
-            var menusSameDayAndMeal = await _context.Menus
-                .Where(m => m.Date.Date == menu.Date.Date && m.MealType == menu.MealType)
-                .OrderBy(m => m.Id)
-                .Select(m => m.Id)
-                .ToListAsync();
-
-            var index = menusSameDayAndMeal.IndexOf(menu.Id);
-            var displayNumber = index >= 0 ? index + 1 : 0;
-
-            var dto = _mapper.Map<MenuDetailsDto>(menu);
-
-            if (displayNumber > 0)
+            var dto = new MenuDetailsDto
             {
-                dto.Name = $"Meni {displayNumber}";
-            }
-            else
-            {
-                dto.Name = "Meni";
-            }
-
-            dto.Meals = dto.Meals
-                .OrderBy(m =>
-                    _mealOrder.TryGetValue(m.Category, out var order)
-                        ? order
-                        : 99)
-                .ThenBy(m => m.Name)
-                .ToList();
+                Id = menu.Id,
+                Date = DateTime.MinValue,
+                MealType = string.Empty,
+                Name = $"Meni {menu.Id}",
+                Meals = menu.MenuMeals
+                    .OrderBy(mm => mm.Meal.Category)
+                    .Select(mm => _mapper.Map<MealInMenuDto>(mm))
+                    .ToList()
+            };
 
             return dto;
-        }
-        public async Task<List<DailyMenuListDto>> GetAllMenusAsync()
-        {
-            var menus = await _context.Menus
-                .OrderBy(m => m.Id)
-                .ToListAsync();
-
-            var dtoList = _mapper.Map<List<DailyMenuListDto>>(menus);
-
-            return dtoList;
         }
 
     }

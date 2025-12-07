@@ -87,6 +87,7 @@ namespace SmartMenza.Data.Static
                 new Menu { Id = 4, CreatorId = 2 }
             );
 
+
             // ========= DAILY MENUS =========
             var today = DateTime.Today;
 
