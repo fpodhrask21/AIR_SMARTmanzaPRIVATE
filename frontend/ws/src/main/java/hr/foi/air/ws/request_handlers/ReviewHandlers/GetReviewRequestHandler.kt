@@ -26,7 +26,8 @@ class GetReviewRequestHandler(private val mealId: Int) : RequestHandler<Review> 
                     responseListener.onSuccessfulResponse(body)
                 }
                 else {
-                    val errorResponse = Gson().fromJson(response.errorBody()?.string(),
+                    val errorResponse = Gson().fromJson(
+                        response.errorBody()?.string(),
                         ErrorResponseBody::class.java)
                         responseListener.onErrorResponse(errorResponse)
                 }

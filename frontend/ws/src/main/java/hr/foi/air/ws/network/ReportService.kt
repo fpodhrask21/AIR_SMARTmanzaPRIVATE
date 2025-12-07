@@ -12,7 +12,7 @@ import retrofit2.http.Path
 
 interface ReportService {
 
-    @GET("RevireReport/{reviewId}")
+    @GET("ReviewReport")
     fun getReviewReports(): Call<SuccessfulResponseBody<Report>>
 
     @GET("ReviewReport/{reportId}")

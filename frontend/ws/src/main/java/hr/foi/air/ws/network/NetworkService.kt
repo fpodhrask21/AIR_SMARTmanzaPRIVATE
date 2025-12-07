@@ -1,5 +1,6 @@
 package hr.foi.air.ws.network
 
+import hr.foi.air.ws.models.Report
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -17,4 +18,5 @@ object NetworkService {
 
     val authService: AuthenticationService = instance.create(AuthenticationService::class.java)
     val reviewService: ReviewService = instance.create(ReviewService::class.java)
+    val reportService : ReportService = instance.create(ReportService::class.java)
 }
