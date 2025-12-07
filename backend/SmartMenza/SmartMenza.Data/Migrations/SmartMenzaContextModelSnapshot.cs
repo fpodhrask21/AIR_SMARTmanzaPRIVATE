@@ -22,6 +22,132 @@ namespace SmartMenza.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.DailyMenu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MealType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("MenuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MenuId");
+
+                    b.ToTable("DailyMenus", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 2
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 3
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Date = new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Date = new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Date = new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Date = new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Date = new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Date = new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 1
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Date = new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 2
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Date = new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 1
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 4
+                        });
+                });
+
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
                 {
                     b.Property<int>("Id")
@@ -124,14 +250,6 @@ namespace SmartMenza.Data.Migrations
                     b.Property<int>("CreatorId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("MealType")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
                     b.HasKey("Id");
 
                     b.HasIndex("CreatorId");
@@ -142,30 +260,22 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatorId = 1,
-                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Doručak"
+                            CreatorId = 2
                         },
                         new
                         {
                             Id = 2,
-                            CreatorId = 1,
-                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Ručak"
+                            CreatorId = 1
                         },
                         new
                         {
                             Id = 3,
-                            CreatorId = 2,
-                            Date = new DateTime(2025, 11, 17, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Večera"
+                            CreatorId = 2
                         },
                         new
                         {
                             Id = 4,
-                            CreatorId = 2,
-                            Date = new DateTime(2025, 11, 18, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Ručak"
+                            CreatorId = 2
                         });
                 });
 
@@ -429,7 +539,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2025, 11, 15, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 6, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 1,
                             Rating = 5,
                             UserId = 1
@@ -438,7 +548,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2025, 11, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 2,
                             Rating = 4,
                             UserId = 2
@@ -447,7 +557,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2025, 11, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 5, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 3,
                             Rating = 5,
                             UserId = 1
@@ -455,8 +565,8 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 4,
-                            Comment = "Čokoladni kolač je savršen! 🍰",
-                            Date = new DateTime(2025, 11, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            Comment = "Čokoladni kolač je savršen!",
+                            Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 6,
                             Rating = 5,
                             UserId = 2
@@ -542,43 +652,54 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Email = "marko.horvat@menza.hr",
+                            Email = "marko@menza.hr",
                             FirstName = "Marko",
                             LastName = "Horvat",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$ENRFhlT4SUYChvsPPJHy4.O1uJgMatwYRz9J2HUimApbmZvLyaZXS",
+                            PasswordHash = "$2a$11$dMo0NyYgAFt5kTphk7YyDOFYgbdW.nd3SEJPhIBDW/ZGhqgDMHqeW",
                             RoleId = 2
                         },
                         new
                         {
                             Id = 2,
-                            Email = "ana.kovac@menza.hr",
-                            FirstName = "Ana",
-                            LastName = "Kovač",
+                            Email = "ivo@menza.hr",
+                            FirstName = "Ivo",
+                            LastName = "Ivic",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$kflBLPiVvUGOe2O6MUjNEe7SCPvVo/f8MQTIe9rcAX4WPRpqp4rxm",
+                            PasswordHash = "$2a$11$rIueRK8KJNTm9X/5SsUXGeXaJVkKaQ7aXo2hSWrUv2oZ8r2agJySS",
                             RoleId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Email = "ivan.novak@student.hr",
+                            Email = "ivan@student.hr",
                             FirstName = "Ivan",
                             LastName = "Novak",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$67WBdZ2F1oBeS.PLHOjaZOutjQJfFQm/1rLQDqet3QdqLx20dKYvC",
+                            PasswordHash = "$2a$11$L7Gn1cE2NYtsW30IWeoBk.wRfCOFmzr7kJ1YRHfsijttnQG2eqI5W",
                             RoleId = 1
                         },
                         new
                         {
                             Id = 4,
-                            Email = "petra.tomic@student.hr",
+                            Email = "petra@student.hr",
                             FirstName = "Petra",
                             LastName = "Tomić",
                             LoginType = "Google",
-                            PasswordHash = "$2a$11$gKQd/ZKwHqQ88uFoPlqQ3OSCmpC.O077ZjulddnushYrYI1XB/9m6",
+                            PasswordHash = "$2a$11$Baz1/fRwwfpzOxb/4lc9W.Yy3Cu28L6NNVNR2I8qw.nn63U2Wnhfi",
                             RoleId = 1
                         });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.DailyMenu", b =>
+                {
+                    b.HasOne("SmartMenza.Data.Entities.Menu", "Menu")
+                        .WithMany("DailyMenus")
+                        .HasForeignKey("MenuId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Menu");
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Menu", b =>
@@ -674,6 +795,8 @@ namespace SmartMenza.Data.Migrations
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Menu", b =>
                 {
+                    b.Navigation("DailyMenus");
+
                     b.Navigation("MenuMeals");
                 });
 

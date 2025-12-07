@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartMenza.Business.Models.Menu;
+using SmartMenza.Business.Models.ResponseWrappers;
 using SmartMenza.Business.Services.Menu;
 
 namespace SmartMenza.API.Controllers
@@ -17,27 +18,31 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("daily")]
-        public async Task<ActionResult<List<DailyMenuListDto>>> GetDailyMenus(
-            [FromQuery] DateTime date,
-            [FromQuery] string mealType)
+        public async Task<ActionResult<SuccessfulResponseBody<DailyMenuListDto>>> GetDailyMenus([FromQuery] DateTime date, [FromQuery] string mealType)
         {
             if (string.IsNullOrWhiteSpace(mealType))
-                return BadRequest("mealType je obavezan (Doručak, Ručak, Večera).");
+            {
+                return BadRequest(new { message = "mealType je obavezan (Doručak, Ručak, Večera)." });
+            }
 
             var result = await _menuService.GetDailyMenusAsync(date, mealType);
 
-            return Ok(result);
+            var response = new SuccessfulResponseBody<DailyMenuListDto>(result);
+            return Ok(response);
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<MenuDetailsDto>> GetMenuDetails(int id)
+        public async Task<ActionResult> GetMenuDetails(int id)
         {
             var result = await _menuService.GetMenuDetailsAsync(id);
 
             if (result == null)
-                return NotFound();
+            {
+                return NotFound(new { message = "Meni nije pronađen." });
+            }
 
-            return Ok(result);
+            var response = new SuccessfulResponseBody<MenuDetailsDto>(new List<MenuDetailsDto> { result });
+            return Ok(response);
         }
     }
 }

@@ -57,6 +57,8 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.navigation.compose)
     implementation(libs.androidx.compose.runtime.livedata)
+    implementation("androidx.compose.runtime:runtime-livedata")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation(files("lib\\formvalidator.jar"))
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

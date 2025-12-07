@@ -19,6 +19,7 @@ namespace SmartMenza.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Meal> Meals { get; set; }
         public DbSet<Menu> Menus { get; set; }
+        public DbSet<DailyMenu> DailyMenus { get; set; }
         public DbSet<NutritionalValue> NutritionalValues { get; set; }
         public DbSet<NutritionGoal> NutritionGoals { get; set; }
         public DbSet<Review> Reviews { get; set; }

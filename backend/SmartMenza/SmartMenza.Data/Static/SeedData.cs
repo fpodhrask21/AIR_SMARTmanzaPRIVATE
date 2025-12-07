@@ -80,14 +80,34 @@ namespace SmartMenza.Data.Static
             );
 
             // ========= MENUS =========
+            modelBuilder.Entity<Menu>().HasData(
+                new Menu { Id = 1, CreatorId = 2 },
+                new Menu { Id = 2, CreatorId = 1 },
+                new Menu { Id = 3, CreatorId = 2 },
+                new Menu { Id = 4, CreatorId = 2 }
+            );
+
+
+            // ========= DAILY MENUS =========
             var today = DateTime.Today;
 
-            modelBuilder.Entity<Menu>().HasData(
-                new Menu { Id = 1, Date = today.AddDays(1), MealType = "Večera", CreatorId = 2 },
-                new Menu { Id = 2, Date = today, MealType = "Ručak", CreatorId = 1 },
-                new Menu { Id = 3, Date = today, MealType = "Večera", CreatorId = 2 },
-                new Menu { Id = 4, Date = today.AddDays(1), MealType = "Ručak", CreatorId = 2 }
+            modelBuilder.Entity<DailyMenu>().HasData(
+                new DailyMenu { Id = 1, Date = today, MealType = "Ručak", MenuId = 2 },
+                new DailyMenu { Id = 2, Date = today, MealType = "Večera", MenuId = 3 },
+                new DailyMenu { Id = 3, Date = today.AddDays(1), MealType = "Večera", MenuId = 1 },
+                new DailyMenu { Id = 4, Date = today.AddDays(1), MealType = "Ručak", MenuId = 4 },
+                new DailyMenu { Id = 5, Date = today.AddDays(2), MealType = "Ručak", MenuId = 2 },
+                new DailyMenu { Id = 6, Date = today.AddDays(2), MealType = "Večera", MenuId = 3 },
+                new DailyMenu { Id = 7, Date = today.AddDays(3), MealType = "Večera", MenuId = 1 },
+                new DailyMenu { Id = 8, Date = today.AddDays(3), MealType = "Ručak", MenuId = 4 },
+                new DailyMenu { Id = 9, Date = today.AddDays(4), MealType = "Večera", MenuId = 1 },
+                new DailyMenu { Id = 10, Date = today.AddDays(4), MealType = "Ručak", MenuId = 4 },
+                new DailyMenu { Id = 11, Date = today.AddDays(5), MealType = "Ručak", MenuId = 2 },
+                new DailyMenu { Id = 12, Date = today.AddDays(5), MealType = "Večera", MenuId = 3 },
+                new DailyMenu { Id = 13, Date = today.AddDays(6), MealType = "Večera", MenuId = 1 },
+                new DailyMenu { Id = 14, Date = today.AddDays(6), MealType = "Ručak", MenuId = 4 }
             );
+
 
             // ========= MENU MEALS =========
             modelBuilder.Entity<MenuMeal>().HasData(
