@@ -1,14 +1,16 @@
 package hr.foi.air.login.presentation
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import hr.foi.air.login.data.AuthRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class LoginViewModel(
+@HiltViewModel
+class LoginViewModel @Inject constructor(
     private val repo: AuthRepository
 ) : ViewModel() {
 
@@ -20,7 +22,6 @@ class LoginViewModel(
 
         viewModelScope.launch {
             val result = repo.login(email, password)
-
             if (result.isSuccess) {
                 _state.value = LoginUiState.Success(result.getOrThrow())
             } else {
@@ -29,9 +30,10 @@ class LoginViewModel(
         }
     }
 
-    class Factory(private val repo: AuthRepository) : ViewModelProvider.Factory {
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return LoginViewModel(repo) as T
+    fun logout() {
+        viewModelScope.launch {
+            repo.logout()
+            _state.value = LoginUiState.Idle
         }
     }
 }

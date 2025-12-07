@@ -1,6 +1,5 @@
 package hr.foi.air.login.presentation
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -8,24 +7,20 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import hr.foi.air.login.LoginModule
-import hr.foi.air.login.R
+import androidx.hilt.navigation.compose.hiltViewModel
 
 @Composable
 fun LoginPage(
-    viewModel: LoginViewModel = viewModel(
-        factory = LoginViewModel.Factory(LoginModule.authRepository)
-    )
+    viewModel: LoginViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
 
@@ -45,7 +40,7 @@ fun LoginPage(
         Text(
             text = "Pozdrav, dobrodošao!",
             fontSize = 24.sp,
-            fontWeight = FontWeight.Bold
+            color = Color.Black
         )
 
         Spacer(modifier = Modifier.height(48.dp))
@@ -97,7 +92,9 @@ fun LoginPage(
 
         Button(
             onClick = { viewModel.login(email, password) },
-            modifier = Modifier.fillMaxWidth().height(50.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Color.Black,

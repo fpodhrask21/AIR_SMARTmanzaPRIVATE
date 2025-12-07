@@ -29,7 +29,7 @@ fun EntryPage(onLoginClicked: () -> Unit, onRegisterClicked: () -> Unit) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.45f))
+                .background(Color.Black.copy(alpha = 0.55f))
         )
 
         Column(
@@ -53,12 +53,12 @@ fun EntryPage(onLoginClicked: () -> Unit, onRegisterClicked: () -> Unit) {
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Pozdrav, dobrodošao!",
+                    text = "Dobrodošao!",
                     color = Color.White,
                     fontWeight = FontWeight.Bold,
                     fontSize = 28.sp,
                 )
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(26.dp))
 
 
                 val buttonModifier = Modifier
@@ -72,7 +72,7 @@ fun EntryPage(onLoginClicked: () -> Unit, onRegisterClicked: () -> Unit) {
                     modifier = buttonModifier,
                     shape = buttonShape,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.Black.copy(alpha = 0.7f)
+                        containerColor = Color.Black.copy(alpha = 0.8f)
                     ),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {
@@ -86,7 +86,7 @@ fun EntryPage(onLoginClicked: () -> Unit, onRegisterClicked: () -> Unit) {
                     modifier = buttonModifier,
                     shape = buttonShape,
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.DarkGray.copy(alpha = 0.85f)
+                        containerColor = Color.DarkGray.copy(alpha = 0.90f)
                     ),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
                 ) {

@@ -9,11 +9,14 @@ import androidx.compose.material3.Text
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dagger.hilt.android.AndroidEntryPoint
+import hr.foi.air.login.RegistrationPage
 import hr.foi.air.login.presentation.LoginPage
 import hr.foi.air.smartmenza.navigation.ReviewsPage
 import hr.foi.air.smartmenza.navigation.ValidationTestPage
 import hr.foi.air.smartmenza.ui.theme.SmartMenzaTheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,7 +33,10 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable("register") {
-                        Text(text = "Ovdje ide Registracija")
+                        RegistrationPage(
+                            onNavigateBack = { navController.popBackStack() },
+                            onRegistrationSuccess = { /*Reg logika*/ }
+                        )
                     }
 
                     composable("login") {

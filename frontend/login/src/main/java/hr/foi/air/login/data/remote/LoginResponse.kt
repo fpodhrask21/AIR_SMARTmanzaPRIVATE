@@ -3,6 +3,7 @@ package hr.foi.air.login.data.remote
 data class LoginResponse(
     val success: Boolean,
     val token: String?,
+    val refreshToken: String? = null, // ne vraca zasada
     val user: UserResponse?,
     val errors: List<String>?
 )
