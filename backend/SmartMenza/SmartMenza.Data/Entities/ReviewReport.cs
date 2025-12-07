@@ -17,6 +17,8 @@ namespace SmartMenza.Data.Entities
         // Review that is being reported
         public int ReviewId { get; set; }
         public Review Review { get; set; } = null!;
+
+        public bool IsResolved { get; set; } = false;
     }
 
     public class ReviewReportConfiguration : IEntityTypeConfiguration<ReviewReport>
