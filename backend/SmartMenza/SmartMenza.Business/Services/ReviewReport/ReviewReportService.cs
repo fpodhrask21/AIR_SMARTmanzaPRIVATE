@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using SmartMenza.Business.Models.ReviewReport;
+using SmartMenza.Data;
 using SmartMenza.Data.Generic;
 using System;
 using System.Collections.Generic;
@@ -12,30 +13,27 @@ namespace SmartMenza.Business.Services.ReviewReport
 {
     public class ReviewReportService : IReviewReportService
     {
+        private readonly SmartMenzaContext _context;
         private readonly IRepository<Data.Entities.ReviewReport> _repository;
+        private readonly IRepository<Data.Entities.Review> _reviewRepository;
         private readonly IMapper _mapper;
 
-        public ReviewReportService(IRepository<Data.Entities.ReviewReport> repository, IMapper mapper)
+        public ReviewReportService(SmartMenzaContext context, IRepository<Data.Entities.ReviewReport> repository, IRepository<Data.Entities.Review> reviewRepository, IMapper mapper)
         {
+            _context = context;
             _repository = repository;
+            _reviewRepository = reviewRepository;
             _mapper = mapper;
         }
 
-        public async Task<ReviewReportDto> CreateReportAsync(ReviewReportDto dto)
+        public async Task<ReviewReportDetailsDto> CreateReportAsync(ReviewReportCreateDto dto)
         {
-            var existingReport = await _repository.GetByIdAsync(dto.Id);
-
-            if (existingReport != null)
-            {
-                throw new InvalidOperationException("A report with the same ID already exists.");
-            }
-
             var newReportEntity = _mapper.Map<Data.Entities.ReviewReport>(dto);
 
             _repository.Add(newReportEntity);
             await _repository.SaveAsync();
 
-            return _mapper.Map<ReviewReportDto>(newReportEntity);
+            return _mapper.Map<ReviewReportDetailsDto>(newReportEntity);
         }
 
         public async Task<IReadOnlyList<ReviewReportDetailsDto>> GetAllReportsAsync()
@@ -44,23 +42,26 @@ namespace SmartMenza.Business.Services.ReviewReport
                 .Include(r => r.ReporterUser)
                 .ToListAsync();
 
-            return _mapper.Map<IReadOnlyList<ReviewReportDetailsDto>>(reports);
+            return _mapper.Map<List<ReviewReportDetailsDto>>(reports).AsReadOnly();
         }
 
-        public async Task<ReviewReportDetailsDto?> GetReportByIdAsync(int reportId)
+        public async Task<ReviewReportDetailsDto> GetReportByIdAsync(int reportId)
         {
-            var report = await _repository.GetByIdAsync(reportId);
+            var report = await _repository.GetAll()
+            .Include(r => r.ReporterUser)
+            .Include(r => r.Review)
+            .FirstOrDefaultAsync(r => r.Id == reportId);
 
-            return _mapper.Map<ReviewReportDetailsDto?>(report);
+            return _mapper.Map<ReviewReportDetailsDto>(report);
         }
 
-        public async Task<IReadOnlyList<ReviewReportDto>> GetReportsForReviewAsync()
+        public async Task<IReadOnlyList<ReviewReportDetailsDto>> GetPendingReportsAsync()
         {
             var reports = await _repository.GetAll()
                 .Where(r => !r.IsResolved)
                 .ToListAsync();
 
-            return _mapper.Map<IReadOnlyList<ReviewReportDto>>(reports);
+            return _mapper.Map<List<ReviewReportDetailsDto>>(reports).AsReadOnly();
         }
 
         public async Task<bool> RejectReportAsync(int reportId)
@@ -72,8 +73,7 @@ namespace SmartMenza.Business.Services.ReviewReport
                 return false;
             }
 
-            report.IsResolved = true;
-            _repository.Update(report);
+            _repository.Delete(report);
 
             await _repository.SaveAsync();
 
@@ -89,10 +89,19 @@ namespace SmartMenza.Business.Services.ReviewReport
                 return false;
             }
 
-            report.IsResolved = false;
-            _repository.Update(report);
+            var review = await _reviewRepository.GetByIdAsync(report.ReviewId);
 
-            await _repository.SaveAsync();
+            report.IsResolved = true;
+
+            if (review != null)
+            {
+                _context.Reviews.Attach(review);
+                _reviewRepository.Delete(review);
+            }
+
+
+            _repository.Update(report);
+            await _repository.SaveAsync(); //jer se koristi isti dbContext, promjene ce biti spremljene zajedno
 
             return true;
         }

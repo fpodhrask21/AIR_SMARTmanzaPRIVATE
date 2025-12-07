@@ -4,6 +4,7 @@ using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
 using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
+using SmartMenza.Business.Services.ReviewReport;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
 using SmartMenza.Data.Generic;
@@ -20,10 +21,12 @@ builder.Services.AddSwaggerGen();
 // Dependency Injection of services
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
+builder.Services.AddScoped<IReviewReportService, ReviewReportService>();
 
 //Repositories
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
 builder.Services.AddScoped<IRepository<NutritionGoal>, Repository<NutritionGoal>>();
+builder.Services.AddScoped<IRepository<ReviewReport>, Repository<ReviewReport>>();
 
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>

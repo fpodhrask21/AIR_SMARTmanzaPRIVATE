@@ -17,6 +17,8 @@ namespace SmartMenza.Business.Profiles
             CreateMap<ReviewReport, ReviewReportDetailsDto>()
                  .ForMember(dest => dest.ReporterName, opt => opt.MapFrom(src => src.ReporterUser.FirstName + " " + src.ReporterUser.LastName));
             CreateMap<ReviewReport, ReviewReport>();
+            CreateMap<ReviewReport, ReviewReportDetailsDto>();
+            CreateMap<ReviewReportCreateDto, ReviewReport>();
         }
     }
 }

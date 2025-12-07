@@ -195,7 +195,8 @@ namespace SmartMenza.Data.Migrations
                     Reason = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
                     ReporterUserId = table.Column<int>(type: "int", nullable: false),
-                    ReviewId = table.Column<int>(type: "int", nullable: false)
+                    ReviewId = table.Column<int>(type: "int", nullable: false),
+                    IsResolved = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -256,10 +257,10 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "Email", "FirstName", "LastName", "LoginType", "PasswordHash", "RoleId" },
                 values: new object[,]
                 {
-                    { 1, "marko@menza.hr", "Marko", "Horvat", "Email", "$2a$11$ufgFoNbyUq41AJUXxCPMremDYHDb0zeeUn849a.9..SgbNAA8EqbK", 2 },
-                    { 2, "ivo@menza.hr", "Ivo", "Ivic", "Email", "$2a$11$.KZLa0My9CPoD7EoBHgTbud.sBaDMdzBXmysQScEX6wJ1zbv4OylO", 2 },
-                    { 3, "ivan@student.hr", "Ivan", "Novak", "Email", "$2a$11$/80IRwN/j5ughXNW84BCAuUMfgmVZxAH8Myif5wIg0Kpi.VWw9Ti6", 1 },
-                    { 4, "petra@student.hr", "Petra", "Tomić", "Google", "$2a$11$iRDbNg0UM3AiKaG690n8deqItRJKk85vRq5Its/OEn0XJTMDUjExS", 1 }
+                    { 1, "marko@menza.hr", "Marko", "Horvat", "Email", "$2a$11$iotU9VtMG4juk7si1wwphe0Jc.cL1iLRydemXwMXHb6EP1Ulf7l8e", 2 },
+                    { 2, "ivo@menza.hr", "Ivo", "Ivic", "Email", "$2a$11$WT/KOVpGOMQNEJM2dcLsCONRLYbnDz.ztNBTspc3TUXDSjCWSp3RG", 2 },
+                    { 3, "ivan@student.hr", "Ivan", "Novak", "Email", "$2a$11$tool5rW9hj4QpNaLFzHR/uS4ujPuUJi7xBuGTQXOEVwMR/tLjnCw2", 1 },
+                    { 4, "petra@student.hr", "Petra", "Tomić", "Google", "$2a$11$E2.JWSiHPQZXzxpwbsQ3DuB6KkrOuSZX50VjqyuNY/b6PQ2pU430.", 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -267,10 +268,10 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "CreatorId", "Date", "MealType" },
                 values: new object[,]
                 {
-                    { 1, 2, new DateTime(2025, 12, 4, 0, 0, 0, 0, DateTimeKind.Local), "Večera" },
-                    { 2, 1, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local), "Ručak" },
-                    { 3, 2, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local), "Večera" },
-                    { 4, 2, new DateTime(2025, 12, 4, 0, 0, 0, 0, DateTimeKind.Local), "Ručak" }
+                    { 1, 2, new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local), "Večera" },
+                    { 2, 1, new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local), "Ručak" },
+                    { 3, 2, new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local), "Večera" },
+                    { 4, 2, new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local), "Ručak" }
                 });
 
             migrationBuilder.InsertData(
@@ -287,14 +288,14 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "Comment", "Date", "MealId", "Rating", "UserId" },
                 values: new object[,]
                 {
-                    { 1, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 1, 0, 0, 0, 0, DateTimeKind.Local), 1, 5, 1 },
-                    { 2, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 2, 0, 0, 0, 0, DateTimeKind.Local), 2, 4, 2 },
-                    { 3, "Najbolji gulaš u menzi!", new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Local), 3, 5, 1 },
-                    { 4, "Čokoladni kolač je savršen!", new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Local), 6, 2, 2 },
-                    { 5, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 11, 29, 0, 0, 0, 0, DateTimeKind.Local), 1, 3, 2 },
-                    { 6, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 11, 28, 0, 0, 0, 0, DateTimeKind.Local), 2, 1, 1 },
-                    { 7, "Najbolji gulaš u menzi!", new DateTime(2025, 11, 27, 0, 0, 0, 0, DateTimeKind.Local), 3, 5, 2 },
-                    { 8, "Čokoladni kolač je savršen!", new DateTime(2025, 11, 26, 0, 0, 0, 0, DateTimeKind.Local), 6, 3, 1 }
+                    { 1, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 5, 0, 0, 0, 0, DateTimeKind.Local), 1, 5, 1 },
+                    { 2, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 6, 0, 0, 0, 0, DateTimeKind.Local), 2, 4, 2 },
+                    { 3, "Najbolji gulaš u menzi!", new DateTime(2025, 12, 4, 0, 0, 0, 0, DateTimeKind.Local), 3, 5, 1 },
+                    { 4, "Čokoladni kolač je savršen!", new DateTime(2025, 12, 4, 0, 0, 0, 0, DateTimeKind.Local), 6, 2, 2 },
+                    { 5, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local), 1, 3, 2 },
+                    { 6, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 2, 0, 0, 0, 0, DateTimeKind.Local), 2, 1, 1 },
+                    { 7, "Najbolji gulaš u menzi!", new DateTime(2025, 12, 1, 0, 0, 0, 0, DateTimeKind.Local), 3, 5, 2 },
+                    { 8, "Čokoladni kolač je savršen!", new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Local), 6, 3, 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -317,8 +318,8 @@ namespace SmartMenza.Data.Migrations
 
             migrationBuilder.InsertData(
                 table: "ReviewReports",
-                columns: new[] { "Id", "CreatedAt", "Reason", "ReporterUserId", "ReviewId" },
-                values: new object[] { 1, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local), "Uvredljiv komentar", 3, 4 });
+                columns: new[] { "Id", "CreatedAt", "IsResolved", "Reason", "ReporterUserId", "ReviewId" },
+                values: new object[] { 1, new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local), false, "Uvredljiv komentar", 3, 4 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_MenuMeals_MealId",
