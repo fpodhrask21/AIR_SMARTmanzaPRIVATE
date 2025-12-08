@@ -26,23 +26,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.air.smartmenza.ui.theme.components.ReviewCard
-import hr.foi.air.smartmenza.viewmodels.ReviewsViewModel
+import hr.foi.air.smartmenza.viewmodels.ReviewReportViewModel
+import hr.foi.air.ws.models.CreateReport
 import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.models.ReviewCreate
 
+@Preview
 @Composable
 fun ReviewsPage(
-    viewModel: ReviewsViewModel = viewModel()
+    viewModel: ReviewReportViewModel = viewModel()
 ) {
     val reviews by viewModel.reviews.observeAsState(emptyList())
+    val reports by viewModel.reports.observeAsState(emptyList())
 
     var inputMealId by remember { mutableStateOf("") }
-
     var selectedReview by remember { mutableStateOf<Review?>(null) }
-
 
     // Fields for new review
     var userId by remember { mutableStateOf("") }
@@ -56,108 +58,50 @@ fun ReviewsPage(
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-
-        // -------------------------
-        // 1) FORM FOR NEW REVIEW
-        // -------------------------
+        // ---------- NOVA RECENZIJA ----------
         Text("Dodaj novu recenziju", style = MaterialTheme.typography.titleMedium)
-
         Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = userId, onValueChange = { userId = it }, label = { Text("User ID") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = mealId, onValueChange = { mealId = it }, label = { Text("Meal ID") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = comment, onValueChange = { comment = it }, label = { Text("Komentar") }, modifier = Modifier.fillMaxWidth())
 
-        OutlinedTextField(
-            value = userId,
-            onValueChange = { userId = it },
-            label = { Text("User ID") },
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        OutlinedTextField(
-            value = mealId,
-            onValueChange = { mealId = it },
-            label = { Text("Meal ID") },
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        OutlinedTextField(
-            value = comment,
-            onValueChange = { comment = it },
-            label = { Text("Komentar") },
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        // ⭐⭐⭐⭐⭐ RATING ZA NOVU RECENZIJU
         Text("Ocjena:", style = MaterialTheme.typography.bodyMedium)
-
         var ratingInt = rating.toIntOrNull() ?: 0
-
         Row {
             (1..5).forEach { star ->
                 Icon(
                     imageVector = if (star <= ratingInt) Icons.Filled.Star else Icons.Filled.StarBorder,
                     contentDescription = null,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clickable {
-                            rating = star.toString()
-                        }
-                        .padding(4.dp)
+                    modifier = Modifier.size(40.dp).clickable { rating = star.toString() }.padding(4.dp)
                 )
             }
         }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
+        Spacer(Modifier.height(8.dp))
         Button(
             onClick = {
                 val review = ReviewCreate(
                     userId = userId.toIntOrNull() ?: 0,
                     mealId = mealId.toIntOrNull() ?: 0,
                     comment = comment,
-                    rating = rating.toIntOrNull() ?: 0,
+                    rating = rating.toIntOrNull() ?: 0
                 )
                 viewModel.createReview(review)
             },
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Pošalji recenziju")
-        }
+        ) { Text("Pošalji recenziju") }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // -------------------------
-        // 2) LOAD REVIEWS SECTION
-        // -------------------------
-
+        // ---------- PRIKAZ RECENZIJA ----------
         Text("Prikaz recenzija", style = MaterialTheme.typography.titleMedium)
-
         Spacer(Modifier.height(8.dp))
-
-        OutlinedTextField(
-            value = inputMealId,
-            onValueChange = { inputMealId = it },
-            label = { Text("ID jela") },
-            modifier = Modifier.fillMaxWidth()
-        )
-
+        OutlinedTextField(value = inputMealId, onValueChange = { inputMealId = it }, label = { Text("ID jela") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(8.dp))
-
         Button(
-            onClick = {
-                val id = inputMealId.toIntOrNull()
-                if (id != null) {
-                    viewModel.getReviews(id)
-                }
-            },
+            onClick = { inputMealId.toIntOrNull()?.let { viewModel.getReviews(it) } },
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Prikaži recenzije")
-        }
-
+        ) { Text("Prikaži recenzije") }
         Spacer(modifier = Modifier.height(16.dp))
-
-        // -------------------------
-        // 3) REVIEWS LIST
-        // -------------------------
 
         if (reviews.isEmpty()) {
             Text("Nema recenzija za ovo jelo.", modifier = Modifier.padding(8.dp))
@@ -165,23 +109,34 @@ fun ReviewsPage(
             reviews.forEach { review ->
                 ReviewCard(
                     review = review,
-                    onEditClick = {
-                        selectedReview = review
-                    },
-                    onDeleteClick = {
-                        viewModel.deleteReview(review.mealId, review.userId)
+                    onEditClick = { selectedReview = review },
+                    onDeleteClick = { viewModel.deleteReview(review.mealId, review.userId) },
+                    onReportClick = {
+                        viewModel.createReport(
+                            CreateReport(
+                                reviewId = review.id ?: 0,
+                                reporterUserId = 1, // ID prijavitelja
+                                reason = "Neprimjeren komentar"
+                            )
+                        )
                     }
                 )
+
+                // ---------- PRIKAZ REPORTOVA ZA OVAJ REVIEW ----------
+                reports.filter { it.reviewId == review.id }.forEach { report ->
+                    Row(modifier = Modifier.fillMaxWidth().padding(4.dp)) {
+                        Text("Report: ${report.reason}", modifier = Modifier.weight(1f))
+                        Button(onClick = { viewModel.rejectReport(report.id ?: 0) }) { Text("Reject") }
+                        Button(onClick = { viewModel.resolveReport(report.id ?: 0) }) { Text("Resolve") }
+                    }
+                }
+
                 Spacer(Modifier.height(8.dp))
             }
         }
 
-        // -------------------------
-        // 3) EDIT REVIEW SECTION
-        // -------------------------
-
+        // ---------- UREDI RECENZIJU ----------
         selectedReview?.let { reviewToEdit ->
-
             var updateUserId by remember { mutableStateOf(reviewToEdit.userId.toString()) }
             var updateMealId by remember { mutableStateOf(reviewToEdit.mealId.toString()) }
             var updateComment by remember { mutableStateOf(reviewToEdit.comment.toString()) }
@@ -189,37 +144,12 @@ fun ReviewsPage(
 
             Text("Uredi recenziju", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))
-
-            OutlinedTextField(
-                value = updateUserId,
-                onValueChange = { updateUserId = it },
-                label = { Text("User ID") },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            OutlinedTextField(
-                value = updateMealId,
-                onValueChange = { updateMealId = it },
-                label = { Text("Meal ID") },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            OutlinedTextField(
-                value = updateComment,
-                onValueChange = { updateComment = it },
-                label = { Text("Komentar") },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            OutlinedTextField(
-                value = updateRating,
-                onValueChange = { updateRating = it },
-                label = { Text("Rating (1-5)") },
-                modifier = Modifier.fillMaxWidth()
-            )
+            OutlinedTextField(value = updateUserId, onValueChange = { updateUserId = it }, label = { Text("User ID") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = updateMealId, onValueChange = { updateMealId = it }, label = { Text("Meal ID") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = updateComment, onValueChange = { updateComment = it }, label = { Text("Komentar") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(value = updateRating, onValueChange = { updateRating = it }, label = { Text("Rating (1-5)") }, modifier = Modifier.fillMaxWidth())
 
             Spacer(Modifier.height(8.dp))
-
             Button(
                 onClick = {
                     val updated = ReviewCreate(
@@ -228,21 +158,15 @@ fun ReviewsPage(
                         comment = updateComment,
                         rating = updateRating.toIntOrNull() ?: 0
                     )
-
-                    reviewToEdit.id?.let { id ->
-                        viewModel.updateReview(id, updated)
-                        selectedReview = null // zatvori formu nakon spremanja
-                    }
+                    reviewToEdit.id?.let { id -> viewModel.updateReview(id, updated); selectedReview = null }
                 },
                 modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Spremi promjene")
-            }
+            ) { Text("Spremi promjene") }
 
             Spacer(Modifier.height(24.dp))
         }
-
     }
 }
+
 
 
