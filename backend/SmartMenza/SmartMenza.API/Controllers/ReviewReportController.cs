@@ -23,7 +23,7 @@ namespace SmartMenza.API.Controllers
         {
             var reports = await _reviewReportService.GetAllReportsAsync();
 
-            return Ok(new SuccessfulResponseBody<IEnumerable<ReviewReportDetailsDto>>(reports));
+            return Ok(new SuccessfulResponseBody<ReviewReportDetailsDto>(reports));
         }
 
 
@@ -52,7 +52,7 @@ namespace SmartMenza.API.Controllers
         {
             var reports = await _reviewReportService.GetPendingReportsAsync();
 
-            return Ok(new SuccessfulResponseBody<IEnumerable<ReviewReportDetailsDto>>(reports));
+            return Ok(new SuccessfulResponseBody<ReviewReportDetailsDto>(reports));
         }
 
         [HttpPut("reject/{reportId}")]

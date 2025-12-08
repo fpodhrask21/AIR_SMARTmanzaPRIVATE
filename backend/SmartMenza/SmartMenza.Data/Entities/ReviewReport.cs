@@ -8,7 +8,7 @@ namespace SmartMenza.Data.Entities
     {
         public int Id { get; set; }
         public string Reason { get; set; } = string.Empty;
-        public DateTime CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // User who reported the review
         public int ReporterUserId { get; set; }

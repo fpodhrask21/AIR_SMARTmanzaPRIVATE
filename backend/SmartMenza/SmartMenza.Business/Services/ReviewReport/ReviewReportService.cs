@@ -36,13 +36,13 @@ namespace SmartMenza.Business.Services.ReviewReport
             return _mapper.Map<ReviewReportDetailsDto>(newReportEntity);
         }
 
-        public async Task<IReadOnlyList<ReviewReportDetailsDto>> GetAllReportsAsync()
+        public async Task<List<ReviewReportDetailsDto>> GetAllReportsAsync()
         {
             var reports = await _repository.GetAll()
                 .Include(r => r.ReporterUser)
                 .ToListAsync();
 
-            return _mapper.Map<List<ReviewReportDetailsDto>>(reports).AsReadOnly();
+            return _mapper.Map<List<ReviewReportDetailsDto>>(reports);
         }
 
         public async Task<ReviewReportDetailsDto> GetReportByIdAsync(int reportId)
@@ -55,13 +55,13 @@ namespace SmartMenza.Business.Services.ReviewReport
             return _mapper.Map<ReviewReportDetailsDto>(report);
         }
 
-        public async Task<IReadOnlyList<ReviewReportDetailsDto>> GetPendingReportsAsync()
+        public async Task<List<ReviewReportDetailsDto>> GetPendingReportsAsync()
         {
             var reports = await _repository.GetAll()
                 .Where(r => !r.IsResolved)
                 .ToListAsync();
 
-            return _mapper.Map<List<ReviewReportDetailsDto>>(reports).AsReadOnly();
+            return _mapper.Map<List<ReviewReportDetailsDto>>(reports);
         }
 
         public async Task<bool> RejectReportAsync(int reportId)

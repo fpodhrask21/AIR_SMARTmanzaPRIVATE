@@ -132,9 +132,7 @@ namespace SmartMenza.Data.Static
                     Id = 1,
                     ReporterUserId = 3,
                     ReviewId = 4,
-                    Reason = "Uvredljiv komentar",
-                    CreatedAt = DateTime.Today,
-                    IsResolved = false
+                    Reason = "Uvredljiv komentar"
                 }
             );
 

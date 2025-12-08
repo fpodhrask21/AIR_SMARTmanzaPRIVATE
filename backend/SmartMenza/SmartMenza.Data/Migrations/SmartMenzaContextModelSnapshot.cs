@@ -536,7 +536,7 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
+                            CreatedAt = new DateTime(2025, 12, 7, 21, 24, 23, 669, DateTimeKind.Utc).AddTicks(2471),
                             IsResolved = false,
                             Reason = "Uvredljiv komentar",
                             ReporterUserId = 3,
@@ -627,7 +627,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Marko",
                             LastName = "Horvat",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$iotU9VtMG4juk7si1wwphe0Jc.cL1iLRydemXwMXHb6EP1Ulf7l8e",
+                            PasswordHash = "$2a$11$pX6f4AKKLFE7tdg.ivjDx.qbLI9oirwQc5fZT4vnXosBXW3rL7FA6",
                             RoleId = 2
                         },
                         new
@@ -637,7 +637,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Ivo",
                             LastName = "Ivic",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$WT/KOVpGOMQNEJM2dcLsCONRLYbnDz.ztNBTspc3TUXDSjCWSp3RG",
+                            PasswordHash = "$2a$11$EgHkxO562FyRvCpdymQf.u/vru1S7LUd4FBFhAdRse4ucvWhwR37O",
                             RoleId = 2
                         },
                         new
@@ -647,7 +647,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Ivan",
                             LastName = "Novak",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$tool5rW9hj4QpNaLFzHR/uS4ujPuUJi7xBuGTQXOEVwMR/tLjnCw2",
+                            PasswordHash = "$2a$11$1gp2eBzFiew0SrJh.YG2ou8AEx5xL9lTHTem9eBnQZj9TV5NbxoTy",
                             RoleId = 1
                         },
                         new
@@ -657,7 +657,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Petra",
                             LastName = "Tomić",
                             LoginType = "Google",
-                            PasswordHash = "$2a$11$E2.JWSiHPQZXzxpwbsQ3DuB6KkrOuSZX50VjqyuNY/b6PQ2pU430.",
+                            PasswordHash = "$2a$11$lWzV5N5Edfjtzt0Nn88HVO36KaIqf0DqJFcz6W6Ar1ddA2guZwj5.",
                             RoleId = 1
                         });
                 });

@@ -14,13 +14,13 @@ namespace SmartMenza.Business.Services.ReviewReport
         Task<ReviewReportDetailsDto> CreateReportAsync(ReviewReportCreateDto dto);
 
         // Get all pending reports (for admin panel)
-        Task<IReadOnlyList<ReviewReportDetailsDto>> GetAllReportsAsync();
+        Task<List<ReviewReportDetailsDto>> GetAllReportsAsync();
 
         // Get single report by id
         Task<ReviewReportDetailsDto> GetReportByIdAsync(int reportId);
 
         // Get reports for specific review
-        Task<IReadOnlyList<ReviewReportDetailsDto>> GetPendingReportsAsync();
+        Task<List<ReviewReportDetailsDto>> GetPendingReportsAsync();
 
         // Resolve = report valid -> take action (for now: delete report)
         Task<bool> ResolveReportAsync(int reportId);
