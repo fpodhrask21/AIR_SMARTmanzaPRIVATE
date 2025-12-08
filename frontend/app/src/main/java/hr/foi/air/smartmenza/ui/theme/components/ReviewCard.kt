@@ -21,17 +21,20 @@ import hr.foi.air.ws.models.Review
 fun ReviewCard(
     review: Review,
     onEditClick: () -> Unit,
-    onDeleteClick: () -> Unit
+    onDeleteClick: () -> Unit,
+    onReportClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp)
     ) {
-        Text("ID: ${review.id}")
-        Text("User: ${review.userId}")
-        Text("Meal: ${review.mealId}")
-        Text("Rating: ${review.rating}")
+        Text("Id: ${review.id}")
+        Text("Korisnik: ${review.userId}")
+        Text("Ime: ${review.firstName}")
+        Text("Prezime: ${review.lastName}")
+        Text("Jelo Id: ${review.mealId}")
+        Text("Ocjena: ${review.rating}")
         Text("Komentar: ${review.comment}")
 
         Spacer(Modifier.height(6.dp))
@@ -51,6 +54,14 @@ fun ReviewCard(
         ) {
             Text("Obriši")
         }
+
+        Button(
+            onClick = onReportClick,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Prijavi")
+        }
+
     }
 }
 

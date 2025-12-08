@@ -14,6 +14,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import hr.foi.air.smartmenza.navigation.ReportsPage
 import hr.foi.air.smartmenza.navigation.ReviewsPage
 import hr.foi.air.smartmenza.navigation.ValidationTestPage
 import hr.foi.air.smartmenza.ui.theme.SmartMenzaTheme
@@ -25,40 +26,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SmartMenzaTheme {
-                val navController = rememberNavController()
-                Scaffold(
-                    modifier = Modifier.fillMaxSize()
-                ) { innerPadding ->
-                    NavHost(
-                        navController = navController,
-                        startDestination = "reviews",
-                        modifier = Modifier.padding(innerPadding)
-                    ) {
-                        composable("entry") {
-                            //EntryScreen(navController)
-                        }
-
-                        composable("register") {
-                            //RegisterScreen(navController)
-                        }
-
-                        composable("login") {
-                            //LoginScreen(navController)
-                        }
-
-                        composable("home") {
-                            //HomeScreen(navController)
-                        }
-
-                        composable("reviews") {
-                            ReviewsPage()
-                        }
-
-                        composable("validacijaTest") {
-                            ValidationTestPage()
-                        }
-                    }
-                }
+                MainAppNavigation()
             }
         }
     }
