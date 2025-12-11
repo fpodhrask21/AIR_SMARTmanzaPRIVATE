@@ -1,5 +1,6 @@
 package hr.foi.air.login
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -8,51 +9,105 @@ import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import hr.foi.air.login.presentation.LoginUiState
+import hr.foi.air.login.presentation.RegistrationViewModel
 
 @Composable
 fun RegistrationPage(
     onRegistrationSuccess: () -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    // INJEKCIJA VIEWMODELA
+    viewModel: RegistrationViewModel = hiltViewModel()
 ) {
+    // PRAĆENJE STANJA
+    val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
+
+    // Lokalne varijable za formu
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
-    var role by remember { mutableStateOf("") }
+    var role by remember { mutableStateOf("Student") } // Default value
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
 
-    RegistrationScreen(
-        firstName = firstName,
-        onFirstNameChange = { firstName = it },
-        lastName = lastName,
-        onLastNameChange = { lastName = it },
-        email = email,
-        onEmailChange = { email = it },
-        password = password,
-        onPasswordChange = { password = it },
-        confirmPassword = confirmPassword,
-        onConfirmPasswordChange = { confirmPassword = it },
-        role = role,
-        onRoleChange = { role = it },
-        isPasswordVisible = passwordVisible,
-        onPasswordVisibilityToggle = { passwordVisible = !passwordVisible },
-        isConfirmPasswordVisible = confirmPasswordVisible,
-        onConfirmPasswordVisibilityToggle = { confirmPasswordVisible = !confirmPasswordVisible },
-        onRegisterClicked = {
-            // TODO: viewmodel za reg
-        },
-        onBackClicked = onNavigateBack
-    )
+    // LOGIKA: Reagiraj na promjene stanja (Uspjeh/Greška)
+    LaunchedEffect(state) {
+        when (state) {
+            is LoginUiState.Success -> {
+                Toast.makeText(context, "Registracija uspješna!", Toast.LENGTH_SHORT).show()
+                onRegistrationSuccess()
+            }
+            is LoginUiState.Error -> {
+                Toast.makeText(context, (state as LoginUiState.Error).message, Toast.LENGTH_LONG).show()
+            }
+            else -> {}
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        RegistrationScreen(
+            firstName = firstName,
+            onFirstNameChange = { firstName = it },
+            lastName = lastName,
+            onLastNameChange = { lastName = it },
+            email = email,
+            onEmailChange = { email = it },
+            password = password,
+            onPasswordChange = { password = it },
+            confirmPassword = confirmPassword,
+            onConfirmPasswordChange = { confirmPassword = it },
+            role = role,
+            onRoleChange = { role = it },
+            isPasswordVisible = passwordVisible,
+            onPasswordVisibilityToggle = { passwordVisible = !passwordVisible },
+            isConfirmPasswordVisible = confirmPasswordVisible,
+            onConfirmPasswordVisibilityToggle = { confirmPasswordVisible = !confirmPasswordVisible },
+
+            // LOGIKA GUMBA
+            onRegisterClicked = {
+                if (firstName.isBlank() || lastName.isBlank() || email.isBlank() || password.isBlank()) {
+                    Toast.makeText(context, "Molimo ispunite sva polja", Toast.LENGTH_SHORT).show()
+                } else if (password != confirmPassword) {
+                    Toast.makeText(context, "Lozinke se ne podudaraju", Toast.LENGTH_SHORT).show()
+                } else {
+                    // Pozivamo ViewModel
+                    viewModel.register(
+                        firstName = firstName,
+                        lastName = lastName,
+                        email = email,
+                        pass = password,
+                        confirmPass = confirmPassword
+                    )
+                }
+            },
+            onBackClicked = onNavigateBack
+        )
+
+        // LOADING OVERLAY
+        if (state is LoginUiState.Loading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .wrapContentSize(Alignment.Center)
+            ) {
+                CircularProgressIndicator(color = Color.Black)
+            }
+        }
+    }
 }
 
 
@@ -160,7 +215,7 @@ private fun RegistrationScreen(
         Spacer(modifier = Modifier.height(18.dp))
 
         var expanded by remember { mutableStateOf(false) }
-        val roles = listOf("Student", "Zaposlenik") // TODO: Dohvatiti uloge s servera
+        val roles = listOf("Student", "Zaposlenik")
 
         ExposedDropdownMenuBox(
             expanded = expanded,

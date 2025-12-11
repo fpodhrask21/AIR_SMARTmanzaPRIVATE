@@ -8,5 +8,6 @@ interface AuthApi {
     @POST("/api/Auth/login")
     suspend fun login(@Body request: LoginRequest): LoginResponse
 
-
+    @POST("/api/Auth/register")
+    suspend fun register(@Body request: RegisterRequest): LoginResponse
 }
