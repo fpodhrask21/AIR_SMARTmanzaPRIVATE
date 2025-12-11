@@ -23,9 +23,9 @@ interface ReportService {
     @POST("ReviewReport")
     suspend fun createReviewReport(@Body report: CreateReport): SuccessfulResponseBody<Report>
 
-    @PUT("ReviewReport/reject/{reportId}")
+    @PUT("ReviewReport/{reportId}/reject")
     suspend fun rejectReviewReport(@Path("reportId") reportId: Int): SuccessfulResponseBody<Report>
 
-    @PUT("ReviewReport/resolve/{reportId}")
+    @PUT("ReviewReport/{reportId}resolve")
     suspend fun resolveReviewReport(@Path("reportId") reportId: Int): SuccessfulResponseBody<Report>
 }

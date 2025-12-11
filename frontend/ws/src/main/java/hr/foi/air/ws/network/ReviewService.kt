@@ -15,7 +15,7 @@ interface ReviewService {
     @GET("review/{mealId}")
     suspend fun getReviews(@Path("mealId") mealId: Int): SuccessfulResponseBody<Review>
 
-    @GET("review/{mealId}/{sortId}")
+    @GET("review/{mealId}/sorted/{sortId}")
     suspend fun getReviewsSorted(@Path("mealId") mealId: Int, @Path("sortId") sortId: Int): SuccessfulResponseBody<Review>
 
     @POST("review")
