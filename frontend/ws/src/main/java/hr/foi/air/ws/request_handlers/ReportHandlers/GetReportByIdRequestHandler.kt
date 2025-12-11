@@ -11,7 +11,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class GetReportByIdRequestHandler(private val reportId: Int) : RequestHandler<Report> {
+/*class GetReportByIdRequestHandler(private val reportId: Int) : RequestHandler<Report> {
 
     override fun sendRequest(responseListener: ResponseListener<Report>) {
         val service = NetworkService.reportService
@@ -39,4 +39,4 @@ class GetReportByIdRequestHandler(private val reportId: Int) : RequestHandler<Re
             }
         })
     }
-}
+}*/

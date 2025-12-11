@@ -5,7 +5,7 @@ import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.network.NetworkService
 import hr.foi.air.ws.request_handlers.TemplateRequestHandler
 import retrofit2.Call
-
+/*
 class GetReviewsUnifiedHandler(
     private val mealId: Int,
     private val sortId: Int
@@ -19,4 +19,4 @@ class GetReviewsUnifiedHandler(
         else
             service.getReviewsSorted(mealId, sortId)
     }
-}
+}*/

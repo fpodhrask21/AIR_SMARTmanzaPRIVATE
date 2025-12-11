@@ -10,7 +10,7 @@ import hr.foi.air.ws.network.NetworkService
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-
+/*
 class GetReportsRequestHandler() : RequestHandler<Report> {
 
     override fun sendRequest(responseListener: ResponseListener<Report>) {
@@ -39,4 +39,4 @@ class GetReportsRequestHandler() : RequestHandler<Report> {
             }
         })
     }
-}
+}*/

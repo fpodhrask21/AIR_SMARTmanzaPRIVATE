@@ -5,7 +5,7 @@ import hr.foi.air.ws.models.Report
 import hr.foi.air.ws.network.NetworkService
 import hr.foi.air.ws.request_handlers.TemplateRequestHandler
 import retrofit2.Call
-
+/*
 class PutReportRequestHandler (
     private val reportId: Int
 ) : TemplateRequestHandler<Report>() {
@@ -14,4 +14,4 @@ class PutReportRequestHandler (
         val service = NetworkService.reportService
         return service.rejectReviewReport(reportId)
     }
-}
+}*/

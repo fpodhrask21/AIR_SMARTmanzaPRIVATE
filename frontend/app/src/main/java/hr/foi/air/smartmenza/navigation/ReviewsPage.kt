@@ -49,7 +49,7 @@ fun ReviewsPage(
     var inputMealId by remember { mutableStateOf("") }
     var selectedReview by remember { mutableStateOf<Review?>(null) }
 
-    // Fields for new review
+     //new review
     var userId by remember { mutableStateOf("") }
     var mealId by remember { mutableStateOf("") }
     var comment by remember { mutableStateOf("") }
@@ -60,14 +60,13 @@ fun ReviewsPage(
     var selectedSortText by remember { mutableStateOf("Bez sortiranja") }
     var selectedSortId by remember { mutableStateOf(0) }
 
-
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        // ---------- NOVA RECENZIJA ----------
+        // ---------- NOVA RECENZIJA
         Text("Dodaj novu recenziju", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
@@ -117,7 +116,7 @@ fun ReviewsPage(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // ---------- PRIKAZ RECENZIJA ----------
+        // ---------- PRIKAZ RECENZIJA
         Text("Prikaz recenzija", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
 
@@ -129,10 +128,6 @@ fun ReviewsPage(
         )
 
         Spacer(Modifier.height(12.dp))
-
-        // =============================
-        //   SEGMENTED BUTTON SORT
-        // =============================
 
         val sortOptions = listOf(
             "Bez" to 0,
@@ -197,7 +192,7 @@ fun ReviewsPage(
                         }
                     )
 
-                    // ---------- PRIKAZ REPORTOVA ZA OVAJ REVIEW ----------
+                    // ---------- PRIKAZ REPORTOVA ZA OVAJ REVIEW
                     reports.filter { it.reviewId == review.id }.forEach { report ->
                         Row(modifier = Modifier.fillMaxWidth().padding(4.dp)) {
                             Text("Report: ${report.reason}", modifier = Modifier.weight(1f))
@@ -218,7 +213,7 @@ fun ReviewsPage(
                 }
             }
 
-            // ---------- UREDI RECENZIJU ----------
+            // ---------- UREDI RECENZIJU
             selectedReview?.let { reviewToEdit ->
                 var updateUserId by remember { mutableStateOf(reviewToEdit.userId.toString()) }
                 var updateMealId by remember { mutableStateOf(reviewToEdit.mealId.toString()) }

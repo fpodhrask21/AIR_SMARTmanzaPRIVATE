@@ -3,7 +3,6 @@ package hr.foi.air.ws.network
 import hr.foi.air.core.network.models.SuccessfulResponseBody
 import hr.foi.air.ws.models.CreateReport
 import hr.foi.air.ws.models.Report
-import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -13,20 +12,20 @@ import retrofit2.http.Path
 interface ReportService {
 
     @GET("ReviewReport")
-    fun getReviewReports(): Call<SuccessfulResponseBody<Report>>
+    suspend fun getReviewReports(): SuccessfulResponseBody<Report>
 
     @GET("ReviewReport/{reportId}")
-    fun getReviewReportById(@Path("reportId") reportId: Int): Call<SuccessfulResponseBody<Report>>
+    suspend fun getReviewReportById(@Path("reportId") reportId: Int): SuccessfulResponseBody<Report>
 
     @GET("ReviewReport/pending")
-    fun getPendingReviewReports(): Call<SuccessfulResponseBody<Report>>
+    suspend fun getPendingReviewReports(): SuccessfulResponseBody<Report>
 
     @POST("ReviewReport")
-    fun createReviewReport(@Body report: CreateReport): Call<SuccessfulResponseBody<Report>>
+    suspend fun createReviewReport(@Body report: CreateReport): SuccessfulResponseBody<Report>
 
     @PUT("ReviewReport/reject/{reportId}")
-    fun rejectReviewReport(@Path("reportId") reportId: Int): Call<SuccessfulResponseBody<Report>>
+    suspend fun rejectReviewReport(@Path("reportId") reportId: Int): SuccessfulResponseBody<Report>
 
     @PUT("ReviewReport/resolve/{reportId}")
-    fun resolveReviewReport(@Path("reportId") reportId: Int): Call<SuccessfulResponseBody<Report>>
+    suspend fun resolveReviewReport(@Path("reportId") reportId: Int): SuccessfulResponseBody<Report>
 }

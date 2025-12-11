@@ -11,7 +11,7 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-class GetReportPendingRequestHandler() : RequestHandler<Report> {
+/*class GetReportPendingRequestHandler() : RequestHandler<Report> {
 
     override fun sendRequest(responseListener: ResponseListener<Report>) {
         val service = NetworkService.reportService
@@ -39,4 +39,4 @@ class GetReportPendingRequestHandler() : RequestHandler<Report> {
             }
         })
     }
-}
+}*/
