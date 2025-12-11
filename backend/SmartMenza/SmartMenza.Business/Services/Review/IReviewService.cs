@@ -1,4 +1,5 @@
 ﻿using SmartMenza.Business.Models.Review;
+using SmartMenza.Data.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,8 @@ namespace SmartMenza.Business.Services.Review
 
         Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto dto);
 
+        Task<bool> DoesMealExist(int mealId);
+
         Task<ReviewCreateDto> UpdateReviewAsync(int reviewId, ReviewCreateDto dto);
 
         Task DeleteReviewAsync(int mealId, int userId);
@@ -20,5 +23,7 @@ namespace SmartMenza.Business.Services.Review
         Task<List<ReviewResponseDto>> GetReviewsByMealIdAsync(int id);
 
         Task<double> GetAverageRatingForMealAsync(int mealId);
+
+        Task<List<ReviewResponseDto>> GetReviewsByMealIdSortIdAsync(int mealId, int sortId);
     }
 }

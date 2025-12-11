@@ -6,7 +6,7 @@ import hr.foi.air.ws.models.ReviewCreate
 import hr.foi.air.ws.network.NetworkService
 import hr.foi.air.ws.request_handlers.TemplateRequestHandler
 import retrofit2.Call
-
+/*
 class PutReviewRequestHandler(
     private val reviewId: Int,
     private val body: ReviewCreate
@@ -16,4 +16,4 @@ class PutReviewRequestHandler(
         val service = NetworkService.reviewService
         return service.updateReview(reviewId, body)
     }
-}
+}*/

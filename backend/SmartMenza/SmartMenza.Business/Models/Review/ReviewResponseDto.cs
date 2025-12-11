@@ -19,5 +19,7 @@ namespace SmartMenza.Business.Models.Review
 
         public int MealId { get; set; }
         public string MealName { get; set; } = string.Empty;
+
+        public bool IsHidden { get; set; }
     }
 }

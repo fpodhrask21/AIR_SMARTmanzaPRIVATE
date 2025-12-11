@@ -5,7 +5,7 @@ import hr.foi.air.core.network.models.SuccessfulResponseBody
 import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.network.NetworkService
 import retrofit2.Call
-
+/*
 class DeleteReviewRequestHandler(
     private val mealId: Int,
     private val userId: Int) : TemplateRequestHandler<Any>() {
@@ -14,4 +14,4 @@ class DeleteReviewRequestHandler(
         val service = NetworkService.reviewService
         return service.deleteReview(mealId, userId)
     }
-}
+}*/

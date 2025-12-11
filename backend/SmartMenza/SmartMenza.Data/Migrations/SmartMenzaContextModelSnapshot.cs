@@ -260,22 +260,32 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatorId = 2
+                             CreatorId = 2,
+                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+
                         },
                         new
                         {
                             Id = 2,
-                            CreatorId = 1
+                            CreatorId = 1,
+                            Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak"
                         },
                         new
                         {
                             Id = 3,
-                            CreatorId = 2
+
+                            CreatorId = 2,
+                            Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera"
                         },
                         new
                         {
                             Id = 4,
-                            CreatorId = 2
+
+                            CreatorId = 2,
+                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak"
                         });
                 });
 
@@ -568,8 +578,89 @@ namespace SmartMenza.Data.Migrations
                             Comment = "Čokoladni kolač je savršen!",
                             Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 6,
+                            Rating = 2,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Comment = "Odličan pileći odrezak, very juicy!",
+                            Date = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 1,
+                            Rating = 3,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Comment = "Dobar rižoto, moglo bi biti više sira.",
+                            Date = new DateTime(2025, 12, 2, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 2,
+                            Rating = 1,
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Comment = "Najbolji gulaš u menzi!",
+                            Date = new DateTime(2025, 12, 1, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 3,
                             Rating = 5,
                             UserId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Comment = "Čokoladni kolač je savršen!",
+                            Date = new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealId = 6,
+                            Rating = 3,
+                            UserId = 1
+                        });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsResolved")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ReporterUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReviewId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReporterUserId");
+
+                    b.HasIndex("ReviewId");
+
+                    b.ToTable("ReviewReports", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 7, 21, 24, 23, 669, DateTimeKind.Utc).AddTicks(2471),
+                            IsResolved = false,
+                            Reason = "Uvredljiv komentar",
+                            ReporterUserId = 3,
+                            ReviewId = 4
                         });
                 });
 
@@ -771,6 +862,25 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("Meal");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
+                {
+                    b.HasOne("User", "ReporterUser")
+                        .WithMany()
+                        .HasForeignKey("ReporterUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SmartMenza.Data.Entities.Review", "Review")
+                        .WithMany()
+                        .HasForeignKey("ReviewId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ReporterUser");
+
+                    b.Navigation("Review");
                 });
 
             modelBuilder.Entity("User", b =>
