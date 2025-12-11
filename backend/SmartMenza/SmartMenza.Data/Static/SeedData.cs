@@ -20,7 +20,7 @@ namespace SmartMenza.Data.Static
                     Id = 1,
                     FirstName = "Marko",
                     LastName = "Horvat",
-                    Email = "marko@menza.hr",
+                    Email = "marko.horvat@menza.hr",
                     RoleId = 2
                 },
                 new User
