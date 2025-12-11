@@ -8,5 +8,10 @@ namespace SmartMenza.Business.Models
 {
     public class NutritionalGoalDto
     {
+        public int DailyCalories { get; set; }
+        public int DailyProtein { get; set; }
+        public int DailyFat { get; set; }
+
+        public int UserId { get; set; }
     }
 }

@@ -4,6 +4,8 @@ using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
 using SmartMenza.Business.Services.Authentication;
 using SmartMenza.Business.Services.Authentication.Strategies;
+using SmartMenza.Business.Services.Menu;
+using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
@@ -22,11 +24,15 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtService, JwtService>(); // Mora postojati implementacija
+
+builder.Services.AddScoped<IMenuService, MenuService>();
+builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
 builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
 
 //Repositories
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
+builder.Services.AddScoped<IRepository<NutritionGoal>, Repository<NutritionGoal>>();
 builder.Services.AddScoped<IRepository<User>, Repository<User>>();
 builder.Services.AddScoped<IRepository<UserAuthProvider>, Repository<UserAuthProvider>>();
 

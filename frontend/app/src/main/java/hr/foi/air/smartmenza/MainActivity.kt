@@ -1,69 +1,61 @@
 package hr.foi.air.smartmenza
 
+import EntryPage
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dagger.hilt.android.AndroidEntryPoint
+import hr.foi.air.login.RegistrationPage
+import hr.foi.air.login.presentation.LoginPage
+import hr.foi.air.smartmenza.navigation.ReviewsPage
+import hr.foi.air.smartmenza.navigation.ValidationTestPage
 import hr.foi.air.smartmenza.ui.theme.SmartMenzaTheme
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             SmartMenzaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
                 val navController = rememberNavController()
-                    NavHost(navController, startDestination = "entry") {
-                        //dodavanje stranica za navigaciju
-                        composable("entry") {
-                            //EntryScreen(navController) //napraviti entryscreen
-                        }
+                NavHost(navController, startDestination = "entry") {
+                    composable("entry") {
+                        EntryPage(
+                            onLoginClicked = { navController.navigate("login") },
+                            onRegisterClicked = { navController.navigate("register") }
+                        )
+                    }
 
-                        composable("register") {
-                            //RegisterScreen(navController) //napraviti register screen
-                        }
+                    composable("register") {
+                        RegistrationPage(
+                            onNavigateBack = { navController.popBackStack() },
+                            onRegistrationSuccess = { /*Reg logika*/ }
+                        )
+                    }
 
-                        composable("login") {
-                            //LoginScreen(navController) //napraviti login screen
-                        }
+                    composable("login") {
+                        LoginPage()
+                    }
 
-                        composable("home") {
-                            //HomeScreen(navController) //napraviti home screen
-                        }
+                    composable("home") {
+                        Text(text = "Ovdje ide Home Screen")
+                    }
+
+                    composable("reviews") {
+                        ReviewsPage()
+                    }
+
+                    composable("validacijaTest") {
+                        ValidationTestPage()
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SmartMenzaTheme {
-        Greeting("Android")
     }
 }

@@ -38,7 +38,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.HasIndex(u => u.Email)
                .IsUnique();
-        
+
 
         // Relacija: User -> Reviews
         builder.HasMany(u => u.Reviews)

@@ -39,6 +39,23 @@ namespace SmartMenza.Business.Services
             return _mapper.Map<ReviewCreateDto>(newReviewEntity);
         }
 
+        public async Task<ReviewResponseDto> GetReviewByIdAsync(int id)
+        {
+            var review = await _repository.GetByIdAsync(id);
+            return _mapper.Map<ReviewResponseDto>(review);
+        }
+
+        public async Task<List<ReviewResponseDto>> GetReviewsByMealIdAsync(int mealId)
+        {
+            var reviews = await _repository.GetAll()
+                .Where(x => x.MealId == mealId)
+                .Include(x => x.User)
+                .Include(x => x.Meal)
+                .ToListAsync();
+
+            return _mapper.Map<List<ReviewResponseDto>>(reviews);
+        }
+
         public async Task<ReviewCreateDto> UpdateReviewAsync(int reviewId, ReviewCreateDto reviewDto)
         {
             var existingReview = await _repository.GetAll()
@@ -57,7 +74,6 @@ namespace SmartMenza.Business.Services
             return _mapper.Map<ReviewCreateDto>(existingReview);
         }
 
-
         public async Task DeleteReviewAsync(int mealId, int userId)
         {
             var review = await _repository.GetAll().FirstOrDefaultAsync(r => r.MealId == mealId && r.UserId == userId);
@@ -69,17 +85,18 @@ namespace SmartMenza.Business.Services
             await _repository.SaveAsync();
         }
 
-        public async Task<ReviewResponseDto> GetReviewByIdAsync(int id)
+        public async Task<double> GetAverageRatingForMealAsync(int mealId)
         {
-            var review = await _repository.GetByIdAsync(id);
-            return _mapper.Map<ReviewResponseDto>(review);
+            var reviews = await _repository.GetAll()
+                .Where(r => r.MealId == mealId)
+                .ToListAsync();
+            if (reviews.Count == 0)
+            {
+                return 0;
+            }
+            double averageRating = reviews.Average(r => r.Rating);
+            return averageRating;
         }
 
-        public List<ReviewResponseDto> GetReviewsByMealIdAsync(int mealId)
-        {
-            var reviews = _repository.GetAll();
-            reviews = reviews.Where(x => x.MealId == mealId);
-            return _mapper.Map<List<ReviewResponseDto>>(reviews);
-        }
     }
 }
