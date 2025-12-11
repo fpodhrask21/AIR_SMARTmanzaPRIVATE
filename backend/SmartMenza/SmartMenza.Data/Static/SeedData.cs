@@ -115,14 +115,14 @@ namespace SmartMenza.Data.Static
 
             // ========= REVIEWS =========
             modelBuilder.Entity<Review>().HasData(
-                new Review { Id = 1, UserId = 1, MealId = 1, Rating = 5, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
-                new Review { Id = 2, UserId = 2, MealId = 2, Rating = 4, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
-                new Review { Id = 3, UserId = 1, MealId = 3, Rating = 5, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
-                new Review { Id = 4, UserId = 2, MealId = 6, Rating = 2, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-3) },
-                new Review { Id = 5, UserId = 2, MealId = 1, Rating = 3, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-4) },
-                new Review { Id = 6, UserId = 1, MealId = 2, Rating = 1, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-5) },
-                new Review { Id = 7, UserId = 2, MealId = 3, Rating = 5, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-6) },
-                new Review { Id = 8, UserId = 1, MealId = 6, Rating = 3, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-7) }
+                new Review { Id = 1, UserId = 1, MealId = 1, Rating = 5, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
+                new Review { Id = 2, UserId = 2, MealId = 2, Rating = 4, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
+                new Review { Id = 3, UserId = 1, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
+                new Review { Id = 4, UserId = 2, MealId = 6, Rating = 2, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-3) },
+                new Review { Id = 5, UserId = 2, MealId = 1, Rating = 3, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-4) },
+                new Review { Id = 6, UserId = 1, MealId = 2, Rating = 1, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-5) },
+                new Review { Id = 7, UserId = 2, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-6) },
+                new Review { Id = 8, UserId = 1, MealId = 6, Rating = 3, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-7) }
             );
 
             // ========= REVIEW REPORTS =========

@@ -28,6 +28,14 @@ namespace SmartMenza.Business.Services.ReviewReport
 
         public async Task<ReviewReportDetailsDto> CreateReportAsync(ReviewReportCreateDto dto)
         {
+            var review = await _reviewRepository.GetByIdAsync(dto.ReviewId);
+
+            if (review == null)
+            {
+                return null;
+                //throw new ArgumentException("The review being reported does not exist.");
+            }
+
             var newReportEntity = _mapper.Map<Data.Entities.ReviewReport>(dto);
 
             _repository.Add(newReportEntity);
@@ -82,23 +90,22 @@ namespace SmartMenza.Business.Services.ReviewReport
 
         public async Task<bool> ResolveReportAsync(int reportId)
         {
-            var report = await _repository.GetByIdAsync(reportId);
+            var report = await _repository.GetAll()
+                .Include(r => r.Review)
+                .FirstOrDefaultAsync(r => r.Id == reportId);
 
             if (report == null)
             {
                 return false;
             }
 
-            var review = await _reviewRepository.GetByIdAsync(report.ReviewId);
-
             report.IsResolved = true;
 
-            if (review != null)
+            if (report.Review != null)
             {
-                _context.Reviews.Attach(review);
-                _reviewRepository.Delete(review);
+                _context.Reviews.Attach(report.Review);
+                _reviewRepository.Delete(report.Review);
             }
-
 
             _repository.Update(report);
             await _repository.SaveAsync(); //jer se koristi isti dbContext, promjene ce biti spremljene zajedno

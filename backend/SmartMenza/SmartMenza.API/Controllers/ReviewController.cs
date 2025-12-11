@@ -30,6 +30,9 @@ namespace SmartMenza.API.Controllers
         [HttpPost]
         public async Task<ActionResult<ReviewCreateDto>> CreateReview([FromBody] ReviewCreateDto review)
         {
+            if (!await _reviewService.DoesMealExist(review.MealId))
+                return NotFound(new { message = "Meal does not exist" });
+
             var result = await _reviewService.CreateReviewAsync(review);
 
             if (result == null)
@@ -46,7 +49,7 @@ namespace SmartMenza.API.Controllers
             if (result == null)
                 return NotFound(new { message = "Review not found." });
 
-            return Ok(result);
+            return Ok(new SuccessfulResponseBody<ReviewCreateDto>(result));
         }
 
         [HttpDelete("{mealId}/{userId}")]
@@ -68,7 +71,7 @@ namespace SmartMenza.API.Controllers
             return Ok(new SuccessfulResponseBody<double>(averageRating));
         }
 
-        [HttpGet("{mealId}/{sortId}")]
+        [HttpGet("{mealId}/sorted/{sortId}")]
         public async Task<ActionResult<List<ReviewResponseDto>>> GetSortedReviews(int mealId, int sortId)
         {
             var reviews = await _reviewService.GetReviewsByMealIdSortIdAsync(mealId, sortId);

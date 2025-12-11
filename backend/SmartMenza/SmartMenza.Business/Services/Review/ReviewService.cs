@@ -39,9 +39,15 @@ namespace SmartMenza.Business.Services
             return _mapper.Map<ReviewCreateDto>(newReviewEntity);
         }
 
+        public async Task<bool> DoesMealExist(int mealId)
+        {
+            return await _repository.GetAll().AnyAsync(m => m.Id == mealId);
+        }
+
         public async Task<ReviewResponseDto> GetReviewByIdAsync(int id)
         {
             var review = await _repository.GetByIdAsync(id);
+
             return _mapper.Map<ReviewResponseDto>(review);
         }
 
@@ -52,6 +58,9 @@ namespace SmartMenza.Business.Services
                 .Include(x => x.User)
                 .Include(x => x.Meal)
                 .ToListAsync();
+
+            if (reviews.Count == 0)
+                return null;
 
             return _mapper.Map<List<ReviewResponseDto>>(reviews);
         }
@@ -90,10 +99,12 @@ namespace SmartMenza.Business.Services
             var reviews = await _repository.GetAll()
                 .Where(r => r.MealId == mealId)
                 .ToListAsync();
+
             if (reviews.Count == 0)
             {
                 return 0;
             }
+
             double averageRating = reviews.Average(r => r.Rating);
             return averageRating;
         }

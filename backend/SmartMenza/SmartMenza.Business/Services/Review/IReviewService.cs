@@ -14,6 +14,8 @@ namespace SmartMenza.Business.Services.Review
 
         Task<ReviewCreateDto> CreateReviewAsync(ReviewCreateDto dto);
 
+        Task<bool> DoesMealExist(int mealId);
+
         Task<ReviewCreateDto> UpdateReviewAsync(int reviewId, ReviewCreateDto dto);
 
         Task DeleteReviewAsync(int mealId, int userId);

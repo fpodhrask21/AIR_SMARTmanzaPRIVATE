@@ -14,6 +14,7 @@ namespace SmartMenza.Data.Entities
         public DateTime Date { get; set; }
         public string Comment { get; set; } = string.Empty;
         public int Rating { get; set; }
+        public bool IsHidden { get; set; } = false;
 
         public int UserId { get; set; }
         public User User { get; set; } = null!;

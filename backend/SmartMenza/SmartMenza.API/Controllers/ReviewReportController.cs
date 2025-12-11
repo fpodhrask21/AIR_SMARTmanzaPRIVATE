@@ -44,25 +44,32 @@ namespace SmartMenza.API.Controllers
         {
             var createdReport = await _reviewReportService.CreateReportAsync(reportDto);
 
+            if (createdReport == null)
+            {
+                return BadRequest(new { message = "Failed to create report. Check if review exists or if data are valid" });
+            }
+
             return Ok(new SuccessfulResponseBody<ReviewReportDetailsDto>(createdReport));
         }
 
         [HttpGet("pending")]
-        public async Task<ActionResult<List<ReviewReportDetailsDto>>> GetReportsForReview()
+        public async Task<ActionResult<List<ReviewReportDetailsDto>>> GetPendingReports()
         {
             var reports = await _reviewReportService.GetPendingReportsAsync();
 
             return Ok(new SuccessfulResponseBody<ReviewReportDetailsDto>(reports));
         }
 
-        [HttpPut("reject/{reportId}")]
+        [HttpPut("{reportId}/reject")]
         public async Task<ActionResult> RejectReport(int reportId)
         {
             var success = await _reviewReportService.RejectReportAsync(reportId);
+
             if (!success)
             {
                 return NotFound(new { message = "Report not found." });
             }
+
             return Ok(new
             {
                 success = true,
@@ -70,14 +77,16 @@ namespace SmartMenza.API.Controllers
             });
         }
 
-        [HttpPut("resolve/{reportId}")]
+        [HttpPut("{reportId}/resolve")]
         public async Task<ActionResult> AcceptReport(int reportId)
         {
             var success = await _reviewReportService.ResolveReportAsync(reportId);
+
             if (!success)
             {
                 return NotFound(new { message = "Report not found." });
             }
+
             return Ok(new
             {
                 success = true,
