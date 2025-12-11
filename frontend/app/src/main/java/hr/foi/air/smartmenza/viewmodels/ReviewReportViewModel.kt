@@ -18,15 +18,15 @@ import hr.foi.air.ws.request_handlers.ReportHandlers.PostReportRequestHandler
 import hr.foi.air.ws.request_handlers.ReportHandlers.PutReportRequestHandler
 import hr.foi.air.ws.request_handlers.ReviewHandlers.DeleteReviewRequestHandler
 import hr.foi.air.ws.request_handlers.ReviewHandlers.PostReviewRequestHandler
-import hr.foi.air.ws.request_handlers.ReviewHandlers.GetReviewRequestHandler
+import hr.foi.air.ws.request_handlers.ReviewHandlers.GetReviewsUnifiedHandler
 import hr.foi.air.ws.request_handlers.ReviewHandlers.PutReviewRequestHandler
 
 class ReviewReportViewModel : ViewModel() {
     private val _reviews = MutableLiveData<List<Review>>(emptyList())
     val reviews: LiveData<List<Review>> = _reviews
 
-    fun getReviews(mealId: Int) {
-        val handler = GetReviewRequestHandler(mealId)
+    fun getReviews(mealId: Int, sortId: Int) {
+        val handler = GetReviewsUnifiedHandler(mealId, sortId)
 
         handler.sendRequest(object : ResponseListener<Review> {
 
@@ -37,7 +37,7 @@ class ReviewReportViewModel : ViewModel() {
 
             override fun onErrorResponse(response: ErrorResponseBody) {
                 Log.e("Backend", "Backend error while loading reviews: ${response.message}")
-                _reviews.value = emptyList() // očisti ako nema rezultata ili error
+                _reviews.value = emptyList()
             }
 
             override fun onNetworkFailure(t: Throwable) {
@@ -45,6 +45,7 @@ class ReviewReportViewModel : ViewModel() {
             }
         })
     }
+
     fun createReview(body: ReviewCreate) {
         val handler = PostReviewRequestHandler(body)
 
@@ -52,7 +53,7 @@ class ReviewReportViewModel : ViewModel() {
 
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
                 Log.d("Backend", "Review successfully created")
-                getReviews(body.mealId)
+                getReviews(body.mealId, 0)
             }
 
             override fun onErrorResponse(response: ErrorResponseBody) {
@@ -71,7 +72,7 @@ class ReviewReportViewModel : ViewModel() {
 
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<Review>) {
                 Log.d("Backend", "Review successfully updated")
-                getReviews(body.mealId)
+                getReviews(body.mealId, 0)
             }
 
             override fun onErrorResponse(response: ErrorResponseBody) {
@@ -92,7 +93,7 @@ class ReviewReportViewModel : ViewModel() {
 
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<Any>) {
                 Log.d("Backend", "Review successfully deleted")
-                getReviews(mealId)
+                getReviews(mealId, 0)
             }
 
             override fun onErrorResponse(response: ErrorResponseBody) {
@@ -220,5 +221,4 @@ class ReviewReportViewModel : ViewModel() {
             override fun onNetworkFailure(t: Throwable) { Log.e("Backend", "Network failure while resolving report: ${t.message}") }
         })
     }
-
 }
