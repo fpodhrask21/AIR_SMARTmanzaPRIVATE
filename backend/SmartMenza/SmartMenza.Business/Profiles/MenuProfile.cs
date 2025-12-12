@@ -2,10 +2,7 @@
 using SmartMenza.Business.Models.Menu;
 using SmartMenza.Data.Entities;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartMenza.Business.Profiles
 {
@@ -23,13 +20,15 @@ namespace SmartMenza.Business.Profiles
                 .ForMember(dest => dest.Category,
                     opt => opt.MapFrom(src => src.Meal.Category))
                 .ForMember(dest => dest.Calories,
-                    opt => opt.MapFrom(src => src.Meal.NutritionalValue != null
-                        ? src.Meal.NutritionalValue.Calories
-                        : 0))
+                    opt => opt.MapFrom(src =>
+                        src.Meal.NutritionalValue != null
+                            ? src.Meal.NutritionalValue.Calories
+                            : 0))
                 .ForMember(dest => dest.Proteins,
-                    opt => opt.MapFrom(src => src.Meal.NutritionalValue != null
-                        ? src.Meal.NutritionalValue.Protein
-                        : 0))
+                    opt => opt.MapFrom(src =>
+                        src.Meal.NutritionalValue != null
+                            ? src.Meal.NutritionalValue.Protein
+                            : 0))
                 .ForMember(dest => dest.AverageRating,
                     opt => opt.MapFrom(src =>
                         src.Meal.Reviews.Any()

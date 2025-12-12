@@ -2,19 +2,28 @@
 using Microsoft.EntityFrameworkCore;
 using SmartMenza.Business.Models.Menu;
 using SmartMenza.Business.Services.Menu;
-using SmartMenza.Data;
 using SmartMenza.Data.Entities;
+using SmartMenza.Data.Generic;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace SmartMenza.Business.Services
 {
     public class MenuService : IMenuService
     {
-        private readonly SmartMenzaContext _context;
+        private readonly IRepository<Data.Entities.Menu> _menuRepository;
+        private readonly IRepository<DailyMenu> _dailyMenuRepository;
         private readonly IMapper _mapper;
 
-        public MenuService(SmartMenzaContext context, IMapper mapper)
+        public MenuService(
+            IRepository<Data.Entities.Menu> menuRepository,
+            IRepository<DailyMenu> dailyMenuRepository,
+            IMapper mapper)
         {
-            _context = context;
+            _menuRepository = menuRepository;
+            _dailyMenuRepository = dailyMenuRepository;
             _mapper = mapper;
         }
 
@@ -23,37 +32,43 @@ namespace SmartMenza.Business.Services
             date = date.Date;
             mealType = mealType.Trim();
 
-            var query = _context.DailyMenus
+            var dailyMenus = await _dailyMenuRepository
+                .GetAll()
                 .Include(dm => dm.Menu)
                     .ThenInclude(m => m.MenuMeals)
                         .ThenInclude(mm => mm.Meal)
-                .Where(dm => dm.Date == date && dm.MealType == mealType);
-
-            var dailyMenus = await query
+                .Where(dm => dm.Date == date && dm.MealType == mealType)
                 .OrderBy(dm => dm.MenuId)
                 .ToListAsync();
 
-            var result = dailyMenus
-                .Select((dm, index) => new DailyMenuListDto
+            var result = new List<DailyMenuListDto>();
+
+            for (int i = 0; i < dailyMenus.Count; i++)
+            {
+                var dm = dailyMenus[i];
+
+                var dto = new DailyMenuListDto
                 {
-                    Id = dm.MenuId,
+                    MenuId = dm.MenuId,
                     Date = dm.Date,
                     MealType = dm.MealType,
-                    Name = $"Meni {index + 1}",
+                    Name = $"Meni {i + 1}",
                     Summary = string.Join(", ",
                         dm.Menu.MenuMeals
                             .OrderBy(mm => mm.Meal.Category)
                             .Select(mm => mm.Meal.Name))
-                })
-                .ToList();
+                };
+
+                result.Add(dto);
+            }
 
             return result;
         }
 
-
         public async Task<MenuDetailsDto?> GetMenuDetailsAsync(int id)
         {
-            var menu = await _context.Menus
+            var menu = await _menuRepository
+                .GetAll()
                 .Include(m => m.MenuMeals)
                     .ThenInclude(mm => mm.Meal)
                         .ThenInclude(meal => meal.NutritionalValue)
@@ -68,8 +83,6 @@ namespace SmartMenza.Business.Services
             var dto = new MenuDetailsDto
             {
                 Id = menu.Id,
-                Date = DateTime.MinValue,
-                MealType = string.Empty,
                 Name = $"Meni {menu.Id}",
                 Meals = menu.MenuMeals
                     .OrderBy(mm => mm.Meal.Category)
@@ -80,5 +93,30 @@ namespace SmartMenza.Business.Services
             return dto;
         }
 
+        public async Task<List<MenuCatalogDto>> GetAllMenusAsync()
+        {
+            var menus = await _menuRepository
+                .GetAll()
+                .Include(m => m.MenuMeals)
+                    .ThenInclude(mm => mm.Meal)
+                        .ThenInclude(meal => meal.NutritionalValue)
+                .Include(m => m.MenuMeals)
+                    .ThenInclude(mm => mm.Meal)
+                        .ThenInclude(meal => meal.Reviews)
+                .ToListAsync();
+
+            var result = menus
+                .Select(m => new MenuCatalogDto
+                {
+                    MenuId = m.Id,
+                    Meals = m.MenuMeals
+                        .OrderBy(mm => mm.Meal.Category)
+                        .Select(mm => _mapper.Map<MealInMenuDto>(mm))
+                        .ToList()
+                })
+                .ToList();
+
+            return result;
+        }
     }
 }

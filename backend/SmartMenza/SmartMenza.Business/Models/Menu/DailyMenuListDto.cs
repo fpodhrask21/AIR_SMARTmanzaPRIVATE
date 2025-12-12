@@ -8,7 +8,7 @@ namespace SmartMenza.Business.Models.Menu
 {
     public class DailyMenuListDto
     {
-        public int Id { get; set; }
+        public int MenuId { get; set; }
 
         public DateTime Date { get; set; }
         public string MealType { get; set; } = string.Empty;
