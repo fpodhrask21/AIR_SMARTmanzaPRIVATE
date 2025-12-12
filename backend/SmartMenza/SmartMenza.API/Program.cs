@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
+using SmartMenza.Business.Services.Authentication;
+using SmartMenza.Business.Services.Authentication.Strategies;
 using SmartMenza.Business.Services.Menu;
 using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
@@ -21,15 +23,23 @@ builder.Services.AddSwaggerGen();
 
 // Dependency Injection of services
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IJwtService, JwtService>(); // Mora postojati implementacija
+
 builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 builder.Services.AddScoped<IReviewReportService, ReviewReportService>();
+builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
+builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
 
 //Repositories
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();
 builder.Services.AddScoped<IRepository<NutritionGoal>, Repository<NutritionGoal>>();
 builder.Services.AddScoped<IRepository<ReviewReport>, Repository<ReviewReport>>();
+builder.Services.AddScoped<IRepository<User>, Repository<User>>();
+builder.Services.AddScoped<IRepository<UserAuthProvider>, Repository<UserAuthProvider>>();
+
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>
 {
@@ -45,6 +55,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    Console.WriteLine("Development environment");
     app.UseSwagger();
     app.UseSwaggerUI();
 }

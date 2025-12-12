@@ -695,6 +695,78 @@ namespace SmartMenza.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastUsedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordHash")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("ProviderName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ProviderUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "ProviderName")
+                        .IsUnique();
+
+                    b.ToTable("UserAuthProviders", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 11, 24, 22, 39, 51, 487, DateTimeKind.Local).AddTicks(580),
+                            PasswordHash = "$2a$11$.yYZFHluzYcyjJpcHMCyJuVb6ta8WAGFdzmzhHi9tFzzPazhrp5w2",
+                            ProviderName = "Standard",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 11, 24, 22, 39, 51, 597, DateTimeKind.Local).AddTicks(7490),
+                            PasswordHash = "$2a$11$co8K7gXrNIJMmxLCm7leGepTjD2UDRQ5SV17dmwNRk9mCCL8FD4Zi",
+                            ProviderName = "Standard",
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 11, 24, 22, 39, 51, 707, DateTimeKind.Local).AddTicks(9440),
+                            PasswordHash = "$2a$11$0cdADt3/DxlGZfHBQ9DDYuCA/a9xWvAa1iiZ45xTbuThB44/xn.02",
+                            ProviderName = "Standard",
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 11, 24, 22, 39, 51, 707, DateTimeKind.Local).AddTicks(9480),
+                            ProviderName = "Google",
+                            ProviderUserId = "google_test_id_123",
+                            UserId = 4
+                        });
+                });
+
             modelBuilder.Entity("User", b =>
                 {
                     b.Property<int>("Id")
@@ -718,16 +790,6 @@ namespace SmartMenza.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("LoginType")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<int>("RoleId")
                         .HasColumnType("int");
 
@@ -747,8 +809,6 @@ namespace SmartMenza.Data.Migrations
                             Email = "marko@menza.hr",
                             FirstName = "Marko",
                             LastName = "Horvat",
-                            LoginType = "Email",
-                            PasswordHash = "$2a$11$K6lF.QkWiJtmZ8aNp/hUUOdaiV/AQfq3WJxMC56wbnAgdraj4DXW.",
                             RoleId = 2
                         },
                         new
@@ -757,18 +817,14 @@ namespace SmartMenza.Data.Migrations
                             Email = "ivo@menza.hr",
                             FirstName = "Ivo",
                             LastName = "Ivic",
-                            LoginType = "Email",
-                            PasswordHash = "$2a$11$JdAegKxd8mzSXpx2vSnQtu74KrwugBdRAi1cqErOYENbExFTkhG.u",
                             RoleId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Email = "ivan@student.hr",
+                            Email = "ivan.novak@student.hr",
                             FirstName = "Ivan",
                             LastName = "Novak",
-                            LoginType = "Email",
-                            PasswordHash = "$2a$11$/H6ZZsWKwa/6PMn8o8QbZe6U8EXUEuVWvn5V/XK6Hf7MzMcWrtDCC",
                             RoleId = 1
                         },
                         new
@@ -777,8 +833,6 @@ namespace SmartMenza.Data.Migrations
                             Email = "petra@student.hr",
                             FirstName = "Petra",
                             LastName = "Tomić",
-                            LoginType = "Google",
-                            PasswordHash = "$2a$11$kIVKqQiyl4B60I.nS9AWC.bCi6Gp/TbR0sEVPrCJqEIzuMGbLQcGG",
                             RoleId = 1
                         });
                 });
@@ -865,6 +919,17 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
+                {
+                    b.HasOne("User", "User")
+                        .WithMany("AuthProviders")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
                 {
                     b.HasOne("User", "ReporterUser")
@@ -918,6 +983,8 @@ namespace SmartMenza.Data.Migrations
 
             modelBuilder.Entity("User", b =>
                 {
+                    b.Navigation("AuthProviders");
+
                     b.Navigation("CreatedMenus");
 
                     b.Navigation("NutritionGoals");

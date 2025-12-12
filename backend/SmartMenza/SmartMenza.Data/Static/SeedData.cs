@@ -20,9 +20,7 @@ namespace SmartMenza.Data.Static
                     Id = 1,
                     FirstName = "Marko",
                     LastName = "Horvat",
-                    Email = "marko@menza.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Email",
+                    Email = "marko.horvat@menza.hr",
                     RoleId = 2
                 },
                 new User
@@ -31,8 +29,6 @@ namespace SmartMenza.Data.Static
                     FirstName = "Ivo",
                     LastName = "Ivic",
                     Email = "ivo@menza.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Email",
                     RoleId = 2,
                 },
                 new User
@@ -41,8 +37,6 @@ namespace SmartMenza.Data.Static
                     FirstName = "Ivan",
                     LastName = "Novak",
                     Email = "ivan@student.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Email",
                     RoleId = 1
                 },
                 new User
@@ -51,9 +45,43 @@ namespace SmartMenza.Data.Static
                     FirstName = "Petra",
                     LastName = "Tomić",
                     Email = "petra@student.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Google",
                     RoleId = 1
+                }
+            );
+
+            // ========= USER AUTH PROVIDERS =========
+            modelBuilder.Entity<UserAuthProvider>().HasData(
+                new UserAuthProvider
+                {
+                    Id = 1,
+                    UserId = 1,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 2,
+                    UserId = 2,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 3,
+                    UserId = 3,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 4,
+                    UserId = 4,
+                    ProviderName = "Google",
+                    ProviderUserId = "google_test_id_123",
+                    CreatedAt = DateTime.Now
                 }
             );
 
