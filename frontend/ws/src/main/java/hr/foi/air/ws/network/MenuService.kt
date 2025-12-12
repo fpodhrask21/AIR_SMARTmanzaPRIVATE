@@ -2,6 +2,7 @@ package hr.foi.air.ws.network
 
 import hr.foi.air.core.network.models.SuccessfulResponseBody
 import hr.foi.air.ws.models.DailyMenu
+import hr.foi.air.ws.models.MenuCatalogItem
 import hr.foi.air.ws.models.MenuDetails
 import retrofit2.Call
 import retrofit2.http.GET
@@ -20,4 +21,7 @@ interface MenuService {
     fun getMenuDetails(
         @Path("id") menuId: Int
     ): Call<SuccessfulResponseBody<MenuDetails>>
+
+    @GET("Menu/catalog")
+    fun getMenuCatalog(): Call<Array<MenuCatalogItem>>
 }
