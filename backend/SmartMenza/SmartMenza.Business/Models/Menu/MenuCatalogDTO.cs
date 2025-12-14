@@ -9,7 +9,6 @@ namespace SmartMenza.Business.Models.Menu
     public class MenuCatalogDto
     {
         public int MenuId { get; set; }
-
-        public List<MealInMenuDto> Meals { get; set; } = new();
+        public string Summary { get; set; } = string.Empty;
     }
 }

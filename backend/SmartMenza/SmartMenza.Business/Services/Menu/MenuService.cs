@@ -99,24 +99,40 @@ namespace SmartMenza.Business.Services
                 .GetAll()
                 .Include(m => m.MenuMeals)
                     .ThenInclude(mm => mm.Meal)
-                        .ThenInclude(meal => meal.NutritionalValue)
-                .Include(m => m.MenuMeals)
-                    .ThenInclude(mm => mm.Meal)
-                        .ThenInclude(meal => meal.Reviews)
                 .ToListAsync();
 
-            var result = menus
-                .Select(m => new MenuCatalogDto
-                {
-                    MenuId = m.Id,
-                    Meals = m.MenuMeals
+            var result = menus.Select(m => new MenuCatalogDto
+            {
+                MenuId = m.Id,
+                Summary = string.Join(", ",
+                    m.MenuMeals
                         .OrderBy(mm => mm.Meal.Category)
-                        .Select(mm => _mapper.Map<MealInMenuDto>(mm))
-                        .ToList()
-                })
-                .ToList();
+                        .Select(mm => mm.Meal.Name))
+            }).ToList();
 
             return result;
+        }
+
+        public async Task DeleteMenuAsync(int id)
+        {
+            var menu = await _menuRepository
+                .GetAll()
+                .Include(m => m.DailyMenus)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (menu == null)
+            {
+                throw new KeyNotFoundException($"Menu with ID {id} not found.");
+            }
+
+            if (menu.DailyMenus != null && menu.DailyMenus.Any())
+            {
+                throw new InvalidOperationException(
+                    "Cannot delete menu because it is currently used in one or more daily menus.");
+            }
+
+            _menuRepository.Delete(menu);
+            await _menuRepository.SaveAsync();
         }
     }
 }

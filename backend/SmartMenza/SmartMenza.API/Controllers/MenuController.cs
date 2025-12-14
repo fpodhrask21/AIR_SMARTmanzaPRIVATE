@@ -18,7 +18,7 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("daily")]
-        public async Task<ActionResult<SuccessfulResponseBody<DailyMenuListDto>>> GetDailyMenus([FromQuery] DateTime date, [FromQuery] string mealType)
+        public async Task<ActionResult<List<DailyMenuListDto>>> GetDailyMenus([FromQuery] DateTime date, [FromQuery] string mealType)
         {
             if (string.IsNullOrWhiteSpace(mealType))
             {
@@ -26,30 +26,38 @@ namespace SmartMenza.API.Controllers
             }
 
             var result = await _menuService.GetDailyMenusAsync(date, mealType);
-
-            var response = new SuccessfulResponseBody<DailyMenuListDto>(result);
-            return Ok(response);
+            return Ok(new SuccessfulResponseBody<DailyMenuListDto>(result));
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult> GetMenuDetails(int id)
+        public async Task<ActionResult<MenuDetailsDto>> GetMenuDetails(int menuId)
         {
-            var result = await _menuService.GetMenuDetailsAsync(id);
+            var result = await _menuService.GetMenuDetailsAsync(menuId);
 
             if (result == null)
             {
                 return NotFound(new { message = "Meni nije pronađen." });
             }
 
-            var response = new SuccessfulResponseBody<MenuDetailsDto>(new List<MenuDetailsDto> { result });
-            return Ok(response);
+            return Ok(new SuccessfulResponseBody<MenuDetailsDto>(new List<MenuDetailsDto> { result }));
         }
 
         [HttpGet("catalog")]
         public async Task<ActionResult<List<MenuCatalogDto>>> GetAllMenus()
         {
             var menus = await _menuService.GetAllMenusAsync();
-            return Ok(menus);
+            return Ok(new SuccessfulResponseBody<MenuCatalogDto>(menus));
+        }
+        [HttpDelete("{menuId}")]
+        public async Task<ActionResult> DeleteMenu(int menuId)
+        {
+            await _menuService.DeleteMenuAsync(menuId);
+            return Ok(new
+            {
+                success = true,
+                message = "Menu deleted"
+            });
         }
     }
 }
+    
