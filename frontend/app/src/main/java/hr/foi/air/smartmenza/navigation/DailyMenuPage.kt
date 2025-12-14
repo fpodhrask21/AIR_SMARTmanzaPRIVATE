@@ -99,7 +99,7 @@ fun DailyMenuPage(
                 menus = menus,
                 selectedDetails = selectedDetails,
                 onMenuClick = { menu ->
-                    val id = menu.id ?: return@DailyMenuList
+                    val id = menu.menuId ?: return@DailyMenuList
                     if (selectedDetails?.id == id) {
                         // već otvoren -> zatvori
                         viewModel.clearSelectedMenu()
@@ -245,7 +245,7 @@ private fun DailyMenuList(
         modifier = Modifier.fillMaxSize()
     ) {
         items(menus) { menu ->
-            val isExpanded = selectedDetails?.id == menu.id
+            val isExpanded = selectedDetails?.id == menu.menuId
             val meals = if (isExpanded) selectedDetails?.meals else null
 
             MenuCard(
