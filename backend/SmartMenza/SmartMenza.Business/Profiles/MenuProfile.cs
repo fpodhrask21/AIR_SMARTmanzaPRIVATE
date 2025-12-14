@@ -11,31 +11,25 @@ namespace SmartMenza.Business.Profiles
         public MenuProfile()
         {
             CreateMap<MenuMeal, MealInMenuDto>()
-                .ForMember(dest => dest.Id,
-                    opt => opt.MapFrom(src => src.Meal.Id))
-                .ForMember(dest => dest.Name,
-                    opt => opt.MapFrom(src => src.Meal.Name))
-                .ForMember(dest => dest.ImageUrl,
-                    opt => opt.MapFrom(src => src.Meal.ImageUrl))
-                .ForMember(dest => dest.Category,
-                    opt => opt.MapFrom(src => src.Meal.Category))
-                .ForMember(dest => dest.Calories,
-                    opt => opt.MapFrom(src =>
-                        src.Meal.NutritionalValue != null
-                            ? src.Meal.NutritionalValue.Calories
-                            : 0))
-                .ForMember(dest => dest.Proteins,
-                    opt => opt.MapFrom(src =>
-                        src.Meal.NutritionalValue != null
-                            ? src.Meal.NutritionalValue.Protein
-                            : 0))
-                .ForMember(dest => dest.AverageRating,
-                    opt => opt.MapFrom(src =>
-                        src.Meal.Reviews.Any()
-                            ? Math.Round(src.Meal.Reviews.Average(r => r.Rating), 1)
-                            : 0))
-                .ForMember(dest => dest.ReviewCount,
-                    opt => opt.MapFrom(src => src.Meal.Reviews.Count));
+                .ForMember(d => d.Id, o => o.MapFrom(s => s.Meal.Id))
+                .ForMember(d => d.Name, o => o.MapFrom(s => s.Meal.Name))
+                .ForMember(d => d.ImageUrl, o => o.MapFrom(s => s.Meal.ImageUrl))
+                .ForMember(d => d.Category, o => o.MapFrom(s => s.Meal.Category))
+                .ForMember(d => d.Calories, o => o.MapFrom(s => s.Meal.NutritionalValue != null ? s.Meal.NutritionalValue.Calories : 0))
+                .ForMember(d => d.Proteins, o => o.MapFrom(s => s.Meal.NutritionalValue != null ? s.Meal.NutritionalValue.Protein : 0))
+                .ForMember(d => d.AverageRating, o => o.MapFrom(s => s.Meal.Reviews.Any() ? Math.Round(s.Meal.Reviews.Average(r => r.Rating), 1) : 0))
+                .ForMember(d => d.ReviewCount, o => o.MapFrom(s => s.Meal.Reviews.Count));
+
+            CreateMap<Menu, MenuCatalogDto>()
+                .ForMember(d => d.MenuId, o => o.MapFrom(s => s.Id))
+                .ForMember(d => d.Meals, o => o.MapFrom(s => s.MenuMeals));
+
+            CreateMap<DailyMenu, DailyMenuListDto>()
+                .ForMember(d => d.DailyMenuId, o => o.MapFrom(s => s.Id))
+                .ForMember(d => d.MenuId, o => o.MapFrom(s => s.MenuId))
+                .ForMember(d => d.Date, o => o.MapFrom(s => s.Date))
+                .ForMember(d => d.MealType, o => o.MapFrom(s => s.MealType))
+                .ForMember(d => d.Meals, o => o.MapFrom(s => s.Menu.MenuMeals));
         }
     }
 }

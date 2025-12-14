@@ -36,7 +36,7 @@ namespace SmartMenza.Data.Entities
             builder.HasOne(mm => mm.Meal)
                    .WithMany(m => m.MenuMeals)
                    .HasForeignKey(mm => mm.MealId)
-                   .OnDelete(DeleteBehavior.Cascade);
+                   .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

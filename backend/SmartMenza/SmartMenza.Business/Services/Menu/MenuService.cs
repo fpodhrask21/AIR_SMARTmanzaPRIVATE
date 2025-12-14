@@ -30,87 +30,42 @@ namespace SmartMenza.Business.Services
         public async Task<List<DailyMenuListDto>> GetDailyMenusAsync(DateTime date, string mealType)
         {
             date = date.Date;
-            mealType = mealType.Trim();
+            mealType = (mealType ?? string.Empty).Trim();
 
-            var dailyMenus = await _dailyMenuRepository
-                .GetAll()
+            var dailyMenus = await _dailyMenuRepository.GetAll()
+                .Where(dm => dm.Date == date && dm.MealType == mealType)
+
                 .Include(dm => dm.Menu)
                     .ThenInclude(m => m.MenuMeals)
                         .ThenInclude(mm => mm.Meal)
-                .Where(dm => dm.Date == date && dm.MealType == mealType)
+                            .ThenInclude(meal => meal.NutritionalValue)
+
+                .Include(dm => dm.Menu)
+                    .ThenInclude(m => m.MenuMeals)
+                        .ThenInclude(mm => mm.Meal)
+                            .ThenInclude(meal => meal.Reviews)
+
                 .OrderBy(dm => dm.MenuId)
                 .ToListAsync();
 
-            var result = new List<DailyMenuListDto>();
-
-            for (int i = 0; i < dailyMenus.Count; i++)
-            {
-                var dm = dailyMenus[i];
-
-                var dto = new DailyMenuListDto
-                {
-                    MenuId = dm.MenuId,
-                    Date = dm.Date,
-                    MealType = dm.MealType,
-                    Name = $"Meni {i + 1}",
-                    Summary = string.Join(", ",
-                        dm.Menu.MenuMeals
-                            .OrderBy(mm => mm.Meal.Category)
-                            .Select(mm => mm.Meal.Name))
-                };
-
-                result.Add(dto);
-            }
-
-            return result;
+            return _mapper.Map<List<DailyMenuListDto>>(dailyMenus);
         }
 
-        public async Task<MenuDetailsDto?> GetMenuDetailsAsync(int id)
+        public async Task<List<MenuCatalogDto>> GetMenuCatalogAsync()
         {
-            var menu = await _menuRepository
-                .GetAll()
+            var menus = await _menuRepository.GetAll()
                 .Include(m => m.MenuMeals)
                     .ThenInclude(mm => mm.Meal)
                         .ThenInclude(meal => meal.NutritionalValue)
+
                 .Include(m => m.MenuMeals)
                     .ThenInclude(mm => mm.Meal)
                         .ThenInclude(meal => meal.Reviews)
-                .FirstOrDefaultAsync(m => m.Id == id);
 
-            if (menu == null)
-                return null;
-
-            var dto = new MenuDetailsDto
-            {
-                Id = menu.Id,
-                Name = $"Meni {menu.Id}",
-                Meals = menu.MenuMeals
-                    .OrderBy(mm => mm.Meal.Category)
-                    .Select(mm => _mapper.Map<MealInMenuDto>(mm))
-                    .ToList()
-            };
-
-            return dto;
-        }
-
-        public async Task<List<MenuCatalogDto>> GetAllMenusAsync()
-        {
-            var menus = await _menuRepository
-                .GetAll()
-                .Include(m => m.MenuMeals)
-                    .ThenInclude(mm => mm.Meal)
+                .OrderBy(m => m.Id)
                 .ToListAsync();
 
-            var result = menus.Select(m => new MenuCatalogDto
-            {
-                MenuId = m.Id,
-                Summary = string.Join(", ",
-                    m.MenuMeals
-                        .OrderBy(mm => mm.Meal.Category)
-                        .Select(mm => mm.Meal.Name))
-            }).ToList();
-
-            return result;
+            return _mapper.Map<List<MenuCatalogDto>>(menus);
         }
 
         public async Task DeleteMenuAsync(int id)
