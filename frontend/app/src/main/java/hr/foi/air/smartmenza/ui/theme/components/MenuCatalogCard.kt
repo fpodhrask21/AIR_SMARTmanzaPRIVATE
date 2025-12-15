@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import hr.foi.air.smartmenza.ui.theme.utils.isMainDish
+import hr.foi.air.smartmenza.ui.theme.utils.mealRank
 import hr.foi.air.ws.models.MenuCatalogItem
 
 @Composable
@@ -18,10 +20,8 @@ fun MenuCatalogCard(
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val lines = (menu.summary ?: "")
-        .split(",")
-        .map { it.trim() }
-        .filter { it.isNotEmpty() }
+    val meals = (menu.meals ?: emptyList())
+        .sortedWith(compareBy({ mealRank(it.category) }, { it.name ?: "" }))
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -33,17 +33,25 @@ fun MenuCatalogCard(
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Nema naziva menija — samo popis jela
-            lines.forEachIndexed { index, line ->
+            if (meals.isEmpty()) {
                 Text(
-                    text = line,
-                    textAlign = TextAlign.Center,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (index == 1) FontWeight.Bold else FontWeight.Normal,
-                    modifier = Modifier.fillMaxWidth()
+                    text = "Nema stavki u meniju",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
                 )
-                Spacer(Modifier.height(4.dp))
+            } else {
+                meals.forEach { meal ->
+                    Text(
+                        text = meal.name ?: "",
+                        modifier = Modifier.fillMaxWidth(),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (isMainDish(meal.category)) FontWeight.Bold else FontWeight.Normal
+                    )
+                    Spacer(Modifier.height(4.dp))
+                }
             }
+
 
             Spacer(Modifier.height(10.dp))
 
@@ -51,13 +59,9 @@ fun MenuCatalogCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                OutlinedButton(
-                    onClick = onEdit,
-                    modifier = Modifier.weight(1f)
-                ) {
+                OutlinedButton(onClick = onEdit, modifier = Modifier.weight(1f)) {
                     Text("Uredi")
                 }
-
                 Button(
                     onClick = onDelete,
                     modifier = Modifier.weight(1f),
@@ -69,3 +73,5 @@ fun MenuCatalogCard(
         }
     }
 }
+
+

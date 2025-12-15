@@ -3,18 +3,15 @@ package hr.foi.air.smartmenza.navigation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.air.smartmenza.ui.theme.components.MenuCatalogCard
 import hr.foi.air.smartmenza.viewmodels.MenuCatalogViewModel
-import hr.foi.air.ws.models.MenuCatalogItem
-
 @Composable
 fun MenuCatalogPage(
     onCreateMenuClick: () -> Unit,
@@ -22,8 +19,7 @@ fun MenuCatalogPage(
     onDeleteMenuClick: (menuId: Int) -> Unit,
     viewModel: MenuCatalogViewModel = viewModel()
 ) {
-    val menus by viewModel.filteredMenus.observeAsState(emptyList())
-    val search by viewModel.searchQuery.observeAsState("")
+    val menus by viewModel.menus.observeAsState(emptyList())
     val isLoading by viewModel.isLoading.observeAsState(false)
     val error by viewModel.errorMessage.observeAsState(null)
 
@@ -40,7 +36,6 @@ fun MenuCatalogPage(
     ) {
         Spacer(Modifier.height(12.dp))
 
-        // Tabs
         TabRow(selectedTabIndex = selectedTab) {
             Tab(
                 selected = selectedTab == 0,
@@ -56,18 +51,6 @@ fun MenuCatalogPage(
 
         Spacer(Modifier.height(12.dp))
 
-        // Search (samo za Meniji tab)
-        OutlinedTextField(
-            value = search,
-            onValueChange = { viewModel.setSearchQuery(it) },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Pretraži meni") },
-            trailingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            singleLine = true
-        )
-
-        Spacer(Modifier.height(12.dp))
-
         Button(
             onClick = onCreateMenuClick,
             modifier = Modifier.fillMaxWidth()
@@ -78,7 +61,7 @@ fun MenuCatalogPage(
         Spacer(Modifier.height(12.dp))
 
         if (isLoading) {
-            Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
             Spacer(Modifier.height(8.dp))
@@ -95,22 +78,22 @@ fun MenuCatalogPage(
                 contentPadding = PaddingValues(bottom = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(menus, key = { it.menuId!! }) { menu ->
+                items(menus, key = { it.menuId ?: 0 }) { menu ->
                     MenuCatalogCard(
                         menu = menu,
-                        onEdit = { menu.menuId?.let { onEditMenuClick(it) } },
-                        onDelete = { menu.menuId?.let { onDeleteMenuClick(it) } }
+                        onEdit = { menu.menuId?.let(onEditMenuClick) },
+                        onDelete = { menu.menuId?.let(onDeleteMenuClick) }
                     )
                 }
             }
         } else {
-            // Tab "Jela" - placeholder (kasnije implementiraš katalog jela)
             Box(
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = androidx.compose.ui.Alignment.Center
+                contentAlignment = Alignment.Center
             ) {
                 Text("Katalog jela (nije implementirano)")
             }
         }
     }
 }
+

@@ -1,16 +1,12 @@
 package hr.foi.air.smartmenza.navigation
 
-import android.R
-import android.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -24,16 +20,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.air.smartmenza.viewmodels.DailyMenuViewModel
 import hr.foi.air.smartmenza.ui.theme.components.MenuCard
-import hr.foi.air.smartmenza.ui.theme.components.MealCard
 import hr.foi.air.ws.models.DailyMenu
-import hr.foi.air.ws.models.MenuDetails
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
@@ -45,26 +37,23 @@ private fun LocalDate.toApiString(): String = this.toString() // "yyyy-MM-dd"
 fun DailyMenuPage(
     viewModel: DailyMenuViewModel = viewModel()
 ) {
-    // LiveData -> State
     val menus by viewModel.dailyMenus.observeAsState(emptyList())
     val isLoading by viewModel.isLoading.observeAsState(false)
     val errorMessage by viewModel.errorMessage.observeAsState(null)
-    val selectedDetails by viewModel.selectedMenuDetails.observeAsState()
 
     var selectedDate by rememberSaveable { mutableStateOf(LocalDate.now()) }
     var selectedMealType by rememberSaveable { mutableStateOf("Ručak") }
 
-    // Svaka promjena datuma ili obroka -> novi poziv prema backendu
+    // koji meni je otvoren (po MenuId)
+    var expandedMenuId by rememberSaveable { mutableStateOf<Int?>(null) }
+
     LaunchedEffect(selectedDate, selectedMealType) {
+        expandedMenuId = null // reset kad promijeniš datum/tip
         viewModel.loadDailyMenus(selectedDate.toApiString(), selectedMealType)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
+    Column(modifier = Modifier.fillMaxSize()) {
         Title()
-
         Spacer(Modifier.height(16.dp))
 
         DateSelector(
@@ -81,37 +70,28 @@ fun DailyMenuPage(
 
         Spacer(Modifier.height(16.dp))
 
-        val error = errorMessage
-
         when {
-            isLoading == true -> LoadingIndicator()
+            isLoading -> LoadingIndicator()
 
-            error != null -> ErrorBox(
-                message = error,
-                onRetry = {
-                    viewModel.loadDailyMenus(selectedDate.toApiString(), selectedMealType)
-                }
+            !errorMessage.isNullOrBlank() -> ErrorBox(
+                message = errorMessage!!,
+                onRetry = { viewModel.loadDailyMenus(selectedDate.toApiString(), selectedMealType) }
             )
 
             menus.isEmpty() -> EmptyState("Trenutno nema dostupnog menija.")
 
             else -> DailyMenuList(
                 menus = menus,
-                selectedDetails = selectedDetails,
+                expandedMenuId = expandedMenuId,
                 onMenuClick = { menu ->
                     val id = menu.menuId ?: return@DailyMenuList
-                    if (selectedDetails?.id == id) {
-                        // već otvoren -> zatvori
-                        viewModel.clearSelectedMenu()
-                    } else {
-                        // učitaj detalje za kliknuti meni
-                        viewModel.loadMenuDetails(id)
-                    }
+                    expandedMenuId = if (expandedMenuId == id) null else id
                 }
             )
         }
     }
 }
+
 
 /* ------------------------- Navigacija po datumima ------------------------- */
 @Composable
@@ -238,25 +218,24 @@ private fun MealTypeTabs(
 @Composable
 private fun DailyMenuList(
     menus: List<DailyMenu>,
-    selectedDetails: MenuDetails?,
+    expandedMenuId: Int?,
     onMenuClick: (DailyMenu) -> Unit
 ) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        items(menus) { menu ->
-            val isExpanded = selectedDetails?.id == menu.menuId
-            val meals = if (isExpanded) selectedDetails?.meals else null
+    LazyColumn(modifier = Modifier.fillMaxSize()) {
+        itemsIndexed(menus, key = { _, item -> item.menuId ?: 0 }) { index, menu ->
+            val isExpanded = expandedMenuId == menu.menuId
+            val title = "Meni ${index + 1}"
 
             MenuCard(
                 menu = menu,
+                menuTitle = title,
                 isExpanded = isExpanded,
-                meals = meals,
                 onHeaderClick = { onMenuClick(menu) }
             )
         }
     }
 }
+
 
 /* -------------------------- Stanja: loading / prazno / greška -------------------------- */
 

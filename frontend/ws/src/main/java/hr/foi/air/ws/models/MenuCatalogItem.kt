@@ -4,5 +4,6 @@ import com.google.gson.annotations.SerializedName
 
 data class MenuCatalogItem(
     @SerializedName("menuId") val menuId: Int? = null,
-    @SerializedName("summary") val summary: String? = null
+    @SerializedName("meals") val meals: List<MealInMenuLite>? = null
 )
+
