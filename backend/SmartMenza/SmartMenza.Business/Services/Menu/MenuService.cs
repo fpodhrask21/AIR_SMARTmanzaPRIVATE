@@ -56,12 +56,6 @@ namespace SmartMenza.Business.Services
             var menus = await _menuRepository.GetAll()
                 .Include(m => m.MenuMeals)
                     .ThenInclude(mm => mm.Meal)
-                        .ThenInclude(meal => meal.NutritionalValue)
-
-                .Include(m => m.MenuMeals)
-                    .ThenInclude(mm => mm.Meal)
-                        .ThenInclude(meal => meal.Reviews)
-
                 .OrderBy(m => m.Id)
                 .ToListAsync();
 

@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SmartMenza.Business.Models.Menu;
 using SmartMenza.Business.Models.ResponseWrappers;
+using SmartMenza.Business.Models.Review;
 using SmartMenza.Business.Services.Menu;
 
 namespace SmartMenza.API.Controllers
@@ -18,7 +19,7 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("daily")]
-        public async Task<ActionResult<SuccessfulResponseBody<DailyMenuListDto>>> GetDailyMenus(
+        public async Task<ActionResult<DailyMenuListDto>> GetDailyMenus(
             [FromQuery] DateTime date,
             [FromQuery] string mealType)
         {
@@ -37,7 +38,7 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("catalog")]
-        public async Task<ActionResult<SuccessfulResponseBody<MenuCatalogDto>>> GetMenuCatalog()
+        public async Task<ActionResult<MenuCatalogDto>> GetMenuCatalog()
         {
             var menus = await _menuService.GetMenuCatalogAsync();
 

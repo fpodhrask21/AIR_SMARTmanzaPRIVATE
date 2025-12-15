@@ -51,100 +51,107 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 15, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
-                            MenuId = 2
+                            MenuId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 15, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 3
                         },
                         new
                         {
                             Id = 3,
-                            Date = new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Večera",
-                            MenuId = 1
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Date = new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Ručak",
-                            MenuId = 4
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Date = new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
-                            MealType = "Ručak",
-                            MenuId = 2
-                        },
-                        new
-                        {
-                            Id = 6,
-                            Date = new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 16, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 3
                         },
                         new
                         {
-                            Id = 7,
-                            Date = new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local),
+                            Id = 4,
+                            Date = new DateTime(2025, 12, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Date = new DateTime(2025, 12, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Date = new DateTime(2025, 12, 17, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
-                            MenuId = 1
+                            MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Date = new DateTime(2025, 12, 18, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Večera",
+                            MenuId = 6
                         },
                         new
                         {
                             Id = 8,
-                            Date = new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 18, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
-                            MenuId = 4
+                            MenuId = 5
                         },
                         new
                         {
                             Id = 9,
-                            Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 19, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
-                            MenuId = 1
+                            MenuId = 7
                         },
                         new
                         {
                             Id = 10,
-                            Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 19, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
-                            MenuId = 4
+                            MenuId = 1
                         },
                         new
                         {
                             Id = 11,
-                            Date = new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 2
                         },
                         new
                         {
                             Id = 12,
-                            Date = new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
-                            MenuId = 3
+                            MenuId = 9
                         },
                         new
                         {
                             Id = 13,
-                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
-                            MenuId = 1
+                            MenuId = 10
                         },
                         new
                         {
                             Id = 14,
-                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
-                            MenuId = 4
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Date = new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local),
+                            MealType = "Ručak",
+                            MenuId = 8
                         });
                 });
 
@@ -183,11 +190,43 @@ namespace SmartMenza.Data.Migrations
                     b.HasData(
                         new
                         {
+                            Id = 7,
+                            Category = "Juha",
+                            Description = "Domaća pileća juha s rezancima",
+                            ImageUrl = "",
+                            Name = "Pileća juha"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Juha",
+                            Description = "Juha s raznim povrćem",
+                            ImageUrl = "",
+                            Name = "Juha od povrća"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Category = "Juha",
+                            Description = "Klasična juha od kokošjih kostiju",
+                            ImageUrl = "",
+                            Name = "Juha od kostiju"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Category = "Juha",
+                            Description = "Krem juha od rajčice",
+                            ImageUrl = "",
+                            Name = "Rajčica juha"
+                        },
+                        new
+                        {
                             Id = 1,
                             Category = "Glavno jelo",
                             Description = "Sočan pileći odrezak s povrćem",
                             ImageUrl = "",
-                            Name = "Pileći odrezak"
+                            Name = "Pileći file"
                         },
                         new
                         {
@@ -207,11 +246,27 @@ namespace SmartMenza.Data.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            Category = "Prilog",
-                            Description = "Svježa salata s rajčicom, krastavcima i paprikom",
+                            Id = 10,
+                            Category = "Glavno jelo",
+                            Description = "Špikana junetina u umaku",
                             ImageUrl = "",
-                            Name = "Miješana salata"
+                            Name = "Špikana junetina"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Category = "Glavno jelo",
+                            Description = "Teleći odrezak u umaku",
+                            ImageUrl = "",
+                            Name = "Teleći odrezak"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Category = "Glavno jelo",
+                            Description = "Pohani oslić",
+                            ImageUrl = "",
+                            Name = "Riblji file"
                         },
                         new
                         {
@@ -219,7 +274,55 @@ namespace SmartMenza.Data.Migrations
                             Category = "Prilog",
                             Description = "Kuhani krumpir s maslacem i vlascem",
                             ImageUrl = "",
-                            Name = "Krumpir prilog"
+                            Name = "Krumpir"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Category = "Prilog",
+                            Description = "Obični njoki",
+                            ImageUrl = "",
+                            Name = "Njoki"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Category = "Prilog",
+                            Description = "Kuhana bijela riža",
+                            ImageUrl = "",
+                            Name = "Riža"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Category = "Prilog",
+                            Description = "Hrskavi pomfrit",
+                            ImageUrl = "",
+                            Name = "Pomfrit"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Salata",
+                            Description = "Svježa salata s rajčicom, krastavcima i paprikom",
+                            ImageUrl = "",
+                            Name = "Miješana salata"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Category = "Salata",
+                            Description = "Zelene salata",
+                            ImageUrl = "",
+                            Name = "Zelena salata"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Category = "Salata",
+                            Description = "Svježa salata od kupusa",
+                            ImageUrl = "",
+                            Name = "Kupus salata"
                         },
                         new
                         {
@@ -231,11 +334,11 @@ namespace SmartMenza.Data.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            Category = "Juha",
-                            Description = "Domaća pileća juha s rezancima",
+                            Id = 17,
+                            Category = "Desert",
+                            Description = "Palačinke s čokoladom",
                             ImageUrl = "",
-                            Name = "Pileća juha"
+                            Name = "Palačinke"
                         });
                 });
 
@@ -276,6 +379,36 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 4,
                             CreatorId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            CreatorId = 1
+                        },
+                        new
+                        {
+                            Id = 6,
+                            CreatorId = 2
+                        },
+                        new
+                        {
+                            Id = 7,
+                            CreatorId = 1
+                        },
+                        new
+                        {
+                            Id = 8,
+                            CreatorId = 2
+                        },
+                        new
+                        {
+                            Id = 9,
+                            CreatorId = 2
+                        },
+                        new
+                        {
+                            Id = 10,
+                            CreatorId = 1
                         });
                 });
 
@@ -311,62 +444,230 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 2,
-                            MealId = 4,
+                            MealId = 1,
                             MenuId = 1
                         },
                         new
                         {
                             Id = 3,
-                            MealId = 1,
-                            MenuId = 2
+                            MealId = 5,
+                            MenuId = 1
                         },
                         new
                         {
                             Id = 4,
-                            MealId = 5,
-                            MenuId = 2
+                            MealId = 4,
+                            MenuId = 1
                         },
                         new
                         {
                             Id = 5,
-                            MealId = 4,
-                            MenuId = 2
+                            MealId = 6,
+                            MenuId = 1
                         },
                         new
                         {
                             Id = 6,
-                            MealId = 6,
+                            MealId = 8,
                             MenuId = 2
                         },
                         new
                         {
                             Id = 7,
                             MealId = 2,
-                            MenuId = 3
+                            MenuId = 2
                         },
                         new
                         {
                             Id = 8,
-                            MealId = 4,
-                            MenuId = 3
+                            MealId = 11,
+                            MenuId = 2
                         },
                         new
                         {
                             Id = 9,
-                            MealId = 3,
-                            MenuId = 4
+                            MealId = 12,
+                            MenuId = 2
                         },
                         new
                         {
                             Id = 10,
-                            MealId = 5,
-                            MenuId = 4
+                            MealId = 6,
+                            MenuId = 2
                         },
                         new
                         {
                             Id = 11,
+                            MealId = 9,
+                            MenuId = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            MealId = 3,
+                            MenuId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            MealId = 5,
+                            MenuId = 3
+                        },
+                        new
+                        {
+                            Id = 14,
+                            MealId = 10,
+                            MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 15,
+                            MealId = 11,
+                            MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 16,
                             MealId = 6,
                             MenuId = 4
+                        },
+                        new
+                        {
+                            Id = 17,
+                            MealId = 13,
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 18,
+                            MealId = 14,
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 19,
+                            MealId = 15,
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 20,
+                            MealId = 16,
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 21,
+                            MealId = 17,
+                            MenuId = 5
+                        },
+                        new
+                        {
+                            Id = 22,
+                            MealId = 8,
+                            MenuId = 6
+                        },
+                        new
+                        {
+                            Id = 23,
+                            MealId = 18,
+                            MenuId = 6
+                        },
+                        new
+                        {
+                            Id = 24,
+                            MealId = 19,
+                            MenuId = 6
+                        },
+                        new
+                        {
+                            Id = 25,
+                            MealId = 13,
+                            MenuId = 7
+                        },
+                        new
+                        {
+                            Id = 26,
+                            MealId = 2,
+                            MenuId = 7
+                        },
+                        new
+                        {
+                            Id = 27,
+                            MealId = 15,
+                            MenuId = 7
+                        },
+                        new
+                        {
+                            Id = 28,
+                            MealId = 12,
+                            MenuId = 7
+                        },
+                        new
+                        {
+                            Id = 29,
+                            MealId = 7,
+                            MenuId = 8
+                        },
+                        new
+                        {
+                            Id = 30,
+                            MealId = 3,
+                            MenuId = 8
+                        },
+                        new
+                        {
+                            Id = 31,
+                            MealId = 11,
+                            MenuId = 8
+                        },
+                        new
+                        {
+                            Id = 32,
+                            MealId = 4,
+                            MenuId = 8
+                        },
+                        new
+                        {
+                            Id = 33,
+                            MealId = 17,
+                            MenuId = 8
+                        },
+                        new
+                        {
+                            Id = 34,
+                            MealId = 1,
+                            MenuId = 9
+                        },
+                        new
+                        {
+                            Id = 35,
+                            MealId = 5,
+                            MenuId = 9
+                        },
+                        new
+                        {
+                            Id = 36,
+                            MealId = 12,
+                            MenuId = 9
+                        },
+                        new
+                        {
+                            Id = 37,
+                            MealId = 2,
+                            MenuId = 10
+                        },
+                        new
+                        {
+                            Id = 38,
+                            MealId = 15,
+                            MenuId = 10
+                        },
+                        new
+                        {
+                            Id = 39,
+                            MealId = 17,
+                            MenuId = 10
                         });
                 });
 
@@ -469,11 +770,59 @@ namespace SmartMenza.Data.Migrations
                         },
                         new
                         {
-                            Id = 4,
-                            Calories = 80.0,
+                            Id = 10,
+                            Calories = 560.0,
+                            Fat = 22.0,
+                            MealId = 10,
+                            Protein = 40.0
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Calories = 490.0,
+                            Fat = 15.0,
+                            MealId = 14,
+                            Protein = 38.0
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Calories = 460.0,
+                            Fat = 20.0,
+                            MealId = 18,
+                            Protein = 34.0
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Calories = 120.0,
+                            Fat = 3.0,
+                            MealId = 7,
+                            Protein = 8.0
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Calories = 90.0,
                             Fat = 2.0,
-                            MealId = 4,
-                            Protein = 3.0
+                            MealId = 8,
+                            Protein = 4.0
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Calories = 140.0,
+                            Fat = 4.0,
+                            MealId = 9,
+                            Protein = 9.0
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Calories = 110.0,
+                            Fat = 3.0,
+                            MealId = 13,
+                            Protein = 4.0
                         },
                         new
                         {
@@ -485,6 +834,54 @@ namespace SmartMenza.Data.Migrations
                         },
                         new
                         {
+                            Id = 11,
+                            Calories = 260.0,
+                            Fat = 6.0,
+                            MealId = 11,
+                            Protein = 7.0
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Calories = 210.0,
+                            Fat = 2.0,
+                            MealId = 15,
+                            Protein = 5.0
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Calories = 320.0,
+                            Fat = 15.0,
+                            MealId = 19,
+                            Protein = 5.0
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Calories = 80.0,
+                            Fat = 2.0,
+                            MealId = 4,
+                            Protein = 3.0
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Calories = 60.0,
+                            Fat = 1.0,
+                            MealId = 12,
+                            Protein = 2.0
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Calories = 70.0,
+                            Fat = 1.0,
+                            MealId = 16,
+                            Protein = 2.0
+                        },
+                        new
+                        {
                             Id = 6,
                             Calories = 320.0,
                             Fat = 15.0,
@@ -493,11 +890,11 @@ namespace SmartMenza.Data.Migrations
                         },
                         new
                         {
-                            Id = 7,
-                            Calories = 120.0,
-                            Fat = 3.0,
-                            MealId = 7,
-                            Protein = 8.0
+                            Id = 17,
+                            Calories = 340.0,
+                            Fat = 14.0,
+                            MealId = 17,
+                            Protein = 7.0
                         });
                 });
 
@@ -539,7 +936,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2025, 12, 6, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 1,
                             Rating = 5,
                             UserId = 1
@@ -548,7 +945,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 2,
                             Rating = 4,
                             UserId = 2
@@ -557,7 +954,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2025, 12, 5, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 3,
                             Rating = 5,
                             UserId = 1
@@ -566,7 +963,7 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 4,
                             Comment = "Čokoladni kolač je savršen!",
-                            Date = new DateTime(2025, 12, 7, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
                             MealId = 6,
                             Rating = 5,
                             UserId = 2
@@ -656,7 +1053,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Marko",
                             LastName = "Horvat",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$dMo0NyYgAFt5kTphk7YyDOFYgbdW.nd3SEJPhIBDW/ZGhqgDMHqeW",
+                            PasswordHash = "$2a$11$jTehF8mbvrwJBVwSiRIKRu1g3MoWCGX.2TX15LsWvGu/zE0R/OPFK",
                             RoleId = 2
                         },
                         new
@@ -666,7 +1063,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Ivo",
                             LastName = "Ivic",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$rIueRK8KJNTm9X/5SsUXGeXaJVkKaQ7aXo2hSWrUv2oZ8r2agJySS",
+                            PasswordHash = "$2a$11$beCjt0MbRtpmsi2XuMEKfOKInEv6PDjgjyIigqxV14WUIg8eGawSO",
                             RoleId = 2
                         },
                         new
@@ -676,7 +1073,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Ivan",
                             LastName = "Novak",
                             LoginType = "Email",
-                            PasswordHash = "$2a$11$L7Gn1cE2NYtsW30IWeoBk.wRfCOFmzr7kJ1YRHfsijttnQG2eqI5W",
+                            PasswordHash = "$2a$11$Dyu7Piifz6rDIy4gnYlKPuX5uVL3uJ2tQMtsgeISXssyXjjZ3okdq",
                             RoleId = 1
                         },
                         new
@@ -686,7 +1083,7 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Petra",
                             LastName = "Tomić",
                             LoginType = "Google",
-                            PasswordHash = "$2a$11$Baz1/fRwwfpzOxb/4lc9W.Yy3Cu28L6NNVNR2I8qw.nn63U2Wnhfi",
+                            PasswordHash = "$2a$11$57enxSEAuaXxA4yhibz28u0G47Fv36NeFGLgrkrwm3N3V8ktF3ZXW",
                             RoleId = 1
                         });
                 });
@@ -696,7 +1093,7 @@ namespace SmartMenza.Data.Migrations
                     b.HasOne("SmartMenza.Data.Entities.Menu", "Menu")
                         .WithMany("DailyMenus")
                         .HasForeignKey("MenuId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Menu");
@@ -718,7 +1115,7 @@ namespace SmartMenza.Data.Migrations
                     b.HasOne("SmartMenza.Data.Entities.Meal", "Meal")
                         .WithMany("MenuMeals")
                         .HasForeignKey("MealId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SmartMenza.Data.Entities.Menu", "Menu")

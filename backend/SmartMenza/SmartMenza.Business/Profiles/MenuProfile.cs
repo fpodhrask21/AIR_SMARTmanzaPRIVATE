@@ -20,6 +20,11 @@ namespace SmartMenza.Business.Profiles
                 .ForMember(d => d.AverageRating, o => o.MapFrom(s => s.Meal.Reviews.Any() ? Math.Round(s.Meal.Reviews.Average(r => r.Rating), 1) : 0))
                 .ForMember(d => d.ReviewCount, o => o.MapFrom(s => s.Meal.Reviews.Count));
 
+            CreateMap<MenuMeal, MealInMenuLiteDto>()
+                .ForMember(d => d.Id, o => o.MapFrom(s => s.Meal.Id))
+                .ForMember(d => d.Name, o => o.MapFrom(s => s.Meal.Name))
+                .ForMember(d => d.Category, o => o.MapFrom(s => s.Meal.Category));
+
             CreateMap<Menu, MenuCatalogDto>()
                 .ForMember(d => d.MenuId, o => o.MapFrom(s => s.Id))
                 .ForMember(d => d.Meals, o => o.MapFrom(s => s.MenuMeals));
