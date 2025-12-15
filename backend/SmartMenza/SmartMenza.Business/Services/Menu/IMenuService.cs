@@ -10,6 +10,7 @@ namespace SmartMenza.Business.Services.Menu
     public interface IMenuService
     {
         Task<List<DailyMenuListDto>> GetDailyMenusAsync(DateTime date, string mealType);
-        Task<MenuDetailsDto?> GetMenuDetailsAsync(int menuId);
+        Task<List<MenuCatalogDto>> GetMenuCatalogAsync();
+        Task DeleteMenuAsync(int menuId);
     }
 }

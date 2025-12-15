@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using SmartMenza.Business.Models.Menu;
 using SmartMenza.Business.Models.ResponseWrappers;
+using SmartMenza.Business.Models.Review;
 using SmartMenza.Business.Services.Menu;
 
 namespace SmartMenza.API.Controllers
@@ -18,31 +19,51 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("daily")]
-        public async Task<ActionResult<SuccessfulResponseBody<DailyMenuListDto>>> GetDailyMenus([FromQuery] DateTime date, [FromQuery] string mealType)
+        public async Task<ActionResult<DailyMenuListDto>> GetDailyMenus(
+            [FromQuery] DateTime date,
+            [FromQuery] string mealType)
         {
-            if (string.IsNullOrWhiteSpace(mealType))
+            var dailyMenus = await _menuService.GetDailyMenusAsync(date, mealType);
+
+            if (dailyMenus == null || !dailyMenus.Any())
             {
-                return BadRequest(new { message = "mealType je obavezan (Doručak, Ručak, Večera)." });
+                return NotFound(new
+                {
+                    success = false,
+                    message = "No daily menus found for given date and meal type."
+                });
             }
 
-            var result = await _menuService.GetDailyMenusAsync(date, mealType);
-
-            var response = new SuccessfulResponseBody<DailyMenuListDto>(result);
-            return Ok(response);
+            return Ok(new SuccessfulResponseBody<DailyMenuListDto>(dailyMenus));
         }
 
-        [HttpGet("{id:int}")]
-        public async Task<ActionResult> GetMenuDetails(int id)
+        [HttpGet("catalog")]
+        public async Task<ActionResult<MenuCatalogDto>> GetMenuCatalog()
         {
-            var result = await _menuService.GetMenuDetailsAsync(id);
+            var menus = await _menuService.GetMenuCatalogAsync();
 
-            if (result == null)
+            if (menus == null || !menus.Any())
             {
-                return NotFound(new { message = "Meni nije pronađen." });
+                return NotFound(new
+                {
+                    success = false,
+                    message = "Menu catalog is empty."
+                });
             }
 
-            var response = new SuccessfulResponseBody<MenuDetailsDto>(new List<MenuDetailsDto> { result });
-            return Ok(response);
+            return Ok(new SuccessfulResponseBody<MenuCatalogDto>(menus));
+        }
+
+        [HttpDelete("{menuId}")]
+        public async Task<ActionResult> DeleteMenu(int menuId)
+        {
+            await _menuService.DeleteMenuAsync(menuId);
+            return Ok(new
+            {
+                success = true,
+                message = "Menu deleted"
+            });
         }
     }
 }
+    
