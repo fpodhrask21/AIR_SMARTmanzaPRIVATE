@@ -11,27 +11,34 @@ import hr.foi.air.ws.request_handlers.MenuHandlers.GetMenuCatalogRequestHandler
 
 class MenuCatalogViewModel : ViewModel() {
 
-    val menus = MutableLiveData<List<MenuCatalogItem>>()
-
-    val isLoading = MutableLiveData<Boolean>()
-    val errorMessage = MutableLiveData<String?>()
+    val menus = MutableLiveData<List<MenuCatalogItem>>(emptyList())
+    val filteredMenus = MutableLiveData<List<MenuCatalogItem>>(emptyList())
+    val searchQuery = MutableLiveData("")
+    val isLoading = MutableLiveData(false)
+    val errorMessage = MutableLiveData<String?>(null)
 
     fun loadMenuCatalog() {
         isLoading.value = true
         errorMessage.value = null
 
         val handler = GetMenuCatalogRequestHandler()
-
         handler.sendRequest(object : ResponseListener<MenuCatalogItem> {
 
             override fun onSuccessfulResponse(response: SuccessfulResponseBody<MenuCatalogItem>) {
                 isLoading.postValue(false)
-                menus.postValue(response.data.toList())
+
+                val list = response.data.toList()
+                menus.postValue(list)
+
+                // inicijalno: bez filtera
+                applyFilter(list, searchQuery.value.orEmpty())
             }
 
             override fun onErrorResponse(error: ErrorResponseBody) {
                 isLoading.postValue(false)
-                errorMessage.postValue(error.error_message.ifBlank { error.message })
+                errorMessage.postValue(
+                    error.error_message.ifBlank { error.message }
+                )
             }
 
             override fun onNetworkFailure(t: Throwable) {
@@ -40,6 +47,28 @@ class MenuCatalogViewModel : ViewModel() {
                 errorMessage.postValue("Provjerite internetsku vezu i pokušajte ponovno.")
             }
         })
+    }
+
+    fun setSearchQuery(query: String) {
+        searchQuery.value = query
+        applyFilter(menus.value.orEmpty(), query)
+    }
+
+    private fun applyFilter(allMenus: List<MenuCatalogItem>, query: String) {
+        val q = query.trim().lowercase()
+
+        if (q.isBlank()) {
+            filteredMenus.postValue(allMenus)
+            return
+        }
+
+        val filtered = allMenus.filter { menu ->
+            (menu.meals ?: emptyList()).any { meal ->
+                (meal.name ?: "").lowercase().contains(q)
+            }
+        }
+
+        filteredMenus.postValue(filtered)
     }
 }
 

@@ -3,6 +3,8 @@ package hr.foi.air.smartmenza.navigation
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
@@ -19,7 +21,8 @@ fun MenuCatalogPage(
     onDeleteMenuClick: (menuId: Int) -> Unit,
     viewModel: MenuCatalogViewModel = viewModel()
 ) {
-    val menus by viewModel.menus.observeAsState(emptyList())
+    val menus by viewModel.filteredMenus.observeAsState(emptyList())
+    val search by viewModel.searchQuery.observeAsState("")
     val isLoading by viewModel.isLoading.observeAsState(false)
     val error by viewModel.errorMessage.observeAsState(null)
 
@@ -51,12 +54,24 @@ fun MenuCatalogPage(
 
         Spacer(Modifier.height(12.dp))
 
+        // Search je samo za "Meniji" tab
+        if (selectedTab == 0) {
+            OutlinedTextField(
+                value = search,
+                onValueChange = { viewModel.setSearchQuery(it) },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = { Text("Pretraži meni") },
+                trailingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                singleLine = true
+            )
+
+            Spacer(Modifier.height(12.dp))
+        }
+
         Button(
             onClick = onCreateMenuClick,
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Text("Kreiraj novi meni")
-        }
+        ) { Text("Kreiraj novi meni") }
 
         Spacer(Modifier.height(12.dp))
 
@@ -87,13 +102,11 @@ fun MenuCatalogPage(
                 }
             }
         } else {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("Katalog jela (nije implementirano)")
             }
         }
     }
 }
+
 
