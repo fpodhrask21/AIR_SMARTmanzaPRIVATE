@@ -58,12 +58,10 @@ namespace SmartMenza.API.Controllers
         public async Task<ActionResult> DeleteMenu(int menuId)
         {
             await _menuService.DeleteMenuAsync(menuId);
-            return Ok(new
-            {
-                success = true,
-                message = "Menu deleted"
-            });
+
+            return Ok(new SuccessfulResponseBody<string>("Menu deleted"));
         }
+
     }
 }
     
