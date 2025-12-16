@@ -77,7 +77,7 @@ namespace SmartMenza.Business.Services
             if (menu.DailyMenus != null && menu.DailyMenus.Any())
             {
                 throw new InvalidOperationException(
-                    "Cannot delete menu because it is currently used in one or more daily menus.");
+                    "Ne možete obrisati meni jer se koristi u jelovniku.");
             }
 
             _menuRepository.Delete(menu);

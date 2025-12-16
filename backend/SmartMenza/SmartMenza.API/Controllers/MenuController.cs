@@ -57,10 +57,29 @@ namespace SmartMenza.API.Controllers
         [HttpDelete("{menuId}")]
         public async Task<ActionResult> DeleteMenu(int menuId)
         {
-            await _menuService.DeleteMenuAsync(menuId);
-
-            return Ok(new SuccessfulResponseBody<string>("Menu deleted"));
+            try
+            {
+                await _menuService.DeleteMenuAsync(menuId);
+                return Ok(new SuccessfulResponseBody<string>("Menu deleted"));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return Conflict(new
+                {
+                    success = false,
+                    message = ex.Message
+                });
+            }
         }
+
 
     }
 }
