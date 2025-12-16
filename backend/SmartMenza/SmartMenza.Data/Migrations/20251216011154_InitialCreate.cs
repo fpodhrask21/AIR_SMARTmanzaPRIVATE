@@ -199,7 +199,7 @@ namespace SmartMenza.Data.Migrations
                         column: x => x.MenuId,
                         principalTable: "Menus",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateTable(
@@ -219,7 +219,7 @@ namespace SmartMenza.Data.Migrations
                         column: x => x.MealId,
                         principalTable: "Meals",
                         principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_MenuMeals_Menus_MenuId",
                         column: x => x.MenuId,
@@ -262,13 +262,25 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "Category", "Description", "ImageUrl", "Name" },
                 values: new object[,]
                 {
-                    { 1, "Glavno jelo", "Sočan pileći odrezak s povrćem", "", "Pileći odrezak" },
+                    { 1, "Glavno jelo", "Sočan pileći odrezak s povrćem", "", "Pileći file" },
                     { 2, "Glavno jelo", "Kremasti rižoto s povrćem i parmezanom", "", "Vegetarijanski rižoto" },
                     { 3, "Glavno jelo", "Tradicionalni gulaš s domaćim rezancima", "", "Goveđi gulaš" },
-                    { 4, "Prilog", "Svježa salata s rajčicom, krastavcima i paprikom", "", "Miješana salata" },
-                    { 5, "Prilog", "Kuhani krumpir s maslacem i vlascem", "", "Krumpir prilog" },
+                    { 4, "Salata", "Svježa salata s rajčicom, krastavcima i paprikom", "", "Miješana salata" },
+                    { 5, "Prilog", "Kuhani krumpir s maslacem i vlascem", "", "Krumpir" },
                     { 6, "Desert", "Bogati čokoladni kolač s glazurom", "", "Čokoladni kolač" },
-                    { 7, "Juha", "Domaća pileća juha s rezancima", "", "Pileća juha" }
+                    { 7, "Juha", "Domaća pileća juha s rezancima", "", "Pileća juha" },
+                    { 8, "Juha", "Juha s raznim povrćem", "", "Juha od povrća" },
+                    { 9, "Juha", "Klasična juha od kokošjih kostiju", "", "Juha od kostiju" },
+                    { 10, "Glavno jelo", "Špikana junetina u umaku", "", "Špikana junetina" },
+                    { 11, "Prilog", "Obični njoki", "", "Njoki" },
+                    { 12, "Salata", "Zelene salata", "", "Zelena salata" },
+                    { 13, "Juha", "Krem juha od rajčice", "", "Rajčica juha" },
+                    { 14, "Glavno jelo", "Teleći odrezak u umaku", "", "Teleći odrezak" },
+                    { 15, "Prilog", "Kuhana bijela riža", "", "Riža" },
+                    { 16, "Salata", "Svježa salata od kupusa", "", "Kupus salata" },
+                    { 17, "Desert", "Palačinke s čokoladom", "", "Palačinke" },
+                    { 18, "Glavno jelo", "Pohani oslić", "", "Riblji file" },
+                    { 19, "Prilog", "Hrskavi pomfrit", "", "Pomfrit" }
                 });
 
             migrationBuilder.InsertData(
@@ -291,7 +303,19 @@ namespace SmartMenza.Data.Migrations
                     { 4, 80.0, 2.0, 4, 3.0 },
                     { 5, 180.0, 5.0, 5, 4.0 },
                     { 6, 320.0, 15.0, 6, 6.0 },
-                    { 7, 120.0, 3.0, 7, 8.0 }
+                    { 7, 120.0, 3.0, 7, 8.0 },
+                    { 8, 90.0, 2.0, 8, 4.0 },
+                    { 9, 140.0, 4.0, 9, 9.0 },
+                    { 10, 560.0, 22.0, 10, 40.0 },
+                    { 11, 260.0, 6.0, 11, 7.0 },
+                    { 12, 60.0, 1.0, 12, 2.0 },
+                    { 13, 110.0, 3.0, 13, 4.0 },
+                    { 14, 490.0, 15.0, 14, 38.0 },
+                    { 15, 210.0, 2.0, 15, 5.0 },
+                    { 16, 70.0, 1.0, 16, 2.0 },
+                    { 17, 340.0, 14.0, 17, 7.0 },
+                    { 18, 460.0, 20.0, 18, 34.0 },
+                    { 19, 320.0, 15.0, 19, 5.0 }
                 });
 
             migrationBuilder.InsertData(
@@ -313,7 +337,13 @@ namespace SmartMenza.Data.Migrations
                     { 1, 2 },
                     { 2, 1 },
                     { 3, 2 },
-                    { 4, 2 }
+                    { 4, 2 },
+                    { 5, 1 },
+                    { 6, 2 },
+                    { 7, 1 },
+                    { 8, 2 },
+                    { 9, 2 },
+                    { 10, 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -330,14 +360,14 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "Comment", "Date", "IsHidden", "MealId", "Rating", "UserId" },
                 values: new object[,]
                 {
-                    { 1, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local), false, 1, 5, 1 },
-                    { 2, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local), false, 2, 4, 2 },
-                    { 3, "Najbolji gulaš u menzi!", new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local), false, 3, 5, 1 },
-                    { 4, "Čokoladni kolač je savršen!", new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local), false, 6, 2, 2 },
-                    { 5, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local), false, 1, 3, 2 },
-                    { 6, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local), false, 2, 1, 1 },
-                    { 7, "Najbolji gulaš u menzi!", new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local), false, 3, 5, 2 },
-                    { 8, "Čokoladni kolač je savršen!", new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local), false, 6, 3, 1 }
+                    { 1, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local), false, 1, 5, 1 },
+                    { 2, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 15, 0, 0, 0, 0, DateTimeKind.Local), false, 2, 4, 2 },
+                    { 3, "Najbolji gulaš u menzi!", new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local), false, 3, 5, 1 },
+                    { 4, "Čokoladni kolač je savršen!", new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local), false, 6, 2, 2 },
+                    { 5, "Odličan pileći odrezak, very juicy!", new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local), false, 1, 3, 2 },
+                    { 6, "Dobar rižoto, moglo bi biti više sira.", new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local), false, 2, 1, 1 },
+                    { 7, "Najbolji gulaš u menzi!", new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local), false, 3, 5, 2 },
+                    { 8, "Čokoladni kolač je savršen!", new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local), false, 6, 3, 1 }
                 });
 
             migrationBuilder.InsertData(
@@ -345,10 +375,10 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "CreatedAt", "LastUsedAt", "PasswordHash", "ProviderName", "ProviderUserId", "UserId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2025, 12, 15, 20, 32, 39, 167, DateTimeKind.Local).AddTicks(1463), null, "$2a$11$4URNbLvHT6m7f36WIr2LPOw/TEP7SlqXn8vD2lwB1Ac5OMHfYgphS", "Standard", null, 1 },
-                    { 2, new DateTime(2025, 12, 15, 20, 32, 39, 272, DateTimeKind.Local).AddTicks(7735), null, "$2a$11$x8vuB/9bc97XyOHahd7OkuNw6e489WXTEEEwjq8tbRcfoaSwlcnuO", "Standard", null, 2 },
-                    { 3, new DateTime(2025, 12, 15, 20, 32, 39, 378, DateTimeKind.Local).AddTicks(1960), null, "$2a$11$S90mfzbQTX4QRItOSwlP7O6bkj2PmXAkEmDgND12dAxPOutKzmxpm", "Standard", null, 3 },
-                    { 4, new DateTime(2025, 12, 15, 20, 32, 39, 378, DateTimeKind.Local).AddTicks(2022), null, null, "Google", "google_test_id_123", 4 }
+                    { 1, new DateTime(2025, 12, 16, 2, 11, 51, 340, DateTimeKind.Local).AddTicks(3262), null, "$2a$11$R/ks3Fr44GV4/wxJ.KlcB.o6AKv7AvIydVek7/EQu.jt2wYQFBW5G", "Standard", null, 1 },
+                    { 2, new DateTime(2025, 12, 16, 2, 11, 51, 601, DateTimeKind.Local).AddTicks(5811), null, "$2a$11$IuaMu4m5o7AeuprxpCgPkuEJsWJwo4OOznifqmVRPklVD2v57IAum", "Standard", null, 2 },
+                    { 3, new DateTime(2025, 12, 16, 2, 11, 51, 886, DateTimeKind.Local).AddTicks(7903), null, "$2a$11$i45Vx4d9FZFOVJpOj0/NRemzfifk.jRck9PYLJabtH85Z8BIPIDpm", "Standard", null, 3 },
+                    { 4, new DateTime(2025, 12, 16, 2, 11, 51, 886, DateTimeKind.Local).AddTicks(8602), null, null, "Google", "google_test_id_123", 4 }
                 });
 
             migrationBuilder.InsertData(
@@ -356,20 +386,21 @@ namespace SmartMenza.Data.Migrations
                 columns: new[] { "Id", "Date", "MealType", "MenuId" },
                 values: new object[,]
                 {
-                    { 1, new DateTime(2025, 12, 15, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 2 },
-                    { 2, new DateTime(2025, 12, 15, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 3 },
-                    { 3, new DateTime(2025, 12, 16, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 1 },
-                    { 4, new DateTime(2025, 12, 16, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 4 },
-                    { 5, new DateTime(2025, 12, 17, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 2 },
-                    { 6, new DateTime(2025, 12, 17, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 3 },
-                    { 7, new DateTime(2025, 12, 18, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 1 },
-                    { 8, new DateTime(2025, 12, 18, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 4 },
-                    { 9, new DateTime(2025, 12, 19, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 1 },
-                    { 10, new DateTime(2025, 12, 19, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 4 },
-                    { 11, new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 2 },
-                    { 12, new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 3 },
-                    { 13, new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 1 },
-                    { 14, new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 4 }
+                    { 1, new DateTime(2025, 12, 16, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 1 },
+                    { 2, new DateTime(2025, 12, 16, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 3 },
+                    { 3, new DateTime(2025, 12, 17, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 3 },
+                    { 4, new DateTime(2025, 12, 17, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 2 },
+                    { 5, new DateTime(2025, 12, 18, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 5 },
+                    { 6, new DateTime(2025, 12, 18, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 4 },
+                    { 7, new DateTime(2025, 12, 19, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 6 },
+                    { 8, new DateTime(2025, 12, 19, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 5 },
+                    { 9, new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 7 },
+                    { 10, new DateTime(2025, 12, 20, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 1 },
+                    { 11, new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 2 },
+                    { 12, new DateTime(2025, 12, 21, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 9 },
+                    { 13, new DateTime(2025, 12, 22, 0, 0, 0, 0, DateTimeKind.Local), "Večera", 10 },
+                    { 14, new DateTime(2025, 12, 22, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 5 },
+                    { 15, new DateTime(2025, 12, 22, 0, 0, 0, 0, DateTimeKind.Local), "Ručak", 8 }
                 });
 
             migrationBuilder.InsertData(
@@ -378,22 +409,50 @@ namespace SmartMenza.Data.Migrations
                 values: new object[,]
                 {
                     { 1, 7, 1 },
-                    { 2, 4, 1 },
-                    { 3, 1, 2 },
-                    { 4, 5, 2 },
-                    { 5, 4, 2 },
-                    { 6, 6, 2 },
-                    { 7, 2, 3 },
-                    { 8, 4, 3 },
-                    { 9, 3, 4 },
-                    { 10, 5, 4 },
-                    { 11, 6, 4 }
+                    { 2, 1, 1 },
+                    { 3, 5, 1 },
+                    { 4, 4, 1 },
+                    { 5, 6, 1 },
+                    { 6, 8, 2 },
+                    { 7, 2, 2 },
+                    { 8, 11, 2 },
+                    { 9, 12, 2 },
+                    { 10, 6, 2 },
+                    { 11, 9, 3 },
+                    { 12, 3, 3 },
+                    { 13, 5, 3 },
+                    { 14, 10, 4 },
+                    { 15, 11, 4 },
+                    { 16, 6, 4 },
+                    { 17, 13, 5 },
+                    { 18, 14, 5 },
+                    { 19, 15, 5 },
+                    { 20, 16, 5 },
+                    { 21, 17, 5 },
+                    { 22, 8, 6 },
+                    { 23, 18, 6 },
+                    { 24, 19, 6 },
+                    { 25, 13, 7 },
+                    { 26, 2, 7 },
+                    { 27, 15, 7 },
+                    { 28, 12, 7 },
+                    { 29, 7, 8 },
+                    { 30, 3, 8 },
+                    { 31, 11, 8 },
+                    { 32, 4, 8 },
+                    { 33, 17, 8 },
+                    { 34, 1, 9 },
+                    { 35, 5, 9 },
+                    { 36, 12, 9 },
+                    { 37, 2, 10 },
+                    { 38, 15, 10 },
+                    { 39, 17, 10 }
                 });
 
             migrationBuilder.InsertData(
                 table: "ReviewReports",
                 columns: new[] { "Id", "CreatedAt", "IsResolved", "Reason", "ReporterUserId", "ReviewId" },
-                values: new object[] { 1, new DateTime(2025, 12, 15, 19, 32, 39, 378, DateTimeKind.Utc).AddTicks(3014), false, "Uvredljiv komentar", 3, 4 });
+                values: new object[] { 1, new DateTime(2025, 12, 16, 1, 11, 51, 887, DateTimeKind.Utc).AddTicks(1205), false, "Uvredljiv komentar", 3, 4 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_DailyMenus_MenuId",
