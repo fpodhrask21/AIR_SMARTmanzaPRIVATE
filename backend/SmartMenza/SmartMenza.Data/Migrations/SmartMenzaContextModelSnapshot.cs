@@ -914,6 +914,9 @@ namespace SmartMenza.Data.Migrations
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsHidden")
+                        .HasColumnType("bit");
+
                     b.Property<int>("MealId")
                         .HasColumnType("int");
 
@@ -937,6 +940,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
                             Date = new DateTime(2025, 12, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
                             MealId = 1,
                             Rating = 5,
                             UserId = 1
@@ -946,6 +950,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
                             Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
                             MealId = 2,
                             Rating = 4,
                             UserId = 2
@@ -955,6 +960,7 @@ namespace SmartMenza.Data.Migrations
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
                             Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
                             MealId = 3,
                             Rating = 5,
                             UserId = 1
@@ -963,10 +969,96 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 4,
                             Comment = "Čokoladni kolač je savršen!",
-                            Date = new DateTime(2025, 12, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2025, 12, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
                             MealId = 6,
+                            Rating = 2,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Comment = "Odličan pileći odrezak, very juicy!",
+                            Date = new DateTime(2025, 12, 11, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 1,
+                            Rating = 3,
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Comment = "Dobar rižoto, moglo bi biti više sira.",
+                            Date = new DateTime(2025, 12, 10, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 2,
+                            Rating = 1,
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Comment = "Najbolji gulaš u menzi!",
+                            Date = new DateTime(2025, 12, 9, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 3,
                             Rating = 5,
                             UserId = 2
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Comment = "Čokoladni kolač je savršen!",
+                            Date = new DateTime(2025, 12, 8, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 6,
+                            Rating = 3,
+                            UserId = 1
+                        });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsResolved")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("ReporterUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReviewId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReporterUserId");
+
+                    b.HasIndex("ReviewId");
+
+                    b.ToTable("ReviewReports", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 15, 19, 32, 39, 378, DateTimeKind.Utc).AddTicks(3014),
+                            IsResolved = false,
+                            Reason = "Uvredljiv komentar",
+                            ReporterUserId = 3,
+                            ReviewId = 4
                         });
                 });
 
@@ -1000,6 +1092,78 @@ namespace SmartMenza.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastUsedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordHash")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("ProviderName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ProviderUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "ProviderName")
+                        .IsUnique();
+
+                    b.ToTable("UserAuthProviders", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 15, 20, 32, 39, 167, DateTimeKind.Local).AddTicks(1463),
+                            PasswordHash = "$2a$11$4URNbLvHT6m7f36WIr2LPOw/TEP7SlqXn8vD2lwB1Ac5OMHfYgphS",
+                            ProviderName = "Standard",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2025, 12, 15, 20, 32, 39, 272, DateTimeKind.Local).AddTicks(7735),
+                            PasswordHash = "$2a$11$x8vuB/9bc97XyOHahd7OkuNw6e489WXTEEEwjq8tbRcfoaSwlcnuO",
+                            ProviderName = "Standard",
+                            UserId = 2
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2025, 12, 15, 20, 32, 39, 378, DateTimeKind.Local).AddTicks(1960),
+                            PasswordHash = "$2a$11$S90mfzbQTX4QRItOSwlP7O6bkj2PmXAkEmDgND12dAxPOutKzmxpm",
+                            ProviderName = "Standard",
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2025, 12, 15, 20, 32, 39, 378, DateTimeKind.Local).AddTicks(2022),
+                            ProviderName = "Google",
+                            ProviderUserId = "google_test_id_123",
+                            UserId = 4
+                        });
+                });
+
             modelBuilder.Entity("User", b =>
                 {
                     b.Property<int>("Id")
@@ -1023,16 +1187,6 @@ namespace SmartMenza.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("LoginType")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<int>("RoleId")
                         .HasColumnType("int");
 
@@ -1049,11 +1203,9 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Email = "marko@menza.hr",
+                            Email = "marko.horvat@menza.hr",
                             FirstName = "Marko",
                             LastName = "Horvat",
-                            LoginType = "Email",
-                            PasswordHash = "$2a$11$jTehF8mbvrwJBVwSiRIKRu1g3MoWCGX.2TX15LsWvGu/zE0R/OPFK",
                             RoleId = 2
                         },
                         new
@@ -1062,8 +1214,6 @@ namespace SmartMenza.Data.Migrations
                             Email = "ivo@menza.hr",
                             FirstName = "Ivo",
                             LastName = "Ivic",
-                            LoginType = "Email",
-                            PasswordHash = "$2a$11$beCjt0MbRtpmsi2XuMEKfOKInEv6PDjgjyIigqxV14WUIg8eGawSO",
                             RoleId = 2
                         },
                         new
@@ -1072,8 +1222,6 @@ namespace SmartMenza.Data.Migrations
                             Email = "ivan@student.hr",
                             FirstName = "Ivan",
                             LastName = "Novak",
-                            LoginType = "Email",
-                            PasswordHash = "$2a$11$Dyu7Piifz6rDIy4gnYlKPuX5uVL3uJ2tQMtsgeISXssyXjjZ3okdq",
                             RoleId = 1
                         },
                         new
@@ -1082,8 +1230,6 @@ namespace SmartMenza.Data.Migrations
                             Email = "petra@student.hr",
                             FirstName = "Petra",
                             LastName = "Tomić",
-                            LoginType = "Google",
-                            PasswordHash = "$2a$11$57enxSEAuaXxA4yhibz28u0G47Fv36NeFGLgrkrwm3N3V8ktF3ZXW",
                             RoleId = 1
                         });
                 });
@@ -1170,6 +1316,36 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
+                {
+                    b.HasOne("User", "ReporterUser")
+                        .WithMany()
+                        .HasForeignKey("ReporterUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("SmartMenza.Data.Entities.Review", "Review")
+                        .WithMany()
+                        .HasForeignKey("ReviewId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ReporterUser");
+
+                    b.Navigation("Review");
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
+                {
+                    b.HasOne("User", "User")
+                        .WithMany("AuthProviders")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("User", b =>
                 {
                     b.HasOne("SmartMenza.Data.Entities.Role", "Role")
@@ -1204,6 +1380,8 @@ namespace SmartMenza.Data.Migrations
 
             modelBuilder.Entity("User", b =>
                 {
+                    b.Navigation("AuthProviders");
+
                     b.Navigation("CreatedMenus");
 
                     b.Navigation("NutritionGoals");

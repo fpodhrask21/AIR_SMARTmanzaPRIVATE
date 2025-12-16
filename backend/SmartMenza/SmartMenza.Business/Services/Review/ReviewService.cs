@@ -14,7 +14,7 @@ namespace SmartMenza.Business.Services
     {
         private readonly IRepository<Data.Entities.Review> _repository;
         private readonly IMapper _mapper;
-            
+
         public ReviewService(IRepository<Data.Entities.Review> repository, IMapper mapper)
         {
             _repository = repository;
@@ -39,9 +39,15 @@ namespace SmartMenza.Business.Services
             return _mapper.Map<ReviewCreateDto>(newReviewEntity);
         }
 
+        public async Task<bool> DoesMealExist(int mealId)
+        {
+            return await _repository.GetAll().AnyAsync(m => m.Id == mealId);
+        }
+
         public async Task<ReviewResponseDto> GetReviewByIdAsync(int id)
         {
             var review = await _repository.GetByIdAsync(id);
+
             return _mapper.Map<ReviewResponseDto>(review);
         }
 
@@ -52,6 +58,9 @@ namespace SmartMenza.Business.Services
                 .Include(x => x.User)
                 .Include(x => x.Meal)
                 .ToListAsync();
+
+            if (reviews.Count == 0)
+                return null;
 
             return _mapper.Map<List<ReviewResponseDto>>(reviews);
         }
@@ -90,13 +99,36 @@ namespace SmartMenza.Business.Services
             var reviews = await _repository.GetAll()
                 .Where(r => r.MealId == mealId)
                 .ToListAsync();
+
             if (reviews.Count == 0)
             {
                 return 0;
             }
+
             double averageRating = reviews.Average(r => r.Rating);
             return averageRating;
         }
 
+        public async Task<List<ReviewResponseDto>> GetReviewsByMealIdSortIdAsync(int mealId, int sortId)
+        {
+            var reviewsQuery = _repository.GetAll()
+                .Where(x => x.MealId == mealId)
+                .Include(x => x.User)
+                .Include(x => x.Meal);
+
+            IQueryable<Data.Entities.Review> sortedQuery = sortId switch
+            {
+                1 => reviewsQuery.OrderByDescending(r => r.Date),
+                2 => reviewsQuery.OrderBy(r => r.Date),
+                3 => reviewsQuery.OrderByDescending(r => r.Rating),
+                4 => reviewsQuery.OrderBy(r => r.Rating),
+                _ => reviewsQuery
+            }; //dokumentirati
+
+            var reviews = await sortedQuery.ToListAsync();
+
+            return _mapper.Map<List<ReviewResponseDto>>(reviews);
+
+        }
     }
 }

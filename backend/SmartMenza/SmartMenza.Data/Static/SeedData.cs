@@ -20,9 +20,7 @@ namespace SmartMenza.Data.Static
                     Id = 1,
                     FirstName = "Marko",
                     LastName = "Horvat",
-                    Email = "marko@menza.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Email",
+                    Email = "marko.horvat@menza.hr",
                     RoleId = 2
                 },
                 new User
@@ -31,8 +29,6 @@ namespace SmartMenza.Data.Static
                     FirstName = "Ivo",
                     LastName = "Ivic",
                     Email = "ivo@menza.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Email",
                     RoleId = 2,
                 },
                 new User
@@ -41,8 +37,6 @@ namespace SmartMenza.Data.Static
                     FirstName = "Ivan",
                     LastName = "Novak",
                     Email = "ivan@student.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Email",
                     RoleId = 1
                 },
                 new User
@@ -51,9 +45,43 @@ namespace SmartMenza.Data.Static
                     FirstName = "Petra",
                     LastName = "Tomić",
                     Email = "petra@student.hr",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
-                    LoginType = "Google",
                     RoleId = 1
+                }
+            );
+
+            // ========= USER AUTH PROVIDERS =========
+            modelBuilder.Entity<UserAuthProvider>().HasData(
+                new UserAuthProvider
+                {
+                    Id = 1,
+                    UserId = 1,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 2,
+                    UserId = 2,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 3,
+                    UserId = 3,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 4,
+                    UserId = 4,
+                    ProviderName = "Google",
+                    ProviderUserId = "google_test_id_123",
+                    CreatedAt = DateTime.Now
                 }
             );
 
@@ -223,11 +251,27 @@ namespace SmartMenza.Data.Static
 
             // ========= REVIEWS =========
             modelBuilder.Entity<Review>().HasData(
-                new Review { Id = 1, UserId = 1, MealId = 1, Rating = 5, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
-                new Review { Id = 2, UserId = 2, MealId = 2, Rating = 4, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
-                new Review { Id = 3, UserId = 1, MealId = 3, Rating = 5, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
-                new Review { Id = 4, UserId = 2, MealId = 6, Rating = 5, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-1) }
+                new Review { Id = 1, UserId = 1, MealId = 1, Rating = 5, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
+                new Review { Id = 2, UserId = 2, MealId = 2, Rating = 4, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
+                new Review { Id = 3, UserId = 1, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
+                new Review { Id = 4, UserId = 2, MealId = 6, Rating = 2, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-3) },
+                new Review { Id = 5, UserId = 2, MealId = 1, Rating = 3, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-4) },
+                new Review { Id = 6, UserId = 1, MealId = 2, Rating = 1, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-5) },
+                new Review { Id = 7, UserId = 2, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-6) },
+                new Review { Id = 8, UserId = 1, MealId = 6, Rating = 3, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-7) }
             );
+
+            // ========= REVIEW REPORTS =========
+            modelBuilder.Entity<ReviewReport>().HasData(
+                new ReviewReport
+                {
+                    Id = 1,
+                    ReporterUserId = 3,
+                    ReviewId = 4,
+                    Reason = "Uvredljiv komentar"
+                }
+            );
+
         }
     }
 }
