@@ -1,5 +1,6 @@
 package hr.foi.air.smartmenza.viewmodels
 
+import DeleteMenuRequestHandler
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import android.util.Log
@@ -16,6 +17,8 @@ class MenuCatalogViewModel : ViewModel() {
     val searchQuery = MutableLiveData("")
     val isLoading = MutableLiveData(false)
     val errorMessage = MutableLiveData<String?>(null)
+    val deleteInProgress = MutableLiveData<Boolean>()
+    val deleteError = MutableLiveData<String?>()
 
     fun loadMenuCatalog() {
         isLoading.value = true
@@ -30,7 +33,6 @@ class MenuCatalogViewModel : ViewModel() {
                 val list = response.data.toList()
                 menus.postValue(list)
 
-                // inicijalno: bez filtera
                 applyFilter(list, searchQuery.value.orEmpty())
             }
 
@@ -70,5 +72,38 @@ class MenuCatalogViewModel : ViewModel() {
 
         filteredMenus.postValue(filtered)
     }
+
+    fun deleteMenu(menuId: Int) {
+        deleteInProgress.value = true
+        deleteError.value = null
+
+        val handler = DeleteMenuRequestHandler(menuId)
+
+        handler.sendRequest(object : ResponseListener<String> {
+
+            override fun onSuccessfulResponse(response: SuccessfulResponseBody<String>) {
+                deleteInProgress.postValue(false)
+
+                val updated = menus.value?.filter { it.menuId != menuId }
+                menus.postValue(updated ?: emptyList())
+            }
+
+            override fun onErrorResponse(error: ErrorResponseBody) {
+                deleteInProgress.postValue(false)
+                deleteError.postValue(
+                    error.message ?: error.error_message ?: "Meni se ne može obrisati."
+                )
+            }
+
+            override fun onNetworkFailure(t: Throwable) {
+                deleteInProgress.postValue(false)
+                deleteError.postValue(
+                    "Greška mreže prilikom brisanja menija."
+                )
+            }
+        })
+    }
+
+
 }
 

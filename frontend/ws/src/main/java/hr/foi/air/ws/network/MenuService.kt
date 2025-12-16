@@ -20,8 +20,10 @@ interface MenuService {
     @GET("Menu/catalog")
     fun getMenuCatalog(): Call<SuccessfulResponseBody<MenuCatalogItem>>
 
-    @DELETE("Menu/{id}")
+    @DELETE("Menu/{menuId}")
     fun deleteMenu(
-        @Path("id") menuId: Int
-    ): Call<SuccessfulResponseBody<Any>>
+        @Path("menuId") menuId: Int
+    ): Call<SuccessfulResponseBody<String>>
+
+
 }
