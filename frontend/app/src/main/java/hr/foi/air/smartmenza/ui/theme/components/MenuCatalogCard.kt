@@ -37,7 +37,6 @@ fun MenuCatalogCard(
             modifier = Modifier.fillMaxWidth()
         ) {
 
-            /* ================== POPIS JELA ================== */
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
