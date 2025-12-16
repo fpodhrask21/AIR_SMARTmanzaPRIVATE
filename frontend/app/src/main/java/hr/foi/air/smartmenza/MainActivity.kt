@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(
                     navController = rootNavController,
-                    startDestination = "entry"
+                    startDestination = "menu-catalog"
                 ) {
                     composable("entry") {
                         EntryPage(
@@ -65,38 +65,20 @@ class MainActivity : ComponentActivity() {
                         )
                     }
 
+                    composable("home") { DailyMenuPage() }
+                    composable("menu-catalog") {
+                        MenuCatalogPage(
+                            onCreateMenuClick = { /* TODO */ },
+                            onEditMenuClick = { /* TODO */ },
+                            onDeleteMenuClick = { /* TODO */ }
+                        )
+                    }
+
                     composable("main_app") {
                         MainAppNavigation()
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun MainAppNavigation() {
-    val navController = rememberNavController()
-
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        NavHost(
-            navController = navController,
-            startDestination = "menuCatalog",
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            composable("home") { DailyMenuPage() }
-
-            composable("menuCatalog") {
-                MenuCatalogPage(
-                    onCreateMenuClick = { /* navController.navigate("menuCreate") */ },
-                    onEditMenuClick = { menuId -> /* navController.navigate("menuEdit/$menuId") */ },
-                    onDeleteMenuClick = { menuId -> /* delete + refresh */ }
-                )
-            }
-
-            composable("reviews") { ReviewsPage() }
-
-            composable("validacijaTest") { ValidationTestPage() }
         }
     }
 }

@@ -60,11 +60,8 @@ fun MenuCatalogPage(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(
-                    start = 16.dp,
-                    end = 16.dp,
-                    bottom = 16.dp
-                )
+                .padding(padding)
+                .padding(horizontal = 12.dp)
         ) {
             Spacer(Modifier.height(12.dp))
 
