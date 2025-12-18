@@ -30,7 +30,7 @@ namespace SmartMenza.API.Controllers
                 return NotFound(new
                 {
                     success = false,
-                    message = "No daily menus found for given date and meal type."
+                    message = "Nema menija za odabrani dan."
                 });
             }
 
@@ -47,7 +47,7 @@ namespace SmartMenza.API.Controllers
                 return NotFound(new
                 {
                     success = false,
-                    message = "Menu catalog is empty."
+                    message = "Nema nijednog menija."
                 });
             }
 
@@ -60,7 +60,7 @@ namespace SmartMenza.API.Controllers
             try
             {
                 await _menuService.DeleteMenuAsync(menuId);
-                return Ok(new SuccessfulResponseBody<string>("Menu deleted"));
+                return Ok(new SuccessfulResponseBody<string>("Meni je uspješno obrisan."));
             }
             catch (KeyNotFoundException ex)
             {
