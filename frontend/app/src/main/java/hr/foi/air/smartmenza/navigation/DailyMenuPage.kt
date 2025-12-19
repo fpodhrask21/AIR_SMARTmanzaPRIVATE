@@ -4,9 +4,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -19,8 +24,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hr.foi.air.smartmenza.viewmodels.DailyMenuViewModel
@@ -93,23 +103,41 @@ fun DailyMenuPage(
 }
 
 
-/* ------------------------- Navigacija po datumima ------------------------- */
+/* ------------------------- Naslov ------------------------- */
 @Composable
 private fun Title() {
-    Row(
+    Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .background(color = androidx.compose.ui.graphics.Color.LightGray, shape = RectangleShape),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.Top
+            .height(115.dp)
+            .dropShadow(
+                shape = RectangleShape,
+                shadow = Shadow(
+                    radius = 8.dp,
+                    spread = 2.dp,
+                    color = Color(0x40000000),
+                    offset = DpOffset(x = 0.dp, 4.dp)
+                )
+            ),
+        color = Color(0xFFD9D9D9)
     ) {
-        Text(
-            "Jelovnik",
-            style = MaterialTheme.typography.headlineLarge)
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(top = 60.dp, bottom = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Jelovnik",
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Normal
+            )
+        }
     }
 }
 
 
+/* ------------------------- Navigacija po datumima ------------------------- */
 @Composable
 private fun DateSelector(
     selectedDate: LocalDate,
@@ -119,60 +147,63 @@ private fun DateSelector(
     val tomorrow = today.plusDays(1)
     val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy.")
 
-    val label = when (selectedDate) {
+    val labelTop = when (selectedDate) {
         today -> "Danas"
         tomorrow -> "Sutra"
-        else -> {
-            val dayName = selectedDate.dayOfWeek.getDisplayName(
-                TextStyle.FULL,
-                Locale.getDefault()
-            )
-            "$dayName\n${selectedDate.format(formatter)}"
-        }
+        else -> selectedDate.dayOfWeek
+            .getDisplayName(TextStyle.FULL, Locale("hr"))
+            .replaceFirstChar { it.uppercase() }
     }
+
+    val labelBottom = if (selectedDate == today || selectedDate == tomorrow) {
+        ""
+    } else selectedDate.format(formatter)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(all = 24.dp),
+            .padding(top = 34.dp, bottom = 20.dp, start = 22.dp, end = 22.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = "<",
-            style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.clickable {
-                onDateChange(selectedDate.minusDays(1))
-            }
+        Icon(
+            imageVector = Icons.Default.ChevronLeft,
+            contentDescription = "Previous day",
+            tint = Color.Gray,
+            modifier = Modifier
+                .size(44.dp)
+                .clickable { onDateChange(selectedDate.minusDays(1)) }
         )
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            val parts = label.split("\n")
             Text(
-                text = parts[0],
+                text = labelTop,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
-            if (parts.size > 1) {
+
+            if (labelBottom.isNotBlank()) {
                 Text(
-                    text = parts[1],
-                    style = MaterialTheme.typography.titleLarge
+                    text = labelBottom,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
                 )
             }
         }
 
-        Text(
-            text = ">",
-            style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.clickable {
-                onDateChange(selectedDate.plusDays(1))
-            }
+        Icon(
+            imageVector = Icons.Default.ChevronRight,
+            contentDescription = "Next day",
+            tint = Color.Gray,
+            modifier = Modifier
+                .size(44.dp)
+                .clickable { onDateChange(selectedDate.plusDays(1)) }
         )
     }
 }
 
-/* -------------------------- Tabs za Doručak/Ručak/Večera -------------------------- */
 
+/* -------------------------- Navigacija za obroke - Doručak/Ručak/Večera -------------------------- */
 @Composable
 private fun MealTypeTabs(
     selectedMealType: String,
@@ -180,48 +211,68 @@ private fun MealTypeTabs(
 ) {
     val types = listOf("Doručak", "Ručak", "Večera")
 
-    Row(
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(24.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly
-    ) {
-        types.forEach { type ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .clickable { onMealTypeSelected(type) }
-                    .padding(horizontal = 8.dp)
-            ) {
-                Text(
-                    text = type,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (type == selectedMealType)
-                        FontWeight.Bold else FontWeight.Normal
+            .dropShadow(
+                shape = RectangleShape,
+                shadow = Shadow(
+                    radius = 4.dp,
+                    spread = 1.dp,
+                    color = Color(0x40000000),
+                    offset = DpOffset(x = 0.dp, 7.dp)
                 )
-                if (type == selectedMealType) {
-                    Spacer(Modifier.height(4.dp))
-                    Surface(
+            )
+            .background(Color(0xfffafafa))
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 10.dp),
+        ) {
+            types.forEach { type ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onMealTypeSelected(type) }
+                        .padding(top = 10.dp)
+                ) {
+                    Text(
+                        text = type,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (type == selectedMealType) FontWeight.Bold else FontWeight.Normal,
+                        color = if (type == selectedMealType) Color.Black else Color.Gray,
+                        maxLines = 1
+                    )
+
+                    Spacer(Modifier.height(10.dp))
+
+                    Box(
                         modifier = Modifier
-                            .height(3.dp)
-                            .width(40.dp),
-                        color = MaterialTheme.colorScheme.primary
-                    ) {}
+                            .height(4.dp)
+                            .fillMaxWidth()
+                            .background(if (type == selectedMealType) Color.Black else Color.Transparent)
+                    )
                 }
             }
         }
+
     }
 }
 
-/* -------------------------- Lista menija -------------------------- */
 
+/* -------------------------- Lista menija -------------------------- */
 @Composable
 private fun DailyMenuList(
     menus: List<DailyMenu>,
     expandedMenuId: Int?,
     onMenuClick: (DailyMenu) -> Unit
 ) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 12.dp)
+    ) {
         itemsIndexed(menus, key = { _, item -> item.menuId ?: 0 }) { index, menu ->
             val isExpanded = expandedMenuId == menu.menuId
             val title = "Meni ${index + 1}"
@@ -237,8 +288,8 @@ private fun DailyMenuList(
 }
 
 
-/* -------------------------- Stanja: loading / prazno / greška -------------------------- */
 
+/* -------------------------- Stanja: loading / prazno / greška -------------------------- */
 @Composable
 private fun LoadingIndicator() {
     Box(

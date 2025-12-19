@@ -34,7 +34,7 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(
                     navController = rootNavController,
-                    startDestination = "menu-catalog"
+                    startDestination = "home"
                 ) {
                     composable("entry") {
                         EntryPage(
