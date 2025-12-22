@@ -109,7 +109,7 @@ private fun Title() {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .height(115.dp)
+            .height(65.dp)
             .dropShadow(
                 shape = RectangleShape,
                 shadow = Shadow(
@@ -124,7 +124,7 @@ private fun Title() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 60.dp, bottom = 10.dp),
+                .padding(top = 15.dp, bottom = 15.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
