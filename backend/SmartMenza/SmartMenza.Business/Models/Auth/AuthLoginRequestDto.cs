@@ -11,4 +11,6 @@ public class AuthLoginRequestDto
     [Required(ErrorMessage = "Password is required.")]
     //[MinLength(6, ErrorMessage = "Password must be at least 6 characters long.")]
     public string Password { get; set; } = string.Empty;
+    
+    public string? Provider { get; set; }
 }
