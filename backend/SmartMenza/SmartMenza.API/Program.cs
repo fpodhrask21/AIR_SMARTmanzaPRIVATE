@@ -29,6 +29,7 @@ builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
 builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
+builder.Services.AddScoped<IAuthStrategy, GoogleAuthStrategy>(); 
 
 //Repositories
 builder.Services.AddScoped<IRepository<Review>, Repository<Review>>();

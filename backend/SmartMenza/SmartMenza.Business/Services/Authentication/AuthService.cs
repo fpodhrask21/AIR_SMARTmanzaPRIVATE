@@ -19,8 +19,9 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> LoginAsync(AuthLoginRequestDto request)
     {
-        // Za sad hardkodiran standard, google kasnije
-        var strategy = _strategies.FirstOrDefault(s => s.ProviderName == "Standard");
+        var providerName = string.IsNullOrEmpty(request.Provider) ? "Standard" : request.Provider;
+
+        var strategy = _strategies.FirstOrDefault(s => s.ProviderName == providerName);        
         
         var user = await strategy.AuthenticateAsync(request);
         if (user == null) 
