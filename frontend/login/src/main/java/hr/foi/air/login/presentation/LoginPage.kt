@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
@@ -24,6 +25,7 @@ fun LoginPage(
     onNavigateBack: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
+    val context = LocalContext.current
 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -120,6 +122,27 @@ fun LoginPage(
             }
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
+
+        OutlinedButton(
+            onClick = {
+                viewModel.initiateGoogleLogin(context)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+            shape = RoundedCornerShape(8.dp),
+            colors = ButtonDefaults.outlinedButtonColors(
+                contentColor = Color.Black
+            )
+        ) {
+            //TODO:DODATI IKONU
+            // Icon(painter = painterResource(id = R.drawable.ic_google), contentDescription = null)
+            // Spacer(modifier = Modifier.width(8.dp))
+            Text("Prijavi se s Google računom", fontSize = 16.sp)
+        }
+
+        // PRIKAZ GREŠKE
         if (state is LoginUiState.Error) {
             Spacer(modifier = Modifier.height(16.dp))
             Text(
@@ -130,6 +153,5 @@ fun LoginPage(
         }
 
         Spacer(modifier = Modifier.weight(1f))
-
     }
 }
