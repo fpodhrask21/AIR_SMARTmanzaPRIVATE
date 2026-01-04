@@ -71,17 +71,28 @@ namespace SmartMenza.Business.Services
 
             if (menu == null)
             {
-                throw new KeyNotFoundException($"Menu with ID {id} not found.");
+                throw new KeyNotFoundException($"Meni s ID {id} ne postoji.");
             }
 
             if (menu.DailyMenus != null && menu.DailyMenus.Any())
             {
-                throw new InvalidOperationException(
-                    "Ne možete obrisati meni jer se koristi u jelovniku.");
+                throw new InvalidOperationException("Ne možete obrisati meni jer se koristi kao dnevni meni.");
             }
 
             _menuRepository.Delete(menu);
             await _menuRepository.SaveAsync();
+        }
+
+        public async Task DeleteDailyMenuAsync(int id)
+        {
+            var dailyMenu = await _dailyMenuRepository.GetByIdAsync(id);
+            if (dailyMenu == null)
+            {
+                throw new KeyNotFoundException($"Dnevni meni s ID {id} ne postoji.");
+            }
+
+            _dailyMenuRepository.Delete(dailyMenu);
+            await _dailyMenuRepository.SaveAsync();
         }
     }
 }

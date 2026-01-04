@@ -19,4 +19,6 @@ object NetworkService {
     val reviewService: ReviewService = instance.create(ReviewService::class.java)
     val menuService: MenuService = instance.create(MenuService::class.java)
     val reportService : ReportService = instance.create(ReportService::class.java)
+    val mealService : MealService = instance.create(MealService::class.java)
+
 }

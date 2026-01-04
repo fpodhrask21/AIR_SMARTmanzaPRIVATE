@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using SmartMenza.Business.Models.Menu;
 using SmartMenza.Business.Models.ResponseWrappers;
-using SmartMenza.Business.Models.Review;
 using SmartMenza.Business.Services.Menu;
 
 namespace SmartMenza.API.Controllers

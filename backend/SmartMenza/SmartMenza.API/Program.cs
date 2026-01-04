@@ -4,6 +4,7 @@ using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
 using SmartMenza.Business.Services.Authentication;
 using SmartMenza.Business.Services.Authentication.Strategies;
+using SmartMenza.Business.Services.Meal;
 using SmartMenza.Business.Services.Menu;
 using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
@@ -31,6 +32,7 @@ builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 builder.Services.AddScoped<IReviewReportService, ReviewReportService>();
 builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
 builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
+builder.Services.AddScoped<IMealService, MealService>();
 
 //Repositories
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));

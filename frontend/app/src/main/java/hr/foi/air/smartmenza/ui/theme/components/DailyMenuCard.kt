@@ -31,7 +31,8 @@ fun MenuCard(
     menuTitle: String,
     isExpanded: Boolean,
     onHeaderClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onMealClick: (Int) -> Unit
 ) {
     val meals = (menu.meals ?: emptyList())
         .sortedWith(compareBy({ mealRank(it.category) }, { it.name ?: "" }))
@@ -107,6 +108,10 @@ fun MenuCard(
                     meals.forEachIndexed { index, meal ->
                         MealInMenuCard(
                             meal = meal,
+                            onClick = {
+                                val mealId = meal.id ?: return@MealInMenuCard
+                                onMealClick(mealId)
+                            },
                             modifier = Modifier.fillMaxWidth(),
                         )
                         if (index != meals.lastIndex) {

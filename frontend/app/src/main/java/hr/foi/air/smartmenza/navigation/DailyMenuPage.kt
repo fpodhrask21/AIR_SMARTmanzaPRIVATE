@@ -45,6 +45,7 @@ private fun LocalDate.toApiString(): String = this.toString() // "yyyy-MM-dd"
 
 @Composable
 fun DailyMenuPage(
+    onMealClick: (Int) -> Unit,
     viewModel: DailyMenuViewModel = viewModel()
 ) {
     val menus by viewModel.dailyMenus.observeAsState(emptyList())
@@ -96,7 +97,8 @@ fun DailyMenuPage(
                 onMenuClick = { menu ->
                     val id = menu.menuId ?: return@DailyMenuList
                     expandedMenuId = if (expandedMenuId == id) null else id
-                }
+                },
+                onMealClick = onMealClick
             )
         }
     }
@@ -267,7 +269,8 @@ private fun MealTypeTabs(
 private fun DailyMenuList(
     menus: List<DailyMenu>,
     expandedMenuId: Int?,
-    onMenuClick: (DailyMenu) -> Unit
+    onMenuClick: (DailyMenu) -> Unit,
+    onMealClick: (Int) -> Unit
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -281,8 +284,12 @@ private fun DailyMenuList(
                 menu = menu,
                 menuTitle = title,
                 isExpanded = isExpanded,
-                onHeaderClick = { onMenuClick(menu) }
+                onHeaderClick = { onMenuClick(menu) },
+                onMealClick = { mealId ->
+                    onMealClick(mealId)
+                }
             )
+
         }
     }
 }

@@ -25,5 +25,9 @@ namespace SmartMenza.Business.Services.Review
         Task<double> GetAverageRatingForMealAsync(int mealId);
 
         Task<List<ReviewResponseDto>> GetReviewsByMealIdSortIdAsync(int mealId, int sortId);
+
+        Task<ReviewResponseDto?> GetMyReviewForMealAsync(int mealId, int userId);
+
+        Task<int> GetReviewsCountForMealAsync(int mealId);
     }
 }

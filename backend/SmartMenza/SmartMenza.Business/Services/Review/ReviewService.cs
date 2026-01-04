@@ -130,5 +130,26 @@ namespace SmartMenza.Business.Services
             return _mapper.Map<List<ReviewResponseDto>>(reviews);
 
         }
+
+        public async Task<ReviewResponseDto?> GetMyReviewForMealAsync(int mealId, int userId)
+        {
+            var review = await _repository.GetAll()
+                .Where(r => r.MealId == mealId && r.UserId == userId && !r.IsHidden)
+                .Include(r => r.User)
+                .Include(r => r.Meal)
+                .FirstOrDefaultAsync();
+
+            if (review == null)
+                return null;
+
+            return _mapper.Map<ReviewResponseDto>(review);
+        }
+
+        public async Task<int> GetReviewsCountForMealAsync(int mealId)
+        {
+            return await _repository.GetAll()
+                .CountAsync(r => r.MealId == mealId && !r.IsHidden);
+        }
+
     }
 }

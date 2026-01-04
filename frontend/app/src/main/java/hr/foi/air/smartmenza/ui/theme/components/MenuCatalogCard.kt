@@ -90,9 +90,7 @@ fun MenuCatalogCard(
                         .weight(1f)
                         .height(40.dp),
                     shape = RoundedCornerShape(24.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF3870FF)
-                    )
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF3870FF))
                 ) {
                     Icon(Icons.Default.Edit, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
@@ -109,8 +107,7 @@ fun MenuCatalogCard(
                         .weight(1f)
                         .height(40.dp),
                     shape = RoundedCornerShape(24.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFD32F2F)
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD32F2F)
                     )
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = null)

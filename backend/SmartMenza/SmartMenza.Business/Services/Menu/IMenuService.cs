@@ -12,5 +12,6 @@ namespace SmartMenza.Business.Services.Menu
         Task<List<DailyMenuListDto>> GetDailyMenusAsync(DateTime date, string mealType);
         Task<List<MenuCatalogDto>> GetMenuCatalogAsync();
         Task DeleteMenuAsync(int menuId);
+        Task DeleteDailyMenuAsync(int mealId);
     }
 }
