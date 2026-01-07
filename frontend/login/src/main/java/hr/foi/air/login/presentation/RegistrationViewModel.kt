@@ -19,6 +19,17 @@ class RegistrationViewModel @Inject constructor(
     val state: StateFlow<LoginUiState> = _state
 
     fun register(firstName: String, lastName: String, email: String, pass: String, confirmPass: String) {
+
+        if (firstName.isBlank() || lastName.isBlank() || email.isBlank() || pass.isBlank()) {
+            _state.value = LoginUiState.Error("Molimo ispunite sva polja")
+            return
+        }
+
+        if (pass != confirmPass) {
+            _state.value = LoginUiState.Error("Lozinke se ne podudaraju")
+            return
+        }
+
         _state.value = LoginUiState.Loading
 
         viewModelScope.launch {
@@ -26,8 +37,7 @@ class RegistrationViewModel @Inject constructor(
                 firstName = firstName,
                 lastName = lastName,
                 email = email,
-                password = pass,
-                confirmPassword = confirmPass
+                password = pass
             )
 
             val result = repo.register(request)

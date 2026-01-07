@@ -1,4 +1,4 @@
-package hr.foi.air.login
+package hr.foi.air.login.presentation
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
@@ -20,21 +20,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import hr.foi.air.login.presentation.LoginUiState
-import hr.foi.air.login.presentation.RegistrationViewModel
 
 @Composable
 fun RegistrationPage(
     onRegistrationSuccess: () -> Unit,
     onNavigateBack: () -> Unit,
-    // INJEKCIJA VIEWMODELA
     viewModel: RegistrationViewModel = hiltViewModel()
 ) {
-    // PRAĆENJE STANJA
     val state by viewModel.state.collectAsState()
     val context = LocalContext.current
 
-    // Lokalne varijable za formu
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
@@ -44,7 +39,6 @@ fun RegistrationPage(
     var passwordVisible by remember { mutableStateOf(false) }
     var confirmPasswordVisible by remember { mutableStateOf(false) }
 
-    // LOGIKA: Reagiraj na promjene stanja (Uspjeh/Greška)
     LaunchedEffect(state) {
         when (state) {
             is LoginUiState.Success -> {
@@ -75,29 +69,21 @@ fun RegistrationPage(
             isPasswordVisible = passwordVisible,
             onPasswordVisibilityToggle = { passwordVisible = !passwordVisible },
             isConfirmPasswordVisible = confirmPasswordVisible,
-            onConfirmPasswordVisibilityToggle = { confirmPasswordVisible = !confirmPasswordVisible },
-
-            // LOGIKA GUMBA
+            onConfirmPasswordVisibilityToggle = {
+                confirmPasswordVisible = !confirmPasswordVisible
+            },
             onRegisterClicked = {
-                if (firstName.isBlank() || lastName.isBlank() || email.isBlank() || password.isBlank()) {
-                    Toast.makeText(context, "Molimo ispunite sva polja", Toast.LENGTH_SHORT).show()
-                } else if (password != confirmPassword) {
-                    Toast.makeText(context, "Lozinke se ne podudaraju", Toast.LENGTH_SHORT).show()
-                } else {
-                    // Pozivamo ViewModel
-                    viewModel.register(
-                        firstName = firstName,
-                        lastName = lastName,
-                        email = email,
-                        pass = password,
-                        confirmPass = confirmPassword
-                    )
-                }
+                viewModel.register(
+                    firstName = firstName,
+                    lastName = lastName,
+                    email = email,
+                    pass = password,
+                    confirmPass = confirmPassword
+                )
             },
             onBackClicked = onNavigateBack
         )
 
-        // LOADING OVERLAY
         if (state is LoginUiState.Loading) {
             Box(
                 modifier = Modifier

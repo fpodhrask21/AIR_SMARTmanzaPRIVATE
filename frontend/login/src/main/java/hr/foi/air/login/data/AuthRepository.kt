@@ -15,6 +15,7 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.flow.Flow
 
 @Singleton
 class AuthRepository @Inject constructor(
@@ -22,30 +23,32 @@ class AuthRepository @Inject constructor(
     private val prefs: UserPreferencesRepository
 ) {
 
+    val currentUser: Flow<User?> = prefs.userFlow
+
     suspend fun login(email: String, password: String): Result<LoginResult> {
         return try {
             val response = api.login(LoginRequest(email, password))
 
             if (response.success && response.user != null && response.token != null) {
 
-                prefs.saveAccessToken(response.token)
-                response.refreshToken?.let { prefs.saveRefreshToken(it) }
-                prefs.saveUser(response.user.id, response.user.role)
-
-                Result.success(
-                    LoginResult(
-                        token = response.token,
-                        user = User(
-                            id = response.user.id,
-                            email = response.user.email,
-                            firstName = response.user.firstName,
-                            lastName = response.user.lastName,
-                            role = response.user.role
-                        )
-                    )
+                val domainUser = User(
+                    id = response.user.id,
+                    email = response.user.email,
+                    firstName = response.user.firstName,
+                    lastName = response.user.lastName,
+                    role = response.user.role
                 )
+
+                prefs.saveSession(
+                    user = domainUser,
+                    accessToken = response.token,
+                    refreshToken = response.refreshToken
+                )
+
+                Result.success(LoginResult(response.token, domainUser))
             } else {
-                Result.failure(Exception(response.errors?.joinToString() ?: "Neuspješna prijava"))
+                val errorMsg = response.errors?.joinToString() ?: "Neuspješna prijava"
+                Result.failure(Exception(errorMsg))
             }
         } catch (e: Exception) {
             Result.failure(e)
@@ -96,11 +99,17 @@ class AuthRepository @Inject constructor(
             val response = api.login(request)
 
             if (response.success && response.user != null && response.token != null) {
-                prefs.saveAccessToken(response.token)
-                response.refreshToken?.let { prefs.saveRefreshToken(it) }
-                prefs.saveUser(response.user.id, response.user.role)
+                val domainUser = User(
+                    id = response.user.id,
+                    email = response.user.email,
+                    firstName = response.user.firstName,
+                    lastName = response.user.lastName,
+                    role = response.user.role
+                )
 
-                Result.success(LoginResult(response.token, User(response.user.id, response.user.email, response.user.firstName, response.user.lastName, response.user.role)))
+                prefs.saveSession(domainUser, response.token, response.refreshToken)
+
+                Result.success(LoginResult(response.token, domainUser))
             } else {
                 Result.failure(Exception(response.errors?.joinToString() ?: "Neuspjeh"))
             }
@@ -114,22 +123,17 @@ class AuthRepository @Inject constructor(
             val response = api.register(request)
 
             if (response.success && response.user != null && response.token != null) {
-                prefs.saveAccessToken(response.token)
-                response.refreshToken?.let { prefs.saveRefreshToken(it) }
-                prefs.saveUser(response.user.id, response.user.role)
-
-                Result.success(
-                    LoginResult(
-                        token = response.token,
-                        user = User(
-                            id = response.user.id,
-                            email = response.user.email,
-                            firstName = response.user.firstName,
-                            lastName = response.user.lastName,
-                            role = response.user.role
-                        )
-                    )
+                val domainUser = User(
+                    id = response.user.id,
+                    email = response.user.email,
+                    firstName = response.user.firstName,
+                    lastName = response.user.lastName,
+                    role = response.user.role
                 )
+
+                prefs.saveSession(domainUser, response.token, response.refreshToken)
+
+                Result.success(LoginResult(response.token, domainUser))
             } else {
                 Result.failure(Exception(response.errors?.joinToString() ?: "Registracija neuspješna"))
             }
@@ -139,6 +143,7 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun logout() {
-        prefs.clear()
+        prefs.clearSession()
     }
 }
+//TODO: Enkapsulirati mpairanje i spremanje u jednu metodu
