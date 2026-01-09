@@ -23,7 +23,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 
 @Composable
 fun RegistrationPage(
-    onRegistrationSuccess: () -> Unit,
     onNavigateBack: () -> Unit,
     viewModel: RegistrationViewModel = hiltViewModel()
 ) {
@@ -43,7 +42,6 @@ fun RegistrationPage(
         when (state) {
             is LoginUiState.Success -> {
                 Toast.makeText(context, "Registracija uspješna!", Toast.LENGTH_SHORT).show()
-                onRegistrationSuccess()
             }
             is LoginUiState.Error -> {
                 Toast.makeText(context, (state as LoginUiState.Error).message, Toast.LENGTH_LONG).show()
@@ -215,7 +213,6 @@ private fun RegistrationScreen(
                 label = { Text("Uloga") },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 modifier = Modifier
-                    .menuAnchor()
                     .fillMaxWidth(),
                 shape = RoundedCornerShape(8.dp)
             )
@@ -255,5 +252,5 @@ private fun RegistrationScreen(
 @Preview(showBackground = true)
 @Composable
 fun RegistrationScreenPreview() {
-    RegistrationPage(onRegistrationSuccess = {}, onNavigateBack = {})
+    RegistrationPage(onNavigateBack = {})
 }

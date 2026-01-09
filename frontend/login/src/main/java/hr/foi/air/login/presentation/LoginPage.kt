@@ -21,7 +21,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 @Composable
 fun LoginPage(
     viewModel: LoginViewModel = hiltViewModel(),
-    onLoginSuccess: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
     val state by viewModel.state.collectAsState()
@@ -31,12 +30,6 @@ fun LoginPage(
     var password by remember { mutableStateOf("") }
     var rememberMe by remember { mutableStateOf(false) }
     var passwordVisible by remember { mutableStateOf(false) }
-
-    LaunchedEffect(state) {
-        if (state is LoginUiState.Success) {
-            onLoginSuccess()
-        }
-    }
 
     Column(
         modifier = Modifier
