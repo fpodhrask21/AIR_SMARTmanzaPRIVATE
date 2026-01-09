@@ -15,12 +15,20 @@ class MainViewModel @Inject constructor(
     authRepository: AuthRepository
 ) : ViewModel() {
 
-    val isUserLoggedIn: StateFlow<Boolean> =
-        authRepository.currentUser
-            .map { user -> user != null }
-            .stateIn(
-                scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5_000),
-                initialValue = false
-            )
+    val authState: StateFlow<AuthState> = authRepository.currentUser
+        .map { user ->
+            if (user != null) AuthState.Authenticated
+            else AuthState.Unauthenticated
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = AuthState.Loading
+        )
+}
+
+sealed interface AuthState {
+    object Loading : AuthState
+    object Authenticated : AuthState
+    object Unauthenticated : AuthState
 }

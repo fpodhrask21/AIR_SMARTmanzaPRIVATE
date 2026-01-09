@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import hr.foi.air.smartmenza.ui.theme.SmartMenzaTheme
@@ -19,9 +20,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             SmartMenzaTheme {
                 val viewModel: MainViewModel = hiltViewModel()
-                val isLoggedIn = viewModel.isUserLoggedIn.collectAsState().value
+                val state by viewModel.authState.collectAsState()
 
-                AppEntry(isLoggedIn = isLoggedIn)
+                AppEntry(authState = state)
             }
         }
     }
