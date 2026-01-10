@@ -15,6 +15,8 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import hr.foi.air.login.core.NetworkResult
+import hr.foi.air.login.data.remote.safeApiCall
 import kotlinx.coroutines.flow.Flow
 
 @Singleton
@@ -25,12 +27,11 @@ class AuthRepository @Inject constructor(
 
     val currentUser: Flow<User?> = prefs.userFlow
 
-    suspend fun login(email: String, password: String): Result<LoginResult> {
-        return try {
+    suspend fun login(email: String, password: String): NetworkResult<LoginResult> {
+        return safeApiCall {
             val response = api.login(LoginRequest(email, password))
 
             if (response.success && response.user != null && response.token != null) {
-
                 val domainUser = User(
                     id = response.user.id,
                     email = response.user.email,
@@ -45,13 +46,10 @@ class AuthRepository @Inject constructor(
                     refreshToken = response.refreshToken
                 )
 
-                Result.success(LoginResult(response.token, domainUser))
+                LoginResult(response.token, domainUser)
             } else {
-                val errorMsg = response.errors?.joinToString() ?: "Neuspješna prijava"
-                Result.failure(Exception(errorMsg))
+                throw Exception(response.errors?.joinToString() ?: "Prijava neuspješna")
             }
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 
@@ -118,8 +116,8 @@ class AuthRepository @Inject constructor(
         }
     }
 
-    suspend fun register(request: RegisterRequest): Result<LoginResult> {
-        return try {
+    suspend fun register(request: RegisterRequest): NetworkResult<LoginResult> {
+        return safeApiCall {
             val response = api.register(request)
 
             if (response.success && response.user != null && response.token != null) {
@@ -133,12 +131,10 @@ class AuthRepository @Inject constructor(
 
                 prefs.saveSession(domainUser, response.token, response.refreshToken)
 
-                Result.success(LoginResult(response.token, domainUser))
+                LoginResult(response.token, domainUser)
             } else {
-                Result.failure(Exception(response.errors?.joinToString() ?: "Registracija neuspješna"))
+                throw Exception(response.errors?.joinToString() ?: "Registracija neuspješna")
             }
-        } catch (e: Exception) {
-            Result.failure(e)
         }
     }
 

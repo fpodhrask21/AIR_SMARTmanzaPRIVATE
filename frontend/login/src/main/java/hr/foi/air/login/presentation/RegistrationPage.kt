@@ -2,7 +2,9 @@ package hr.foi.air.login.presentation
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
@@ -21,100 +23,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegistrationPage(
     onNavigateBack: () -> Unit,
     viewModel: RegistrationViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
-    val context = LocalContext.current
 
-    var firstName by remember { mutableStateOf("") }
-    var lastName by remember { mutableStateOf("") }
-    var email by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-    var confirmPassword by remember { mutableStateOf("") }
-    var role by remember { mutableStateOf("Student") } // Default value
     var passwordVisible by remember { mutableStateOf(false) }
-    var confirmPasswordVisible by remember { mutableStateOf(false) }
+    var expanded by remember { mutableStateOf(false) }
+    val roles = listOf("Student", "Zaposlenik")
 
-    LaunchedEffect(state) {
-        when (state) {
-            is LoginUiState.Success -> {
-                Toast.makeText(context, "Registracija uspješna!", Toast.LENGTH_SHORT).show()
-            }
-            is LoginUiState.Error -> {
-                Toast.makeText(context, (state as LoginUiState.Error).message, Toast.LENGTH_LONG).show()
-            }
-            else -> {}
-        }
-    }
-
-    Box(modifier = Modifier.fillMaxSize()) {
-        RegistrationScreen(
-            firstName = firstName,
-            onFirstNameChange = { firstName = it },
-            lastName = lastName,
-            onLastNameChange = { lastName = it },
-            email = email,
-            onEmailChange = { email = it },
-            password = password,
-            onPasswordChange = { password = it },
-            confirmPassword = confirmPassword,
-            onConfirmPasswordChange = { confirmPassword = it },
-            role = role,
-            onRoleChange = { role = it },
-            isPasswordVisible = passwordVisible,
-            onPasswordVisibilityToggle = { passwordVisible = !passwordVisible },
-            isConfirmPasswordVisible = confirmPasswordVisible,
-            onConfirmPasswordVisibilityToggle = {
-                confirmPasswordVisible = !confirmPasswordVisible
-            },
-            onRegisterClicked = {
-                viewModel.register(
-                    firstName = firstName,
-                    lastName = lastName,
-                    email = email,
-                    pass = password,
-                    confirmPass = confirmPassword
-                )
-            },
-            onBackClicked = onNavigateBack
-        )
-
-        if (state is LoginUiState.Loading) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .wrapContentSize(Alignment.Center)
-            ) {
-                CircularProgressIndicator(color = Color.Black)
-            }
-        }
-    }
-}
-
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun RegistrationScreen(
-    firstName: String, onFirstNameChange: (String) -> Unit,
-    lastName: String, onLastNameChange: (String) -> Unit,
-    email: String, onEmailChange: (String) -> Unit,
-    password: String, onPasswordChange: (String) -> Unit,
-    confirmPassword: String, onConfirmPasswordChange: (String) -> Unit,
-    role: String, onRoleChange: (String) -> Unit,
-    isPasswordVisible: Boolean, onPasswordVisibilityToggle: () -> Unit,
-    isConfirmPasswordVisible: Boolean, onConfirmPasswordVisibilityToggle: () -> Unit,
-    onRegisterClicked: () -> Unit,
-    onBackClicked: () -> Unit
-) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
+            .verticalScroll(rememberScrollState())
     ) {
-        IconButton(onClick = onBackClicked) {
+        // HEADER
+        IconButton(onClick = onNavigateBack) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Natrag")
         }
 
@@ -125,106 +53,102 @@ private fun RegistrationScreen(
             modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 32.dp)
         )
 
+        // IME
         OutlinedTextField(
-            value = firstName,
-            onValueChange = onFirstNameChange,
+            value = state.firstName,
+            onValueChange = { viewModel.onFirstNameChange(it) },
             label = { Text("Ime") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(8.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            shape = RoundedCornerShape(8.dp),
+            isError = state.firstNameError != null,
+            supportingText = { state.firstNameError?.let { Text(it, color = MaterialTheme.colorScheme.error) } }
         )
-        Spacer(modifier = Modifier.height(18.dp))
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // PREZIME
         OutlinedTextField(
-            value = lastName,
-            onValueChange = onLastNameChange,
+            value = state.lastName,
+            onValueChange = { viewModel.onLastNameChange(it) },
             label = { Text("Prezime") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(8.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            shape = RoundedCornerShape(8.dp),
+            isError = state.lastNameError != null,
+            supportingText = { state.lastNameError?.let { Text(it, color = MaterialTheme.colorScheme.error) } }
         )
-        Spacer(modifier = Modifier.height(18.dp))
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // EMAIL
         OutlinedTextField(
-            value = email,
-            onValueChange = onEmailChange,
+            value = state.email,
+            onValueChange = { viewModel.onEmailChange(it) },
             label = { Text("E-mail Adresa") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(8.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            shape = RoundedCornerShape(8.dp),
+            isError = state.emailError != null,
+            supportingText = { state.emailError?.let { Text(it, color = MaterialTheme.colorScheme.error) } }
         )
-        Spacer(modifier = Modifier.height(18.dp))
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // LOZINKA
         OutlinedTextField(
-            value = password,
-            onValueChange = onPasswordChange,
+            value = state.password,
+            onValueChange = { viewModel.onPasswordChange(it) },
             label = { Text("Lozinka") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = RoundedCornerShape(8.dp),
-            visualTransformation = if (isPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+            isError = state.passwordError != null,
+            supportingText = { state.passwordError?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
+            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
             trailingIcon = {
-                val image =
-                    if (isPasswordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-                IconButton(onClick = onPasswordVisibilityToggle) {
-                    Icon(
-                        image,
-                        "toggle password visibility"
-                    )
+                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    Icon(if (passwordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff, "toggle")
                 }
             }
         )
-        Spacer(modifier = Modifier.height(18.dp))
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // PONOVI LOZINKU (always hidden, no visibility toggle)
         OutlinedTextField(
-            value = confirmPassword,
-            onValueChange = onConfirmPasswordChange,
+            value = state.confirmPassword,
+            onValueChange = { viewModel.onConfirmPasswordChange(it) },
             label = { Text("Ponovi lozinku") },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = RoundedCornerShape(8.dp),
-            visualTransformation = if (isConfirmPasswordVisible) VisualTransformation.None else PasswordVisualTransformation(),
-            trailingIcon = {
-                val image =
-                    if (isConfirmPasswordVisible) Icons.Filled.Visibility else Icons.Filled.VisibilityOff
-                IconButton(onClick = onConfirmPasswordVisibilityToggle) {
-                    Icon(
-                        image,
-                        "toggle password visibility"
-                    )
-                }
-            }
+            isError = state.confirmPasswordError != null,
+            supportingText = { state.confirmPasswordError?.let { Text(it, color = MaterialTheme.colorScheme.error) } },
+            visualTransformation = PasswordVisualTransformation()
         )
-        Spacer(modifier = Modifier.height(18.dp))
 
-        var expanded by remember { mutableStateOf(false) }
-        val roles = listOf("Student", "Zaposlenik")
+        Spacer(modifier = Modifier.height(8.dp))
 
+        // ULOGA (Dropdown)
         ExposedDropdownMenuBox(
             expanded = expanded,
             onExpandedChange = { expanded = !expanded },
             modifier = Modifier.padding(horizontal = 16.dp)
         ) {
             OutlinedTextField(
-                value = role,
+                value = state.role,
                 onValueChange = {},
                 readOnly = true,
                 label = { Text("Uloga") },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-                modifier = Modifier
-                    .fillMaxWidth(),
+                modifier = Modifier.menuAnchor().fillMaxWidth(),
                 shape = RoundedCornerShape(8.dp)
             )
             ExposedDropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false }
             ) {
-                roles.forEach { selectionOption ->
+                roles.forEach { role ->
                     DropdownMenuItem(
-                        text = { Text(selectionOption) },
+                        text = { Text(role) },
                         onClick = {
-                            onRoleChange(selectionOption)
+                            viewModel.onRoleChange(role)
                             expanded = false
                         }
                     )
@@ -232,10 +156,29 @@ private fun RegistrationScreen(
             }
         }
 
-        Spacer(modifier = Modifier.weight(1f))
+        // GENERALNA GREŠKA (API)
+        state.generalError?.let { error ->
+            Spacer(modifier = Modifier.height(16.dp))
+            Surface(
+                color = MaterialTheme.colorScheme.errorContainer,
+                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            ) {
+                Text(
+                    text = error,
+                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    modifier = Modifier.padding(12.dp)
+                )
+            }
+        }
 
+        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // GUMB REGISTRIRAJ SE
         Button(
-            onClick = onRegisterClicked,
+            onClick = { viewModel.register() },
+            enabled = !state.isLoading,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp)
@@ -243,14 +186,12 @@ private fun RegistrationScreen(
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color.Black)
         ) {
-            Text("Registriraj se", color = Color.White, fontSize = 16.sp)
+            if (state.isLoading) {
+                CircularProgressIndicator(color = Color.White)
+            } else {
+                Text("Registriraj se", color = Color.White, fontSize = 16.sp)
+            }
         }
         Spacer(modifier = Modifier.height(16.dp))
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun RegistrationScreenPreview() {
-    RegistrationPage(onNavigateBack = {})
 }
