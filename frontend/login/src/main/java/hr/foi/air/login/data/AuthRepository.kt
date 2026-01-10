@@ -16,6 +16,7 @@ import androidx.credentials.exceptions.GetCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import hr.foi.air.login.core.NetworkResult
+import hr.foi.air.login.data.mapper.toUser
 import hr.foi.air.login.data.remote.safeApiCall
 import kotlinx.coroutines.flow.Flow
 
@@ -30,29 +31,34 @@ class AuthRepository @Inject constructor(
     suspend fun login(email: String, password: String): NetworkResult<LoginResult> {
         return safeApiCall {
             val response = api.login(LoginRequest(email, password))
-
-            if (response.success && response.user != null && response.token != null) {
-                val domainUser = User(
-                    id = response.user.id,
-                    email = response.user.email,
-                    firstName = response.user.firstName,
-                    lastName = response.user.lastName,
-                    role = response.user.role
-                )
-
-                prefs.saveSession(
-                    user = domainUser,
-                    accessToken = response.token,
-                    refreshToken = response.refreshToken
-                )
-
-                LoginResult(response.token, domainUser)
-            } else {
-                throw Exception(response.errors?.joinToString() ?: "Prijava neuspješna")
+            handleAuthResponse(response)
             }
+        }
+
+    suspend fun register(request: RegisterRequest): NetworkResult<LoginResult> {
+    return safeApiCall {
+        val response = api.register(request)
+        handleAuthResponse(response)
         }
     }
 
+    suspend fun loginWithGoogleBackend(email: String, googleToken: String): NetworkResult<LoginResult> {
+        return safeApiCall {
+            val request = LoginRequest(email = email, password = googleToken, provider = "Google")
+            val response = api.login(request)
+            handleAuthResponse(response)
+        }
+    }
+
+    private suspend fun handleAuthResponse(response: hr.foi.air.login.data.remote.LoginResponse): LoginResult {
+        if (response.success && response.token != null) {
+            val domainUser = response.toUser()
+            prefs.saveSession(domainUser, response.token, response.refreshToken)
+            return LoginResult(response.token, domainUser)
+        } else {
+            throw Exception(response.errors?.joinToString() ?: "Autentifikacija neuspješna")
+        }
+    }
     suspend fun getGoogleIdToken(context: Context, serverClientId: String): String? {
         return try {
             val credentialManager = CredentialManager.create(context)
@@ -86,60 +92,7 @@ class AuthRepository @Inject constructor(
             null
         }
     }
-
-    suspend fun loginWithGoogleBackend(email: String, googleToken: String): Result<LoginResult> {
-        return try {
-            val request = LoginRequest(
-                email = email,
-                password = googleToken,
-                provider = "Google"
-            )
-            val response = api.login(request)
-
-            if (response.success && response.user != null && response.token != null) {
-                val domainUser = User(
-                    id = response.user.id,
-                    email = response.user.email,
-                    firstName = response.user.firstName,
-                    lastName = response.user.lastName,
-                    role = response.user.role
-                )
-
-                prefs.saveSession(domainUser, response.token, response.refreshToken)
-
-                Result.success(LoginResult(response.token, domainUser))
-            } else {
-                Result.failure(Exception(response.errors?.joinToString() ?: "Neuspjeh"))
-            }
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    suspend fun register(request: RegisterRequest): NetworkResult<LoginResult> {
-        return safeApiCall {
-            val response = api.register(request)
-
-            if (response.success && response.user != null && response.token != null) {
-                val domainUser = User(
-                    id = response.user.id,
-                    email = response.user.email,
-                    firstName = response.user.firstName,
-                    lastName = response.user.lastName,
-                    role = response.user.role
-                )
-
-                prefs.saveSession(domainUser, response.token, response.refreshToken)
-
-                LoginResult(response.token, domainUser)
-            } else {
-                throw Exception(response.errors?.joinToString() ?: "Registracija neuspješna")
-            }
-        }
-    }
-
     suspend fun logout() {
         prefs.clearSession()
     }
 }
-//TODO: Enkapsulirati mpairanje i spremanje u jednu metodu

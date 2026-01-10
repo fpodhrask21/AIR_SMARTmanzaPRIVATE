@@ -7,6 +7,8 @@ import hr.foi.air.login.core.AuthError
 import hr.foi.air.login.core.NetworkResult
 import hr.foi.air.login.data.AuthRepository
 import hr.foi.air.login.data.remote.RegisterRequest
+import hr.foi.air.login.domain.use_case.ValidateEmailUseCase
+import hr.foi.air.login.domain.use_case.ValidatePasswordUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,24 +16,11 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-data class RegistrationState(
-    val firstName: String = "",
-    val firstNameError: String? = null,
-    val lastName: String = "",
-    val lastNameError: String? = null,
-    val email: String = "",
-    val emailError: String? = null,
-    val password: String = "",
-    val passwordError: String? = null,
-    val confirmPassword: String = "",
-    val confirmPasswordError: String? = null,
-    val role: String = "Student",
-    val isLoading: Boolean = false,
-    val generalError: String? = null
-)
 @HiltViewModel
 class RegistrationViewModel @Inject constructor(
-    private val repo: AuthRepository
+    private val repo: AuthRepository,
+    private val validateEmail: ValidateEmailUseCase,
+    private val validatePassword: ValidatePasswordUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(RegistrationState())
@@ -46,55 +35,39 @@ class RegistrationViewModel @Inject constructor(
 
     fun register() {
 
-        val s = _state.value
+        val currentState = _state.value
 
-        var isValid = true
+        val emailResult = validateEmail(currentState.email)
+        val passwordResult = validatePassword(currentState.password)
 
-        if (s.firstName.isBlank()) {
-            _state.update { it.copy(firstNameError = "Ime je obavezno") }
-            isValid = false
-        }
-        if (s.lastName.isBlank()) {
-            _state.update { it.copy(lastNameError = "Prezime je obavezno") }
-            isValid = false
-        }
-        if (s.email.isBlank()) {
-            _state.update { it.copy(emailError = "E-mail je obavezan") }
-            isValid = false
-        } else if (!android.util.Patterns.EMAIL_ADDRESS.matcher(s.email).matches()) {
-            _state.update { it.copy(emailError = "Neispravan format e-maila") }
-            isValid = false
-        }
-        if (s.password.length < 6) {
-            _state.update { it.copy(passwordError = "Lozinka mora imati barem 6 znakova") }
-            isValid = false
-        }
-        if (s.password != s.confirmPassword) {
-            _state.update { it.copy(confirmPasswordError = "Lozinke se ne podudaraju") }
-            isValid = false
-        }
+        val isFirstNameValid = currentState.firstName.isNotBlank()
+        val isLastNameValid = currentState.lastName.isNotBlank()
+        val isConfirmPassValid = currentState.password == currentState.confirmPassword
 
-        if (!isValid) return
+        if (!emailResult.successful) _state.update { it.copy(emailError = emailResult.errorMessage) }
+        if (!passwordResult.successful) _state.update { it.copy(passwordError = passwordResult.errorMessage) }
+        if (!isFirstNameValid) _state.update { it.copy(firstNameError = "Ime je obavezno") }
+        if (!isLastNameValid) _state.update { it.copy(lastNameError = "Prezime je obavezno") }
+        if (!isConfirmPassValid) _state.update { it.copy(confirmPasswordError = "Lozinke se ne podudaraju") }
+
+        if (!emailResult.successful || !passwordResult.successful || !isFirstNameValid || !isLastNameValid || !isConfirmPassValid) return
 
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, generalError = null) }
 
             val request = RegisterRequest(
-                firstName = s.firstName,
-                lastName = s.lastName,
-                email = s.email,
-                password = s.password
+                firstName = currentState.firstName,
+                lastName = currentState.lastName,
+                email = currentState.email,
+                password = currentState.password
                 // role se zasad ne šalje u requestu
             )
 
             val result = repo.register(request)
 
             when (result) {
-                is NetworkResult.Success -> {
-                    _state.update { it.copy(isLoading = false) }
-                }
+                is NetworkResult.Success -> _state.update { it.copy(isLoading = false) }
                 is NetworkResult.Error -> {
-                    // MAPIRANJE GREŠAKA
                     val errorMsg = when (result.error) {
                         AuthError.EmailAlreadyExists -> "Ova e-mail adresa je već registrirana."
                         AuthError.WeakPassword -> "Lozinka je preslaba. Koristite slova i brojeve."
