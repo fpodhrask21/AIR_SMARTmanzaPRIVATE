@@ -3,8 +3,8 @@ class RecommendationsViewModel : ViewModel() {
     private val _meals = MutableLiveData<List<RecommendedMeal>>()
     val meals: LiveData<List<RecommendedMeal>> = _meals
 
-    fun loadRecommendations(request: RecommendationRequest) {
-        GetRecommendationsRequestHandler(request)
+    fun loadPersonalizedRecommendations(studentId: Int) {
+        GetPersonalizedRecommendationsRequestHandler(studentId)
             .sendRequest(object : ResponseListener<RecommendedMeal> {
 
                 override fun onSuccessfulResponse(
@@ -17,4 +17,5 @@ class RecommendationsViewModel : ViewModel() {
                 override fun onNetworkFailure(t: Throwable) {}
             })
     }
+
 }

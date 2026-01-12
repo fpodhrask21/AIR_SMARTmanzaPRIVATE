@@ -7,14 +7,7 @@ fun RecommendationsPage(
     val meals by viewModel.meals.observeAsState(emptyList())
 
     LaunchedEffect(Unit) {
-        viewModel.loadRecommendations(
-            RecommendationRequest(
-                userId = userId,
-                goalCalories = 2200,
-                goalProtein = 130,
-                goalFat = 70
-            )
-        )
+        viewModel.loadPersonalizedRecommendations(userId)
     }
 
     AndroidView(

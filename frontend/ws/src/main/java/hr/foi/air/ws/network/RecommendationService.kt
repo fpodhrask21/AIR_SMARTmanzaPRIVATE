@@ -13,4 +13,9 @@ interface RecommendationService {
     fun getRecommendations(
         @Body request: RecommendationRequest
     ): Call<SuccessfulResponseBody<RecommendedMeal>>
+
+    @GET("Recommendation/personalized/{studentId}")
+    fun getPersonalizedRecommendations(
+        @Path("studentId") studentId: Int
+    ): Call<SuccessfulResponseBody<RecommendedMeal>>
 }
