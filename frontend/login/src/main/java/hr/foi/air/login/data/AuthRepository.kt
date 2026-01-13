@@ -30,17 +30,11 @@ class AuthRepository @Inject constructor(
 
     suspend fun login(email: String, password: String): NetworkResult<LoginResult> {
         return safeApiCall {
-            val response = api.login(LoginRequest(email, password))
+            val request = LoginRequest(email, password)
+            val response = api.login(request)
             handleAuthResponse(response)
             }
         }
-
-    suspend fun register(request: RegisterRequest): NetworkResult<LoginResult> {
-    return safeApiCall {
-        val response = api.register(request)
-        handleAuthResponse(response)
-        }
-    }
 
     suspend fun loginWithGoogleBackend(email: String, googleToken: String): NetworkResult<LoginResult> {
         return safeApiCall {
@@ -50,15 +44,14 @@ class AuthRepository @Inject constructor(
         }
     }
 
-    private suspend fun handleAuthResponse(response: hr.foi.air.login.data.remote.LoginResponse): LoginResult {
-        if (response.success && response.token != null) {
-            val domainUser = response.toUser()
-            prefs.saveSession(domainUser, response.token, response.refreshToken)
-            return LoginResult(response.token, domainUser)
-        } else {
-            throw Exception(response.errors?.joinToString() ?: "Autentifikacija neuspješna")
+    suspend fun register(request: RegisterRequest): NetworkResult<LoginResult> {
+    return safeApiCall {
+        val response = api.register(request)
+        handleAuthResponse(response)
         }
     }
+
+
     suspend fun getGoogleIdToken(context: Context, serverClientId: String): String? {
         return try {
             val credentialManager = CredentialManager.create(context)
@@ -94,5 +87,14 @@ class AuthRepository @Inject constructor(
     }
     suspend fun logout() {
         prefs.clearSession()
+    }
+    private suspend fun handleAuthResponse(response: hr.foi.air.login.data.remote.LoginResponse): LoginResult {
+        if (response.success && response.token != null) {
+            val domainUser = response.toUser()
+            prefs.saveSession(domainUser, response.token, response.refreshToken)
+            return LoginResult(response.token, domainUser)
+        } else {
+            throw Exception(response.errors?.joinToString() ?: "Autentifikacija neuspješna")
+        }
     }
 }
