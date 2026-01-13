@@ -33,6 +33,7 @@ builder.Services.AddScoped<IReviewReportService, ReviewReportService>();
 builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
 builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
 builder.Services.AddScoped<IMealService, MealService>();
+builder.Services.AddScoped<IAuthStrategy, GoogleAuthStrategy>(); 
 
 //Repositories
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));

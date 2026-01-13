@@ -20,7 +20,7 @@ public class AuthRegisterRequestDto
     [MinLength(6, ErrorMessage = "Password must be at least 6 characters long.")]
     public string Password { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Confirm Password is required.")]
-    [Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
-    public string ConfirmPassword { get; set; } = string.Empty;
+    //[Required(ErrorMessage = "Confirm Password is required.")]
+    //[Compare(nameof(Password), ErrorMessage = "Passwords do not match.")]
+    //public string ConfirmPassword { get; set; } = string.Empty;
 }

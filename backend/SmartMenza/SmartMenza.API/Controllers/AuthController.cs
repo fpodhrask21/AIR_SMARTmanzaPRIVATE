@@ -33,15 +33,6 @@ namespace SmartMenza.API.Controllers
         [AllowAnonymous]
         public async Task<ActionResult<AuthResponseDto>> Register([FromBody] AuthRegisterRequestDto request)
         {
-            if (request.Password != request.ConfirmPassword)
-            {
-                return BadRequest(new AuthResponseDto 
-                { 
-                    Success = false, 
-                    Errors = new List<string> { "Lozinke se ne podudaraju." } 
-                });
-            }
-
             var result = await _authService.RegisterAsync(request);
 
             if (!result.Success) return BadRequest(result);

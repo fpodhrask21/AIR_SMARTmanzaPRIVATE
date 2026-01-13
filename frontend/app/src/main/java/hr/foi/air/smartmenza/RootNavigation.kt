@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import hr.foi.air.login.RegistrationPage
+import hr.foi.air.login.presentation.RegistrationPage
 import hr.foi.air.login.presentation.LoginPage
 import hr.foi.air.smartmenza.navigation.Screen
 
@@ -32,32 +32,13 @@ fun RootNavigation() {
 
         composable(Screen.Login.route) {
             LoginPage(
-                onLoginSuccess = {
-                    rootNavController.navigate("main_app") {
-                        popUpTo(Screen.Entry.route) { inclusive = true }
-                    }
-                },
-                onNavigateBack = {
-                    rootNavController.popBackStack()
-                }
+                onNavigateBack = { rootNavController.popBackStack()}
             )
         }
 
         composable(Screen.Register.route) {
-            RegistrationPage(
-                onNavigateBack = {
-                    rootNavController.popBackStack()
-                },
-                onRegistrationSuccess = {
-                    rootNavController.navigate("main_app") {
-                        popUpTo(Screen.Entry.route) { inclusive = true }
-                    }
-                }
+            RegistrationPage(onNavigateBack = { rootNavController.popBackStack()}
             )
-        }
-
-        composable("main_app") {
-            MainAppNavigation()
         }
     }
 }
