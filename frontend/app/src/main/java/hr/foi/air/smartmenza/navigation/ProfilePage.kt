@@ -1,7 +1,5 @@
 package hr.foi.air.smartmenza.navigation
 
-import android.content.Context
-import android.content.Intent
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -15,24 +13,19 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import hr.foi.air.login.presentation.ProfileViewModel
 
-//dominik - fix
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
 @Composable
@@ -53,7 +46,7 @@ fun ProfilePage(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text("Postavke")
-            }
+        }
 
         Column(
             modifier = Modifier
@@ -120,6 +113,7 @@ fun ProfilePage(
 
 
 
+@Composable
 private fun TitleBar() {
     Surface(
         modifier = Modifier

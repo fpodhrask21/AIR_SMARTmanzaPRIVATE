@@ -35,7 +35,7 @@ fun MainAppNavigation() {
         padding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Home.route,
+            startDestination = Screen.Reviews.route,
             modifier = Modifier.padding(padding)
         ) {
             composable(Screen.Home.route) {
