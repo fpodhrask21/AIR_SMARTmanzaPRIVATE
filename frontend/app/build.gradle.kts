@@ -88,5 +88,7 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.material.icons.extended)
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
+    implementation(libs.mpandroidchart)
 
 }

@@ -3,12 +3,13 @@ package hr.foi.air.ws.repository
 import hr.foi.air.ws.models.Review
 import hr.foi.air.ws.models.ReviewCreate
 import hr.foi.air.ws.network.ReviewService
+import hr.foi.air.ws.repository.interfaces.IReviewRepository
 
-// Data Layer
-class ReviewRepository(private val reviewService: ReviewService) {
+class ReviewRepository(
+    private val reviewService: ReviewService
+) : IReviewRepository {
 
-    suspend fun getReviews(mealId: Int, sortId: Int): List<Review> {
-
+    override suspend fun getReviews(mealId: Int, sortId: Int): List<Review> {
         val response = if (sortId == 0) {
             reviewService.getReviews(mealId)
         } else {
@@ -18,15 +19,15 @@ class ReviewRepository(private val reviewService: ReviewService) {
         return response.data.toList()
     }
 
-    suspend fun createReview(body: ReviewCreate) {
+    override suspend fun createReview(body: ReviewCreate) {
         reviewService.createReview(body)
     }
 
-    suspend fun updateReview(reviewId: Int, body: ReviewCreate) {
+    override suspend fun updateReview(reviewId: Int, body: ReviewCreate) {
         reviewService.updateReview(reviewId, body)
     }
 
-    suspend fun deleteReview(mealId: Int, userId: Int) {
+    override suspend fun deleteReview(mealId: Int, userId: Int) {
         reviewService.deleteReview(mealId, userId)
     }
 }

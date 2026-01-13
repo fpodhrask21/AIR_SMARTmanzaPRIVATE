@@ -9,6 +9,7 @@ using SmartMenza.Business.Services.Menu;
 using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Business.Services.ReviewReport;
+using SmartMenza.Business.Services.Statistics;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
 using SmartMenza.Data.Generic;
@@ -30,6 +31,8 @@ builder.Services.AddScoped<IJwtService, JwtService>(); // Mora postojati impleme
 builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<INutritionalGoalService, NutritionalGoalService>();
 builder.Services.AddScoped<IReviewReportService, ReviewReportService>();
+builder.Services.AddScoped<IStatisticsService, StatisticsService>();
+builder.Services.AddScoped<IStatisticsExportService, StatisticsExportService>();
 builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
 builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
 builder.Services.AddScoped<IMealService, MealService>();

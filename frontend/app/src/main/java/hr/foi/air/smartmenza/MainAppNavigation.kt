@@ -1,6 +1,5 @@
 package hr.foi.air.smartmenza
 
-import EntryPage
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -13,6 +12,8 @@ import hr.foi.air.smartmenza.navigation.ProfilePage
 import hr.foi.air.smartmenza.navigation.ReportsPage
 import hr.foi.air.smartmenza.navigation.ReviewsPage
 import hr.foi.air.smartmenza.navigation.Screen
+import hr.foi.air.smartmenza.navigation.SettingsPage
+import hr.foi.air.smartmenza.navigation.StatisticsPageUser
 import hr.foi.air.smartmenza.ui.theme.components.BottomNavBar
 import hr.foi.air.smartmenza.navigation.MealPage
 import androidx.navigation.NavType
@@ -63,9 +64,13 @@ fun MainAppNavigation() {
 //                    }
 //                )
             }
+
             composable(Screen.Reviews.route) { ReviewsPage() }
+
             composable(Screen.Reports.route) { ReportsPage() }
-            composable(Screen.Profile.route) { ProfilePage() }
+
+            composable(Screen.Profile.route) { ProfilePage(navController = navController) }
+            
             composable(
                 route = ROUTE_MEAL,
                 arguments = listOf(navArgument("mealId") { type = NavType.IntType })
@@ -77,6 +82,15 @@ fun MainAppNavigation() {
                 )
             }
 
-        }
+            composable(Screen.Profile.route) { ProfilePage(navController = navController) }
+
+            composable(Screen.Statistics.route) { StatisticsPageUser() }
+
+            composable ( Screen.Settings.route) {
+                SettingsPage(
+                    onBack = { navController.popBackStack() }
+                )
+            }
         }
     }
+}
