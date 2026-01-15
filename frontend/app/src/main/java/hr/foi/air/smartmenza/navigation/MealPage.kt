@@ -16,9 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import coil.compose.AsyncImage
 import hr.foi.air.smartmenza.viewmodels.MealViewModel
 
 @Composable
@@ -104,13 +106,20 @@ fun MealPage(
                         .verticalScroll(rememberScrollState())
                         .padding(start = 35.dp, end = 35.dp, top = 35.dp, bottom = 25.dp)
                 ) {
-                    // Slika - placeholder
-                    Box(
+                    val correctedImageUrl = m.imageUrl?.replace("localhost", "10.0.2.2")
+
+                    AsyncImage(
+                        model = correctedImageUrl,
+                        contentDescription = "Slika jela",
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(220.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(Color(0xFFEFEFEF))
+                            .clip(RoundedCornerShape(16.dp)),
+                        contentScale = ContentScale.Crop,
+                        // Placeholder dok se slika učitava
+                        placeholder = androidx.compose.ui.res.painterResource(android.R.drawable.ic_menu_gallery),
+                        // Slika koja se prikazuje ako dođe do greške
+                        error = androidx.compose.ui.res.painterResource(android.R.drawable.stat_notify_error)
                     )
 
                     Spacer(Modifier.height(25.dp))

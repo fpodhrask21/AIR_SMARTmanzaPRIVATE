@@ -1,5 +1,4 @@
 package hr.foi.air.smartmenza
-
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -20,6 +19,7 @@ import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import hr.foi.air.smartmenza.navigation.CatalogPage
 import hr.foi.air.smartmenza.navigation.MenuCatalogPage
+import hr.foi.air.smartmenza.navigation.FavoritesPage
 
 @Composable
 fun MainAppNavigation() {
@@ -87,6 +87,15 @@ fun MainAppNavigation() {
             composable ( Screen.Settings.route) {
                 SettingsPage(
                     onBack = { navController.popBackStack() }
+                )
+            }
+            composable(Screen.Favorite.route) {
+                FavoritesPage(
+                    userId = 1, // Privremeno hardkodiran ID za testiranje
+                    onBack = { navController.popBackStack() },
+                    onMealClick = { mealId ->
+                        navController.navigate("meal/$mealId")
+                    }
                 )
             }
         }
