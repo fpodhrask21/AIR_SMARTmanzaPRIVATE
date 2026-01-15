@@ -20,6 +20,7 @@ import androidx.navigation.navArgument
 import hr.foi.air.smartmenza.navigation.CatalogPage
 import hr.foi.air.smartmenza.navigation.MenuCatalogPage
 import hr.foi.air.smartmenza.navigation.FavoritesPage
+import hr.foi.air.smartmenza.navigation.RecommendationsPage
 
 @Composable
 fun MainAppNavigation() {
@@ -64,6 +65,8 @@ fun MainAppNavigation() {
 //                    }
 //                )
             }
+
+            composable(Screen.Recommendations.route) { RecommendationsPage() }
 
             composable(Screen.Reviews.route) { ReviewsPage() }
 

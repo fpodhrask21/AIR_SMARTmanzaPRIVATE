@@ -10,6 +10,7 @@ using SmartMenza.Business.Services.NutritionalGoal;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Business.Services.ReviewReport;
 using SmartMenza.Business.Services.Statistics;
+using SmartMenza.Business.Services.Recommendation;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
 using SmartMenza.Data.Generic;
@@ -36,7 +37,9 @@ builder.Services.AddScoped<IStatisticsExportService, StatisticsExportService>();
 builder.Services.AddScoped<IRepository<Role>, Repository<Role>>();
 builder.Services.AddScoped<IAuthStrategy, StandardAuthStrategy>();
 builder.Services.AddScoped<IMealService, MealService>();
-builder.Services.AddScoped<IAuthStrategy, GoogleAuthStrategy>(); 
+builder.Services.AddScoped<IAuthStrategy, GoogleAuthStrategy>();
+builder.Services.AddScoped<IRecommendationService, RecommendationService>();
+
 
 //Repositories
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
