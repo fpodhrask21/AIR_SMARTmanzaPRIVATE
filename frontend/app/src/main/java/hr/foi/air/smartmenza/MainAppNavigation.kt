@@ -82,8 +82,6 @@ fun MainAppNavigation() {
                 )
             }
 
-            composable(Screen.Profile.route) { ProfilePage(navController = navController) }
-
             composable(Screen.Statistics.route) { StatisticsPageUser() }
 
             composable ( Screen.Settings.route) {

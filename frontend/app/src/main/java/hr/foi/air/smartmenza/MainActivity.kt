@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
 
                 AppEntry(authState = state)
                 //RootNavigation() //Root navigation se odnosi na entry page, login i registration, zakomentirati ako zelite izbjeci login
-                MainAppNavigation()
+                //MainAppNavigation()
             }
         }
 

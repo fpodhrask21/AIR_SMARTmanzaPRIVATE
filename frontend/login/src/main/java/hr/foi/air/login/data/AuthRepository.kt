@@ -55,7 +55,7 @@ class AuthRepository @Inject constructor(
     suspend fun getGoogleIdToken(context: Context, serverClientId: String): String? {
         return try {
             val credentialManager = CredentialManager.create(context)
-
+            Log.d("tag","sdasd")
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setFilterByAuthorizedAccounts(false)
                 .setServerClientId(serverClientId)
