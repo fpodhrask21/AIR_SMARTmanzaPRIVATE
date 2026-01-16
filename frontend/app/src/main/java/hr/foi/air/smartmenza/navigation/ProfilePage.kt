@@ -36,17 +36,9 @@ fun ProfilePage(
 
     Column(modifier = Modifier.fillMaxSize()) {
 
-        TitleBar()
-        
-        //dominik
-        Button(onClick = { navController.navigate("settings") }) {
-                Icon(
-                    imageVector = Icons.Default.Settings,
-                    contentDescription = null
-                )
-                Spacer(Modifier.width(8.dp))
-                Text("Postavke")
-        }
+        TitleBar(
+            onSettingsClick = { navController.navigate("settings") }
+        )
 
         Column(
             modifier = Modifier
@@ -109,38 +101,39 @@ fun ProfilePage(
     }
 }
 
-
-
-
-
 @Composable
-private fun TitleBar() {
+private fun TitleBar(
+    onSettingsClick: () -> Unit
+) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
             .height(65.dp)
-            .dropShadow(
-                shape = RectangleShape,
-                shadow = Shadow(
-                    radius = 8.dp,
-                    spread = 2.dp,
-                    color = Color(0x40000000),
-                    offset = DpOffset(x = 0.dp, 4.dp)
-                )
-            ),
-        color = Color(0xFFD9D9D9)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = 15.dp, bottom = 15.dp),
-            contentAlignment = Alignment.Center
+                .padding(horizontal = 16.dp),
+            contentAlignment = Alignment.CenterEnd
         ) {
-            Text(
-                text = "Moj Profil",
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Normal
-            )
+            TextButton(
+                onClick = onSettingsClick,
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = Color.Black
+                )
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Settings,
+                    contentDescription = "Dodatne postavke",
+                    modifier = Modifier.size(20.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Dodatne postavke",
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium
+                )
+            }
         }
     }
 }

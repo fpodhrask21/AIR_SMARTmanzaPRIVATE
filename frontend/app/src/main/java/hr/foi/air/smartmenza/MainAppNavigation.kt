@@ -8,8 +8,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import hr.foi.air.smartmenza.navigation.DailyMenuPage
 import hr.foi.air.smartmenza.navigation.ProfilePage
-import hr.foi.air.smartmenza.navigation.ReportsPage
-import hr.foi.air.smartmenza.navigation.ReviewsPage
 import hr.foi.air.smartmenza.navigation.Screen
 import hr.foi.air.smartmenza.navigation.SettingsPage
 import hr.foi.air.smartmenza.navigation.StatisticsPageUser
@@ -36,7 +34,7 @@ fun MainAppNavigation() {
         padding ->
         NavHost(
             navController = navController,
-            startDestination = Screen.Reviews.route,
+            startDestination = Screen.Home.route,
             modifier = Modifier.padding(padding)
         ) {
             composable(Screen.Home.route) {
@@ -67,10 +65,6 @@ fun MainAppNavigation() {
             }
 
             composable(Screen.Recommendations.route) { RecommendationsPage() }
-
-            composable(Screen.Reviews.route) { ReviewsPage() }
-
-            composable(Screen.Reports.route) { ReportsPage() }
 
             composable(Screen.Profile.route) { ProfilePage(navController = navController) }
             

@@ -27,6 +27,7 @@ class LoginViewModel @Inject constructor(
     private val _state = MutableStateFlow(LoginState())
     val state: StateFlow<LoginState> = _state.asStateFlow()
 
+
     private val GOOGLE_CLIENT_ID = "292805306666-0msrptiq4so0rpd7814tms70941f140a.apps.googleusercontent.com"
 
     fun onEmailChange(newValue: String) = _state.update {
