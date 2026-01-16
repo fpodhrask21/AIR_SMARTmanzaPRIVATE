@@ -33,7 +33,7 @@ val bottomNavScreens = listOf(
     Screen.Reviews,
     Screen.Reports,
     Screen.Statistics,
-    Screen.Profile
+    Screen.Profile,
     Screen.Profile,
     Screen.Favorite
 )

@@ -82,7 +82,7 @@ class LoginViewModel @Inject constructor(
             is NetworkResult.Error -> {
                 val errorMessage = when (result.error) {
                     AuthError.InvalidCredentials -> "Neispravna e-mail adresa ili lozinka."
-                    AuthError.NetworkError -> "Provjerite internetsku vezu."
+                    AuthError.NetworkError -> result.error.toString()
                     AuthError.ServerError -> "Greška na serveru. Pokušajte kasnije."
                     else -> "Došlo je do nepoznate greške."
                 }

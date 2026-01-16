@@ -56,7 +56,7 @@ namespace SmartMenza.Data.Static
                     Id = 1,
                     UserId = 1,
                     ProviderName = "Standard",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
                     CreatedAt = DateTime.Now
                 },
                 new UserAuthProvider
@@ -64,7 +64,7 @@ namespace SmartMenza.Data.Static
                     Id = 2,
                     UserId = 2,
                     ProviderName = "Standard",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
                     CreatedAt = DateTime.Now
                 },
                 new UserAuthProvider
@@ -72,7 +72,7 @@ namespace SmartMenza.Data.Static
                     Id = 3,
                     UserId = 3,
                     ProviderName = "Standard",
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("1234"),
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
                     CreatedAt = DateTime.Now
                 },
                 new UserAuthProvider
