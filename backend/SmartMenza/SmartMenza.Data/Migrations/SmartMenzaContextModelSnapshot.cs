@@ -51,105 +51,105 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateTime(2026, 1, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Date = new DateTime(2026, 1, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 3
                         },
                         new
                         {
                             Id = 3,
-                            Date = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 3
                         },
                         new
                         {
                             Id = 4,
-                            Date = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 2
                         },
                         new
                         {
                             Id = 5,
-                            Date = new DateTime(2026, 1, 18, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 5
                         },
                         new
                         {
                             Id = 6,
-                            Date = new DateTime(2026, 1, 18, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 4
                         },
                         new
                         {
                             Id = 7,
-                            Date = new DateTime(2026, 1, 19, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 23, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 6
                         },
                         new
                         {
                             Id = 8,
-                            Date = new DateTime(2026, 1, 19, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 23, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 5
                         },
                         new
                         {
                             Id = 9,
-                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 7
                         },
                         new
                         {
                             Id = 10,
-                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 1
                         },
                         new
                         {
                             Id = 11,
-                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 2
                         },
                         new
                         {
                             Id = 12,
-                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 9
                         },
                         new
                         {
                             Id = 13,
-                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 10
                         },
                         new
                         {
                             Id = 14,
-                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 5
                         },
                         new
                         {
                             Id = 15,
-                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 8
                         });
@@ -939,81 +939,161 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2026, 1, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 18, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 1,
                             Rating = 5,
-                            UserId = 1
+                            UserId = 3
                         },
                         new
                         {
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 19, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 2,
                             Rating = 4,
-                            UserId = 2
+                            UserId = 3
                         },
                         new
                         {
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2026, 1, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 3,
                             Rating = 5,
-                            UserId = 1
+                            UserId = 3
                         },
                         new
                         {
                             Id = 4,
                             Comment = "Čokoladni kolač je savršen!",
-                            Date = new DateTime(2026, 1, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 6,
                             Rating = 2,
-                            UserId = 2
+                            UserId = 3
                         },
                         new
                         {
                             Id = 5,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2026, 1, 12, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 16, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 1,
                             Rating = 3,
-                            UserId = 2
+                            UserId = 4
                         },
                         new
                         {
                             Id = 6,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2026, 1, 11, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 2,
                             Rating = 1,
-                            UserId = 1
+                            UserId = 4
                         },
                         new
                         {
                             Id = 7,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 14, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 3,
                             Rating = 5,
-                            UserId = 2
+                            UserId = 4
                         },
                         new
                         {
                             Id = 8,
                             Comment = "Čokoladni kolač je savršen!",
-                            Date = new DateTime(2026, 1, 9, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 13, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 6,
                             Rating = 3,
-                            UserId = 1
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 18, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 4,
+                            Rating = 5,
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 19, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 5,
+                            Rating = 4,
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 7,
+                            Rating = 5,
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 17, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 8,
+                            Rating = 2,
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 16, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 4,
+                            Rating = 3,
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 15, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 5,
+                            Rating = 1,
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 14, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 7,
+                            Rating = 5,
+                            UserId = 4
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Comment = "test",
+                            Date = new DateTime(2026, 1, 13, 0, 0, 0, 0, DateTimeKind.Local),
+                            IsHidden = false,
+                            MealId = 8,
+                            Rating = 3,
+                            UserId = 4
                         });
                 });
 
@@ -1054,7 +1134,7 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 16, 0, 8, 4, 188, DateTimeKind.Utc).AddTicks(7558),
+                            CreatedAt = new DateTime(2026, 1, 20, 14, 26, 10, 3, DateTimeKind.Utc).AddTicks(7294),
                             IsResolved = false,
                             Reason = "Uvredljiv komentar",
                             ReporterUserId = 3,
@@ -1133,31 +1213,31 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 16, 1, 8, 3, 983, DateTimeKind.Local).AddTicks(7050),
-                            PasswordHash = "$2a$11$CLLdImbLeXX34RL2.b5PbeY9QqKjL93lPEgbbYbzN/d8SAPLb4WMO",
+                            CreatedAt = new DateTime(2026, 1, 20, 15, 26, 9, 794, DateTimeKind.Local).AddTicks(1901),
+                            PasswordHash = "$2a$11$t9vyqKyLMIBMQ688gsCAweiuC8pu1VfNf.A.3uFRpAYrbgcLDeQ9e",
                             ProviderName = "Standard",
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 1, 16, 1, 8, 4, 88, DateTimeKind.Local).AddTicks(1890),
-                            PasswordHash = "$2a$11$Ua1IuljOqJ4HtjDqh6DfG.PUQTFLzbw3ub.CI2tnRejx6Vcrdgxj.",
+                            CreatedAt = new DateTime(2026, 1, 20, 15, 26, 9, 899, DateTimeKind.Local).AddTicks(44),
+                            PasswordHash = "$2a$11$1iL3QEyBc21/.c3s5unkT.Itv2QBU.bfsiYubMUgN/SlaFbQ74arC",
                             ProviderName = "Standard",
                             UserId = 2
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 1, 16, 1, 8, 4, 188, DateTimeKind.Local).AddTicks(6324),
-                            PasswordHash = "$2a$11$qJD8Apd4AdPqc1R5uk9PAOT/C67/lLrRSeGLrcUBFJ4gqh3SPDGdO",
+                            CreatedAt = new DateTime(2026, 1, 20, 15, 26, 10, 3, DateTimeKind.Local).AddTicks(6008),
+                            PasswordHash = "$2a$11$duKVO0qPqV5ttw3sueQGqOvjpwc0.M.yxvjSnqqDz5gNPpHAhbfq2",
                             ProviderName = "Standard",
                             UserId = 3
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2026, 1, 16, 1, 8, 4, 188, DateTimeKind.Local).AddTicks(6384),
+                            CreatedAt = new DateTime(2026, 1, 20, 15, 26, 10, 3, DateTimeKind.Local).AddTicks(6097),
                             ProviderName = "Google",
                             ProviderUserId = "google_test_id_123",
                             UserId = 4
