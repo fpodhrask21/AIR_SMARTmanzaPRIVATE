@@ -15,8 +15,6 @@ import hr.foi.air.smartmenza.ui.theme.components.BottomNavBar
 import hr.foi.air.smartmenza.navigation.MealPage
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
-import hr.foi.air.smartmenza.navigation.CatalogPage
-import hr.foi.air.smartmenza.navigation.MenuCatalogPage
 import hr.foi.air.smartmenza.navigation.FavoritesPage
 import hr.foi.air.smartmenza.navigation.RecommendationsPage
 
@@ -38,7 +36,7 @@ fun MainAppNavigation() {
             modifier = Modifier.padding(padding)
         ) {
             composable(Screen.Home.route) {
-                CatalogPage(
+                /*CatalogPage(
                     onCreateMenuClick = {
                         // TODO: navigate to CreateMenuPage
                     },
@@ -55,13 +53,13 @@ fun MainAppNavigation() {
                     onEditMealClick = { mealId ->
                         // TODO: navigate to EditMealPage(mealId)
                     }
-                )
+                )*/
 
-//                DailyMenuPage(
-//                    onMealClick = { mealId ->
-//                        navController.navigate(mealRoute(mealId))
-//                    }
-//                )
+                DailyMenuPage(
+                    onMealClick = { mealId ->
+                        navController.navigate(mealRoute(mealId))
+                    }
+                )
             }
 
             composable(Screen.Recommendations.route) { RecommendationsPage() }
@@ -88,7 +86,7 @@ fun MainAppNavigation() {
             }
             composable(Screen.Favorite.route) {
                 FavoritesPage(
-                    userId = 1, // Privremeno hardkodiran ID za testiranje
+                    userId = 3, // Privremeno hardkodiran ID za testiranje
                     onBack = { navController.popBackStack() },
                     onMealClick = { mealId ->
                         navController.navigate("meal/$mealId")

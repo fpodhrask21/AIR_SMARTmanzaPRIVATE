@@ -185,7 +185,7 @@ fun ReviewsPage(
                             viewModel.createReport(
                                 CreateReport(
                                     reviewId = review.id ?: 0,
-                                    reporterUserId = 1, // ID prijavitelja
+                                    reporterUserId = 3, // ID prijavitelja
                                     reason = "Neprimjeren komentar"
                                 )
                             )
