@@ -84,6 +84,20 @@ fun ProfilePage(
 
             Spacer(modifier = Modifier.height(48.dp))
 
+            OutlinedButton(
+                onClick = { navController.navigate(Screen.ProfileEdit.route) }, // Provjeri je li ovo ispravan route u NavHostu
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Icon(Icons.Default.Settings, contentDescription = null) // Možeš koristiti i Icons.Default.Edit
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Uredi podatke")
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
             // Gumb za odjavu
             Button(
                 onClick = { viewModel.logout() },

@@ -19,6 +19,7 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object Statistics : Screen("statistics", "Statistika", Icons.Default.BarChart)
     object Settings : Screen("settings", "Postavke", Icons.Default.Settings)
     object Favorite : Screen("favorites","Favoriti",Icons.Default.Favorite)
+    object ProfileEdit : Screen("profile_edit", "Uredi profil", Icons.Default.Person)
 
 }
 
