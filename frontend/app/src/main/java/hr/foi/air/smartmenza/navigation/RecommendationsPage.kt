@@ -68,15 +68,22 @@ fun RecommendationsPage(
 @Composable
 private fun RecommendationCard(meal: RecommendedMealDto) {
     val pct = meal.goalMatchPercentage.coerceIn(0.0, 100.0)
-    val pctText = "${pct.roundToInt()}%"
+    val pctText = "${kotlin.math.round(pct).toInt()}%"
     val progress = (pct / 100.0).toFloat()
 
-    Card(
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
+
             Text(meal.name, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(6.dp))
+
+            if (meal.learnedFromPreferences) {
+                AssistChip(
+                    onClick = { /* no-op */ },
+                    label = { Text("Uči iz tvojih preferencija") }
+                )
+                Spacer(Modifier.height(10.dp))
+            }
 
             Text(
                 text = "Kalorije: ${meal.calories} kcal • Protein: ${meal.protein}",
