@@ -39,11 +39,11 @@ namespace SmartMenza.API.Controllers
 
             var result = await _userService.CreateUserAsync(user);
 
-            return Ok(user);
+            return Ok(result);
         }
 
         [HttpDelete("{userId}")]
-        public async Task<IActionResult> DeleteUser(int userId)
+        public async Task<ActionResult> DeleteUser(int userId)
         {
             await _userService.DeleteUserAsync(userId);
 

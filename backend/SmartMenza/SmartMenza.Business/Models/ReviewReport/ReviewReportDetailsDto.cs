@@ -18,5 +18,7 @@ namespace SmartMenza.Business.Models.ReviewReport
         public DateTime CreatedAt { get; set; }
 
         public bool IsResolved { get; set; }
+
+        public string Comment  { get; set; } = string.Empty;
     }
 }
