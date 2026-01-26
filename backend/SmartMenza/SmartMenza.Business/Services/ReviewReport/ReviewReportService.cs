@@ -48,6 +48,7 @@ namespace SmartMenza.Business.Services.ReviewReport
         {
             var reports = await _repository.GetAll()
                 .Include(r => r.ReporterUser)
+                .Include(r => r.Review)
                 .ToListAsync();
 
             return _mapper.Map<List<ReviewReportDetailsDto>>(reports);
@@ -67,6 +68,8 @@ namespace SmartMenza.Business.Services.ReviewReport
         {
             var reports = await _repository.GetAll()
                 .Where(r => !r.IsResolved)
+                .Include(r => r.ReporterUser)
+                .Include(r => r.Review)
                 .ToListAsync();
 
             return _mapper.Map<List<ReviewReportDetailsDto>>(reports);

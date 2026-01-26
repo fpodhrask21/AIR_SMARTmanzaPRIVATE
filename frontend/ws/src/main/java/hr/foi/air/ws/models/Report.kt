@@ -9,5 +9,6 @@ data class Report (
     @SerializedName("reporterName") var reporterName: String? = null,
     @SerializedName("reason") var reason: String? = null,
     @SerializedName("createdAt") var createdAt: String? = null,
-    @SerializedName("isResolved") var isResolved: Boolean? = null
+    @SerializedName("isResolved") var isResolved: Boolean? = null,
+    @SerializedName("comment") var comment: String? = null
 )

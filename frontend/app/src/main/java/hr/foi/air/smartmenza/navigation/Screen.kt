@@ -2,6 +2,7 @@ package hr.foi.air.smartmenza.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
@@ -19,14 +20,25 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object Statistics : Screen("statistics", "Statistika", Icons.Default.BarChart)
     object Settings : Screen("settings", "Postavke", Icons.Default.Settings)
     object Favorite : Screen("favorites","Favoriti",Icons.Default.Favorite)
+    object Reports : Screen("reports","Reporti",Icons.Default.Favorite)
+
+    //Admin specificno
+    object AdminDash : Screen("admin_dash","Admin dash",Icons.Default.Dashboard)
 
 }
 
-//tu stavljamo sve stranice su na bottom navigation bar
-val bottomNavScreens = listOf(
+//tu stavljamo sve stranice su na bottom navigation bar po userima, za sad zaposlenik ima isto ko student
+val bottomNavScreensUser = listOf(
     Screen.Home,
     Screen.Recommendations,
     Screen.Favorite,
+    Screen.Statistics,
+    Screen.Profile
+)
+
+val bottomNavScreensAdmin = listOf(
+    Screen.AdminDash,
+    Screen.Home,
     Screen.Statistics,
     Screen.Profile
 )

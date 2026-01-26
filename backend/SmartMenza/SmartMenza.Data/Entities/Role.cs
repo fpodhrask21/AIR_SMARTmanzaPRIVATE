@@ -8,7 +8,7 @@ namespace SmartMenza.Data.Entities
     public class Role
     {
         public int Id { get; set; }
-        public string Name { get; set; } = string.Empty; // "Student" ili "Employee"
+        public string Name { get; set; } = string.Empty; // "Student" ili "Employee" ili "Admin"
 
         public ICollection<User> Users { get; set; } = new List<User>();
     }

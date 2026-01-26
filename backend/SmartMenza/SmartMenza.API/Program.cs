@@ -1,6 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using NuGet.Protocol.Core.Types;
 using SmartMenza.Business.Services;
 using SmartMenza.Business.Services.Authentication;
 using SmartMenza.Business.Services.Authentication.Strategies;
@@ -14,6 +12,7 @@ using SmartMenza.Business.Services.Recommendation;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
 using SmartMenza.Data.Generic;
+using SmartMenza.Business.Services.User;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,6 +25,7 @@ builder.Services.AddSwaggerGen();
 
 // Dependency Injection of services
 builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtService, JwtService>(); // Mora postojati implementacija
 

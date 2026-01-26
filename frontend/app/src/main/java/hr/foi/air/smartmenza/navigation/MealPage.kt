@@ -1,5 +1,6 @@
 package hr.foi.air.smartmenza.navigation
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -21,20 +22,38 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import hr.foi.air.smartmenza.ui.theme.components.AddReviewDialog
+import hr.foi.air.smartmenza.ui.theme.components.EditReviewDialog
+import hr.foi.air.smartmenza.ui.theme.components.ReportReviewDialog
 import hr.foi.air.smartmenza.viewmodels.MealViewModel
+import hr.foi.air.smartmenza.viewmodels.ReviewReportViewModel
+import hr.foi.air.ws.models.CreateReport
+import hr.foi.air.ws.models.Review
+import hr.foi.air.ws.models.ReviewCreate
 
 @Composable
 fun MealPage(
     mealId: Int,
     onBack: () -> Unit,
-    viewModel: MealViewModel = viewModel()
+    viewModel: MealViewModel = viewModel(),
+    reviewViewModel: ReviewReportViewModel = viewModel()
 ) {
     val meal by viewModel.meal.observeAsState(null)
     val isLoading by viewModel.isLoading.observeAsState(false)
     val errorMessage by viewModel.errorMessage.observeAsState(null)
+    val reviews by reviewViewModel.reviews.observeAsState(emptyList())
+
+    val currentUserId = 3
+    var showEditDialog by remember {mutableStateOf(false) }
+    var reviewToEdit by remember { mutableStateOf<Review?>(null) }
+    var showAddDialog by remember { mutableStateOf(false) }
+
+    var showReportDialog by remember { mutableStateOf(false) }
+    var reviewToReport by remember { mutableStateOf<Review?>(null) }
 
     LaunchedEffect(mealId) {
         viewModel.loadMeal(mealId)
+        reviewViewModel.getReviews(mealId, sortId = 1)
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -127,6 +146,7 @@ fun MealPage(
                     // Rating + kcal red (kao u figmi)
                     val avg = m.averageRating ?: 0.0
                     val cnt = m.reviewsCount ?: 0
+
                     val caloriesText = "${(nv?.calories ?: 0.0).toInt()} kcal"
 
                     Row(
@@ -205,49 +225,158 @@ fun MealPage(
 
                     Spacer(Modifier.height(18.dp))
 
-                    // Recenzija i kalorije
-                    val r = m.myReview
-                    if (r == null) {
-                        Text(
-                            text = "Još nemaš recenziju za ovo jelo.",
-                            color = Color(0xFF7A7A7A)
-                        )
-                    } else {
-                        Card(
+                    //Dominik -  Recenzija i kalorije
+                    val myReview = reviews.firstOrNull { it.userId == currentUserId }
+                    val otherReviews = reviews.filter { it.userId != currentUserId }
+
+                    if (myReview == null) {
+                        Button(
+                            onClick = { showAddDialog = true },
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(12.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF2F2F2))
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Dodaj svoju recenziju")
+                        }
+                    }
+
+                    myReview?.let { r ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 12.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            colors = CardDefaults.cardColors(
+                                containerColor = Color(0xFFE8F5E9) // svijetlo zeleno
+                            ),
+                            border = BorderStroke(2.dp, Color(0xFF4CAF50))
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
+
                                 Text(
-                                    text = "${r.firstName.orEmpty()} ${r.lastName.orEmpty()}".trim(),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    fontWeight = FontWeight.SemiBold
+                                    text = "Tvoja recenzija",
+                                    color = Color(0xFF2E7D32),
+                                    fontWeight = FontWeight.Bold
                                 )
 
-                                Spacer(Modifier.height(10.dp))
+                                Spacer(Modifier.height(8.dp))
 
-                                // Zvjezdice (1..5)
-                                val rating = (r.rating ?: 0).coerceIn(0, 5)
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    repeat(5) { index ->
-                                        Text(
-                                            text = if (index < rating) "⭐" else "☆",
-                                            style = MaterialTheme.typography.headlineSmall
-                                        )
-                                        Spacer(Modifier.width(2.dp))
+                                // EDIT / DELETE (već imaš)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.End
+                                ) {
+                                    TextButton(onClick = {
+                                        reviewToEdit = r
+                                        showEditDialog = true
+                                    }) {
+                                        Text("Uredi")
+                                    }
+
+                                    TextButton(onClick = {
+                                        reviewViewModel.deleteReview(mealId, r.userId)
+                                    }) {
+                                        Text("Obriši", color = MaterialTheme.colorScheme.error)
                                     }
                                 }
 
-                                Spacer(Modifier.height(10.dp))
-
-                                Text(
-                                    text = r.comment.orEmpty(),
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    color = Color(0xFF4A4A4A)
-                                )
+                                ReviewContent(r)
                             }
                         }
+                    }
+
+                    otherReviews.forEach { r ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 10.dp),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFF2F2F2))
+                        ) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.End
+                            ) {
+                                TextButton(onClick = {
+                                    reviewToReport = r
+                                    showReportDialog = true
+                                }) {
+                                    Text("Prijavi")
+                                }
+                            }
+
+
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                ReviewContent(r)
+                            }
+                        }
+                    }
+
+                    if (showAddDialog) {
+                        AddReviewDialog(
+                            onDismiss = { showAddDialog = false },
+                            onSave = { rating, comment ->
+
+                                reviewViewModel.createReview(
+                                    ReviewCreate(
+                                        mealId = mealId,
+                                        userId = currentUserId,
+                                        rating = rating,
+                                        comment = comment
+                                    )
+                                )
+
+                                showAddDialog = false
+                            }
+                        )
+                    }
+
+                    if (showEditDialog && reviewToEdit != null) {
+                        EditReviewDialog(
+                            review = reviewToEdit!!,
+                            mealId = mealId,
+                            onDismiss = {
+                                showEditDialog = false
+                                reviewToEdit = null
+                            },
+                            onSave = { newRating, newComment ->
+
+                                reviewViewModel.updateReview(
+                                    reviewId = reviewToEdit!!.id!!,
+                                    body = ReviewCreate(
+                                        mealId = mealId,
+                                        userId = reviewToEdit!!.userId!!,
+                                        rating = newRating,
+                                        comment = newComment
+                                    )
+                                )
+
+                                showEditDialog = false
+                                reviewToEdit = null
+                            }
+                        )
+                    }
+
+                    if (showReportDialog && reviewToReport != null) {
+                        ReportReviewDialog(
+                            review = reviewToReport!!,
+                            onDismiss = {
+                                showReportDialog = false
+                                reviewToReport = null
+                            },
+                            onSubmit = { reason ->
+
+                                reviewViewModel.createReport(
+                                    CreateReport(
+                                        reviewId = reviewToReport!!.id!!,
+                                        reporterUserId = currentUserId,
+                                        reason = reason
+                                    )
+                                )
+
+                                showReportDialog = false
+                                reviewToReport = null
+                            }
+                        )
                     }
 
                     Spacer(Modifier.height(24.dp))
@@ -256,6 +385,38 @@ fun MealPage(
         }
     }
 }
+
+@Composable
+fun ReviewContent(r: Review) {
+
+
+    Text(
+        text = "${r.firstName.orEmpty()} ${r.lastName.orEmpty()}".trim(),
+        style = MaterialTheme.typography.bodyLarge,
+        fontWeight = FontWeight.SemiBold
+    )
+
+    Spacer(Modifier.height(8.dp))
+
+    val rating = (r.rating ?: 0).coerceIn(0, 5)
+    Row {
+        repeat(5) { index ->
+            Text(
+                text = if (index < rating) "⭐" else "☆",
+                style = MaterialTheme.typography.headlineSmall
+            )
+        }
+    }
+
+    Spacer(Modifier.height(8.dp))
+
+    Text(
+        text = r.comment.orEmpty(),
+        style = MaterialTheme.typography.bodyLarge,
+        color = Color(0xFF4A4A4A)
+    )
+}
+
 
 @Composable
 private fun NutritionRow(label: String, value: String) {

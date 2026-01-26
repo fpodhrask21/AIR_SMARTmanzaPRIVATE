@@ -1,5 +1,6 @@
 package hr.foi.air.login.presentation
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -54,7 +55,8 @@ fun LoginPage(
             onValueChange = { viewModel.onEmailChange(it) },
             label = { Text("E-mail Adresa") },
             isError = state.emailError != null,
-            supportingText = { state.emailError?.let { errorMsg ->
+            supportingText = {
+                state.emailError?.let { errorMsg ->
                     Text(errorMsg, color = MaterialTheme.colorScheme.error)
                 }
             },
@@ -157,6 +159,62 @@ fun LoginPage(
             Text("Prijavi se s Google računom", fontSize = 16.sp)
         }
 
+        Spacer(modifier = Modifier.height(16.dp))
+        Text("DEV  - Kliknite text za auto-fill podataka", fontSize = 16.sp)
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Admin: admin@menza.hr | 123456",
+            fontSize = 16.sp,
+            modifier = Modifier.clickable {
+                viewModel.prefillCredentials(
+                    email = "admin@menza.hr",
+                    password = "123456"
+                )
+            }
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Zaposlenik: ivo@menza.hr | 123456",
+            fontSize = 16.sp,
+            modifier = Modifier.clickable {
+                viewModel.prefillCredentials(
+                    email = "ivo@menza.hr",
+                    password = "123456"
+                )
+            }
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = "Student: ivan@student.hr | 123456",
+            fontSize = 16.sp,
+            modifier = Modifier.clickable {
+                viewModel.prefillCredentials(
+                    email = "ivan@student.hr",
+                    password = "123456"
+                )
+            }
+        )
+
         Spacer(modifier = Modifier.weight(1f))
     }
+}
+
+@Composable
+fun DevLoginHint(
+    label: String,
+    email: String,
+    password: String,
+    onClick: (String, String) -> Unit
+) {
+    Text(
+        text = "$label: $email | $password",
+        fontSize = 16.sp,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.clickable {
+            onClick(email, password)
+        }
+    )
 }

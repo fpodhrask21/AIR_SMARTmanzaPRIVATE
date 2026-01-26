@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using AutoMapper;
+﻿using AutoMapper;
+using SmartMenza.Business.Models.User;
+using SmartMenza.Data.Entities;
 
 namespace SmartMenza.Business.Profiles
 {
@@ -11,6 +8,8 @@ namespace SmartMenza.Business.Profiles
     {
         public UserProfile()
         {
+            CreateMap<User, UserResponseDto>();
+            CreateMap<UserCreateDto, User>();
         }
     }
 }

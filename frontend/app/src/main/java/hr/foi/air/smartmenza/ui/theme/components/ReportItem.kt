@@ -32,7 +32,7 @@ fun ReportItem(
         Text("Report ID: ${report.id}")
         Text("Review ID: ${report.reviewId}")
         Text("Razlog: ${report.reason}")
-        Text("Reporter User ID: ${report.reporterUserId}")
+        Text("Reporter ime: ${report.reporterName}")
         Spacer(Modifier.height(8.dp))
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

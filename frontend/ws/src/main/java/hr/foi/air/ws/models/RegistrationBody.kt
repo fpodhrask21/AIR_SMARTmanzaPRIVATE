@@ -1,4 +1,9 @@
 package hr.foi.air.ws.models
 
-class RegistrationBody {
-}
+data class RegistrationBody(
+    val firstName: String,
+    val lastName: String,
+    val email: String,
+    val password: String,
+    val roleId: Int = 2
+)

@@ -10,7 +10,8 @@ namespace SmartMenza.Data.Static
             // ========= ROLES =========
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Name = "Student" },
-                new Role { Id = 2, Name = "Employee" }
+                new Role { Id = 2, Name = "Employee" },
+                new Role { Id = 3, Name = "Admin" }
             );
 
             // ========= USERS =========
@@ -46,6 +47,14 @@ namespace SmartMenza.Data.Static
                     LastName = "Tomić",
                     Email = "petra@student.hr",
                     RoleId = 1
+                },
+                new User
+                {
+                    Id = 5,
+                    FirstName = "Admin",
+                    LastName = "1",
+                    Email = "admin@menza.hr",
+                    RoleId = 3
                 }
             );
 
@@ -81,6 +90,14 @@ namespace SmartMenza.Data.Static
                     UserId = 4,
                     ProviderName = "Google",
                     ProviderUserId = "google_test_id_123",
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 5,
+                    UserId = 5,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
                     CreatedAt = DateTime.Now
                 }
             );
@@ -251,15 +268,25 @@ namespace SmartMenza.Data.Static
 
             // ========= REVIEWS =========
             modelBuilder.Entity<Review>().HasData(
-                new Review { Id = 1, UserId = 1, MealId = 1, Rating = 5, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
-                new Review { Id = 2, UserId = 2, MealId = 2, Rating = 4, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
-                new Review { Id = 3, UserId = 1, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
-                new Review { Id = 4, UserId = 2, MealId = 6, Rating = 2, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-3) },
-                new Review { Id = 5, UserId = 2, MealId = 1, Rating = 3, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-4) },
-                new Review { Id = 6, UserId = 1, MealId = 2, Rating = 1, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-5) },
-                new Review { Id = 7, UserId = 2, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-6) },
-                new Review { Id = 8, UserId = 1, MealId = 6, Rating = 3, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-7) }
-            );
+                new Review { Id = 1, UserId = 3, MealId = 1, Rating = 5, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-2) },
+                new Review { Id = 2, UserId = 3, MealId = 2, Rating = 4, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-1) },
+                new Review { Id = 3, UserId = 3, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-3) },
+                new Review { Id = 4, UserId = 3, MealId = 6, Rating = 2, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-3) },
+                new Review { Id = 5, UserId = 4, MealId = 1, Rating = 3, IsHidden = false, Comment = "Odličan pileći odrezak, very juicy!", Date = today.AddDays(-4) },
+                new Review { Id = 6, UserId = 4, MealId = 2, Rating = 1, IsHidden = false, Comment = "Dobar rižoto, moglo bi biti više sira.", Date = today.AddDays(-5) },
+                new Review { Id = 7, UserId = 4, MealId = 3, Rating = 5, IsHidden = false, Comment = "Najbolji gulaš u menzi!", Date = today.AddDays(-6) },
+                new Review { Id = 8, UserId = 4, MealId = 6, Rating = 3, IsHidden = false, Comment = "Čokoladni kolač je savršen!", Date = today.AddDays(-7) },
+                
+                new Review { Id = 9, UserId = 3, MealId = 4, Rating = 5, IsHidden = false, Comment = "test", Date = today.AddDays(-2) },
+                new Review { Id = 10, UserId = 3, MealId = 5, Rating = 4, IsHidden = false, Comment = "test", Date = today.AddDays(-1) },
+                new Review { Id = 11, UserId = 3, MealId = 7, Rating = 5, IsHidden = false, Comment = "test", Date = today.AddDays(-3) },
+                new Review { Id = 12, UserId = 3, MealId = 8, Rating = 2, IsHidden = false, Comment = "test", Date = today.AddDays(-3) },
+                new Review { Id = 13, UserId = 4, MealId = 4, Rating = 3, IsHidden = false, Comment = "test", Date = today.AddDays(-4) },
+                new Review { Id = 14, UserId = 4, MealId = 5, Rating = 1, IsHidden = false, Comment = "test", Date = today.AddDays(-5) },
+                new Review { Id = 15, UserId = 4, MealId = 7, Rating = 5, IsHidden = false, Comment = "test", Date = today.AddDays(-6) },
+                new Review { Id = 16, UserId = 4, MealId = 8, Rating = 3, IsHidden = false, Comment = "test", Date = today.AddDays(-7) }
+
+                );
 
             // ========= REVIEW REPORTS =========
             modelBuilder.Entity<ReviewReport>().HasData(

@@ -18,7 +18,7 @@ class ReviewReportViewModel : ViewModel() {
     private val _reviews = MutableLiveData<List<Review>>(emptyList())
     val reviews: LiveData<List<Review>> = _reviews
 
-    private val repository = ReviewRepository(NetworkService.reviewService)
+    private val reviewRepository = ReviewRepository(NetworkService.reviewService)
     private val reportRepository = ReportRepository(NetworkService.reportService)
 
     // --- REVIEWS ---
@@ -27,7 +27,7 @@ class ReviewReportViewModel : ViewModel() {
 
         viewModelScope.launch {
             try {
-                val data = repository.getReviews(mealId, sortId)
+                val data = reviewRepository.getReviews(mealId, sortId)
                 _reviews.value = data
             } catch (e:Exception) {
                 Log.e("Backend", "Error: ${e.message}")
@@ -40,7 +40,7 @@ class ReviewReportViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 Log.d("Backend", "Creating review...")
-                repository.createReview(body)
+                reviewRepository.createReview(body)
                 Log.d("Backend", "Review successfully created")
                 getReviews(body.mealId, 0)
             } catch (e: Exception) {
@@ -52,7 +52,7 @@ class ReviewReportViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 Log.d("Backend", "Updating review...")
-                repository.updateReview(reviewId, body)
+                reviewRepository.updateReview(reviewId, body)
                 Log.d("Backend", "Review successfully updated")
 
                 getReviews(body.mealId, 0)
@@ -67,7 +67,7 @@ class ReviewReportViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 Log.d("Backend", "Deleting review...")
-                repository.deleteReview(mealId, userId)
+                reviewRepository.deleteReview(mealId, userId)
                 Log.d("Backend", "Review successfully deleted")
 
                 getReviews(mealId, 0)

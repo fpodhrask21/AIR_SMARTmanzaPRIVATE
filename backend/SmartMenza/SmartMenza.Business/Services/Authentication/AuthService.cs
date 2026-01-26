@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SmartMenza.Business.Models.Auth;
 using SmartMenza.Business.Services.Authentication.Strategies;
-using SmartMenza.Data.Entities;
 using SmartMenza.Data.Generic;
 
 namespace SmartMenza.Business.Services.Authentication;
@@ -23,6 +22,7 @@ public class AuthService : IAuthService
 
         var strategy = _strategies.FirstOrDefault(s => s.ProviderName == providerName);        
         
+        //baca exception s invalid podacima
         var user = await strategy.AuthenticateAsync(request);
         if (user == null) 
             return new AuthResponseDto { Success = false, Errors = new() { "Invalid credentials" } };
@@ -47,7 +47,7 @@ public class AuthService : IAuthService
         }
     }
 
-    private AuthResponseDto CreateAuthResponse(User user, string token)
+    private AuthResponseDto CreateAuthResponse(Data.Entities.User user, string token)
     {
         return new AuthResponseDto
         {

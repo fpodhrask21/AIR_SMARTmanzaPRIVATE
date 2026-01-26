@@ -9,13 +9,13 @@ namespace SmartMenza.Business.Services.Authentication.Strategies;
 
 public class GoogleAuthStrategy : IAuthStrategy
 {
-    private readonly IRepository<User> _userRepository;
+    private readonly IRepository<Data.Entities.User> _userRepository;
     private readonly IRepository<UserAuthProvider> _authProviderRepository;
     private readonly IRepository<Data.Entities.Role> _roleRepository;
     private readonly IConfiguration _configuration;
 
     public GoogleAuthStrategy(
-        IRepository<User> userRepository,
+        IRepository<Data.Entities.User> userRepository,
         IRepository<UserAuthProvider> authProviderRepository,
         IRepository<Data.Entities.Role> roleRepository,
         IConfiguration configuration)
@@ -28,7 +28,7 @@ public class GoogleAuthStrategy : IAuthStrategy
 
     public string ProviderName => "Google";
     
-    public async Task<User?> AuthenticateAsync(AuthLoginRequestDto request)
+    public async Task<Data.Entities.User?> AuthenticateAsync(AuthLoginRequestDto request)
     {
             var googleTokenId = request.Password;
 
@@ -88,17 +88,17 @@ public class GoogleAuthStrategy : IAuthStrategy
             return user;
         }
 
-    public Task<User?> RegisterAsync(AuthRegisterRequestDto request)
+    public Task<Data.Entities.User?> RegisterAsync(AuthRegisterRequestDto request)
     {
         throw new InvalidOperationException("Use Login endpoint with Google token for registration.");
     }
     
-    private async Task<User> RegisterInternalAsync(GoogleJsonWebSignature.Payload payload)
+    private async Task<Data.Entities.User> RegisterInternalAsync(GoogleJsonWebSignature.Payload payload)
     {
         var role = await _roleRepository.GetAsync(r => r.Name == "Student");
         if (role == null) throw new Exception("Role 'Student' not found.");
 
-        var newUser = new User
+        var newUser = new Data.Entities.User
         {
             FirstName = payload.GivenName ?? "Unknown",
             LastName = payload.FamilyName ?? "Unknown",

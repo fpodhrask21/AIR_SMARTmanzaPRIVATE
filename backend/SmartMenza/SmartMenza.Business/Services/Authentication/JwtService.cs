@@ -16,7 +16,7 @@ public class JwtService : IJwtService
         _configuration = configuration;
     }
 
-    public string GenerateJwtToken(User user)
+    public string GenerateJwtToken(Data.Entities.User user)
     {
         var roleName = user.Role?.Name
             ?? throw new InvalidOperationException($"User {user.Id} has no assigned role");

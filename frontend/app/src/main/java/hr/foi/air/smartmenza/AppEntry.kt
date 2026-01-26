@@ -17,8 +17,15 @@ fun AppEntry(authState: AuthState) {
                 CircularProgressIndicator()
             }
         }
-        is AuthState.Authenticated -> MainAppNavigation()
-        is AuthState.Unauthenticated -> RootNavigation()
+        is AuthState.Authenticated -> {
+            val role = (authState).role
 
+            when(role) {
+                "Admin" -> AdminAppNavigation(role)
+                "Employee" -> UserAppNavigation(role)
+                "Student" -> UserAppNavigation(role)
+            }
+        }
+        is AuthState.Unauthenticated -> RootNavigation()
     }
 }
