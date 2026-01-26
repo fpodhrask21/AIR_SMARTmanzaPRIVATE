@@ -1,9 +1,9 @@
 package hr.foi.air.login.presentation
 
 data class LoginState(
-    val email: String = "ivan@student.hr",
+    val email: String = "",
     val emailError: String? = null,
-    val password: String = "123456",
+    val password: String = "",
     val passwordError: String? = null,
     val isLoading: Boolean = false,
     val generalError: String? = null,

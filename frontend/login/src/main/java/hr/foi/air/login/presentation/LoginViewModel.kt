@@ -93,4 +93,17 @@ class LoginViewModel @Inject constructor(
             }
         }
     }
+
+    fun prefillCredentials(email: String, password: String) {
+        _state.update {
+            it.copy(
+                email = email,
+                password = password,
+                emailError = null,
+                passwordError = null,
+                generalError = null
+            )
+        }
+    }
+
 }
