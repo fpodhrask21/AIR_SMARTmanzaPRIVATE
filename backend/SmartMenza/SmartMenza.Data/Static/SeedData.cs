@@ -10,7 +10,8 @@ namespace SmartMenza.Data.Static
             // ========= ROLES =========
             modelBuilder.Entity<Role>().HasData(
                 new Role { Id = 1, Name = "Student" },
-                new Role { Id = 2, Name = "Employee" }
+                new Role { Id = 2, Name = "Employee" },
+                new Role { Id = 3, Name = "Admin" }
             );
 
             // ========= USERS =========
@@ -46,6 +47,14 @@ namespace SmartMenza.Data.Static
                     LastName = "Tomić",
                     Email = "petra@student.hr",
                     RoleId = 1
+                },
+                new User
+                {
+                    Id = 5,
+                    FirstName = "Admin",
+                    LastName = "1",
+                    Email = "admin@menza.hr",
+                    RoleId = 3
                 }
             );
 
@@ -81,6 +90,14 @@ namespace SmartMenza.Data.Static
                     UserId = 4,
                     ProviderName = "Google",
                     ProviderUserId = "google_test_id_123",
+                    CreatedAt = DateTime.Now
+                },
+                new UserAuthProvider
+                {
+                    Id = 5,
+                    UserId = 5,
+                    ProviderName = "Standard",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("123456"),
                     CreatedAt = DateTime.Now
                 }
             );
