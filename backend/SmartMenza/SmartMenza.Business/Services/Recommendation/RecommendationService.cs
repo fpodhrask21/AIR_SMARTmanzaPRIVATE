@@ -10,16 +10,19 @@ namespace SmartMenza.Business.Services.Recommendation
     public class RecommendationService : IRecommendationService
     {
         private readonly IRepository<NutritionGoal> _goalRepo;
+        private readonly IRepository<FavoriteMeal> _favoriteMealRepo;
         private readonly IRepository<DailyMenu> _dailyMenuRepo;
         private readonly IRepository<ReviewEntity> _reviewRepo;
 
         public RecommendationService(
             IRepository<NutritionGoal> goalRepo,
+            IRepository<FavoriteMeal> favoriteMealRepo,
             IRepository<DailyMenu> dailyMenuRepo,
             IRepository<ReviewEntity> reviewRepo)
         {
             _goalRepo = goalRepo;
             _dailyMenuRepo = dailyMenuRepo;
+            _favoriteMealRepo = favoriteMealRepo;
             _reviewRepo = reviewRepo;
         }
 
@@ -33,9 +36,10 @@ namespace SmartMenza.Business.Services.Recommendation
 
             // 1) Ciljevi korisnika
             var goal = await _goalRepo.GetAll()
+                .AsNoTracking()
                 .FirstOrDefaultAsync(g => g.UserId == studentId);
 
-            // 2) Dostupna jela iz dnevnog menija (sa nutri vrijednostima i review-ima)
+            // 2) Dostupna jela iz dnevnog menija (nutri vrijednosti + reviews)
             var dailyMenus = await _dailyMenuRepo.GetAll()
                 .Where(dm => dm.Date == targetDate && dm.MealType == targetMealType)
                 .Include(dm => dm.Menu)
@@ -57,72 +61,98 @@ namespace SmartMenza.Business.Services.Recommendation
             if (meals.Count == 0)
                 return new List<RecommendedMealDto>();
 
-            // 3) Ako korisnik nema cilj -> fallback: global popularnost
+            var mealIds = meals.Select(m => m.Id).ToList();
+
+            // 3) Preferencije korisnika: favorites + review rating (0..100)
+            var favorites = await _favoriteMealRepo.GetAll()
+                .AsNoTracking()
+                .Where(f => f.UserId == studentId && mealIds.Contains(f.MealId))
+                .ToListAsync();
+
+            var userReviews = await _reviewRepo.GetAll()
+                .AsNoTracking()
+                .Where(r => r.UserId == studentId && mealIds.Contains(r.MealId))
+                .ToListAsync();
+
+            // 4) Ako korisnik nema cilj -> fallback: global popularnost + preference info (Task #451 + #186 + #184)
             if (goal == null)
             {
                 return meals
                     .OrderByDescending(m => CalculateGlobalPopularityScore(m))
                     .Take(5)
-                    .Select(m => new RecommendedMealDto
+                    .Select(m =>
                     {
-                        Name = m.Name,
-                        Calories = (int)Math.Round(m.NutritionalValue?.Calories ?? 0),
-                        Protein = (int)Math.Round(m.NutritionalValue?.Protein ?? 0),
-                        GoalMatchPercentage = 0
+                        var pref = CalculateUserPreferenceScore(m.Id, userReviews, favorites);
+
+                        return new RecommendedMealDto
+                        {
+                            Name = m.Name,
+                            Calories = (int)Math.Round(m.NutritionalValue?.Calories ?? 0),
+                            Protein = Math.Round(m.NutritionalValue?.Protein ?? 0, 2),
+                            GoalMatchPercentage = 0,
+
+                            // Task #451
+                            HasGoal = false,
+
+                            // Task #184/#186
+                            PreferenceScore = pref,
+                            LearnedFromPreferences = pref > 0
+                        };
                     })
                     .ToList();
             }
 
-            // 4) Preferencije korisnika iz review-a (collaborative-ish signal)
-            var mealIds = meals.Select(m => m.Id).ToList();
-
-            var userReviews = await _reviewRepo.GetAll()
-                .Where(r => r.UserId == studentId && mealIds.Contains(r.MealId))
-                .ToListAsync();
-
-            // 5) Scoring + ranking
-            var ranked = meals.Select(meal =>
-            {
-                var calories = (int)Math.Round(meal.NutritionalValue?.Calories ?? 0);
-                var protein = (int)Math.Round(meal.NutritionalValue?.Protein ?? 0);
-                var fat = (int)Math.Round(meal.NutritionalValue?.Fat ?? 0);
-
-                var goalScore = CalculateGoalScore(calories, protein, fat, goal);        // 0..100
-                var userPrefScore = CalculateUserPreferenceScore(meal.Id, userReviews); // 0..100
-                var globalScore = CalculateGlobalPopularityScore(meal);                  // 0..100
-
-                // Weighted scoring (cilj najvažniji, onda user prefs, pa global)
-                var finalScore =
-                    0.6 * goalScore +
-                    0.3 * userPrefScore +
-                    0.1 * globalScore;
-
-                return new
+            // 5) Scoring + ranking (goal najvažniji, onda prefs, pa global)
+            var ranked = meals
+                .Select(meal =>
                 {
-                    Meal = meal,
-                    Calories = calories,
-                    Protein = protein,
-                    GoalScore = goalScore,
-                    FinalScore = finalScore
-                };
-            })
-            .OrderByDescending(x => x.FinalScore)
-            .Take(5)
-            .Select(x => new RecommendedMealDto
-            {
-                Name = x.Meal.Name,
-                Calories = x.Calories,
-                Protein = x.Protein,
-                GoalMatchPercentage = x.GoalScore
-            })
-            .ToList();
+                    var calories = (int)Math.Round(meal.NutritionalValue?.Calories ?? 0);
+                    var protein = Math.Round(meal.NutritionalValue?.Protein ?? 0, 2);
+                    var fat = (int)Math.Round(meal.NutritionalValue?.Fat ?? 0);
+
+                    var goalScore = CalculateGoalScore(calories, (int)Math.Round(protein), fat, goal); // 0..100
+                    var userPrefScore = CalculateUserPreferenceScore(meal.Id, userReviews, favorites);  // 0..100
+                    var globalScore = CalculateGlobalPopularityScore(meal);                             // 0..100
+
+                    var finalScore =
+                        0.6 * goalScore +
+                        0.3 * userPrefScore +
+                        0.1 * globalScore;
+
+                    return new
+                    {
+                        Meal = meal,
+                        Calories = calories,
+                        Protein = protein,
+                        GoalScore = goalScore,
+                        UserPrefScore = userPrefScore,
+                        FinalScore = finalScore
+                    };
+                })
+                .OrderByDescending(x => x.FinalScore)
+                .Take(5)
+                .Select(x => new RecommendedMealDto
+                {
+                    Name = x.Meal.Name,
+                    Calories = x.Calories,
+                    Protein = x.Protein,
+                    GoalMatchPercentage = x.GoalScore,
+
+                    // Task #451
+                    HasGoal = true,
+
+                    // Task #184/#186
+                    PreferenceScore = x.UserPrefScore,
+                    LearnedFromPreferences = x.UserPrefScore > 0
+                })
+                .ToList();
 
             return ranked;
         }
 
         private static int CalculateGoalScore(int calories, int protein, int fat, NutritionGoal goal)
         {
-            // Koliko jedno jelo “pokrije” dnevni cilj (simple ali radi)
+            // Koliko jedno jelo “pokrije” dnevni cilj
             var c = Percentage(calories, goal.DailyCalories);
             var p = Percentage(protein, goal.DailyProtein);
             var f = Percentage(fat, goal.DailyFat);
@@ -138,9 +168,18 @@ namespace SmartMenza.Business.Services.Recommendation
             return Math.Clamp(pct, 0, 100);
         }
 
-        private static int CalculateUserPreferenceScore(int mealId, List<ReviewEntity> userReviews)
+        /// <summary>
+        /// Task #184: Preference score iz FavoriteMeals (hard=100) + rating-a (1..5 -> 0..100).
+        /// Task #186: LearnedFromPreferences = score > 0 (računa se gore).
+        /// </summary>
+        private static int CalculateUserPreferenceScore(
+            int mealId,
+            List<ReviewEntity> userReviews,
+            List<FavoriteMeal> favorites)
         {
-            // Ako je user već ocijenio jelo: 1..5 -> 0..100
+            if (favorites.Any(f => f.MealId == mealId))
+                return 100;
+
             var r = userReviews.FirstOrDefault(x => x.MealId == mealId);
             if (r == null) return 0;
 

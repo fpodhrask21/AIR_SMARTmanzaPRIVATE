@@ -17,9 +17,9 @@ namespace SmartMenza.API.Controllers
         }
 
         [HttpGet("{mealId}")]
-        public async Task<ActionResult> GetMeal(int mealId, [FromQuery] int userId)
+        public async Task<ActionResult> GetMeal(int mealId, [FromQuery] int? userId = null)
         {
-            var meal = await _mealService.GetMealAsync(mealId, userId);
+            var meal = await _mealService.GetMealAsync(mealId, userId ?? 0);
             if (meal == null) return NotFound();
             return Ok(new SuccessfulResponseBody<MealDto>(meal));
         }
