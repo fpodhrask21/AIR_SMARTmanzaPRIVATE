@@ -16,6 +16,7 @@ namespace SmartMenza.Business.Models
         public string Category { get; set; } = string.Empty;
         public NutritionalValueDto? NutritionalValue { get; set; }
         public double AverageRating { get; set; }
+        public bool IsFavorite { get; set; }
         public int ReviewsCount { get; set; }
         public ReviewResponseDto? MyReview { get; set; }
     }
