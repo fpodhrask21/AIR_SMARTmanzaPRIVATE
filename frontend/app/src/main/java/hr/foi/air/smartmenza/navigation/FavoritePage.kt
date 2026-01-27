@@ -39,7 +39,7 @@ fun FavoritesPage(
     val meals by viewModel.favorites.observeAsState(emptyList())
     val isLoading by viewModel.isLoading.observeAsState(false)
 
-    LaunchedEffect(Unit) { viewModel.loadFavorites(1) }
+    LaunchedEffect(Unit) { viewModel.loadFavorites(userId) }
 
     Scaffold(
         topBar = {

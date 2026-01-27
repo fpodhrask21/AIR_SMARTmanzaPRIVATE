@@ -16,6 +16,10 @@ using SmartMenza.Business.Services.User;
 
 var builder = WebApplication.CreateBuilder(args);
 
+Console.WriteLine("ENV=" + builder.Environment.EnvironmentName);
+Console.WriteLine("CS=" + builder.Configuration.GetConnectionString("SmartMenzaDb"));
+
+
 // Add services to the container.
 builder.Services.AddControllers();
 

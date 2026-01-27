@@ -1,6 +1,5 @@
 package hr.foi.air.ws.network
 
-import hr.foi.air.ws.models.Report
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -23,6 +22,7 @@ object NetworkService {
     val statisticsService : StatisticsService = instance.create(StatisticsService::class.java)
     val favoriteService: FavoriteService = instance.create(FavoriteService::class.java)
     val recommendationService: RecommendationService = instance.create(RecommendationService::class.java)
+    val nutritionalValueService: NutritionalValueService = instance.create(NutritionalValueService::class.java)
 
     val adminService: AdminService = instance.create(AdminService::class.java)
 }
