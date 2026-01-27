@@ -68,7 +68,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.unit)
     implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.compose.runtime.livedata)
     kapt("com.google.dagger:hilt-compiler:2.57.2")
     implementation("androidx.hilt:hilt-navigation-compose:1.1.0-alpha01")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
