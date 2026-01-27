@@ -5,14 +5,15 @@ using SmartMenza.Business.Services.Authentication.Strategies;
 using SmartMenza.Business.Services.Meal;
 using SmartMenza.Business.Services.Menu;
 using SmartMenza.Business.Services.NutritionalGoal;
+using SmartMenza.Business.Services.Recommendation;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Business.Services.ReviewReport;
 using SmartMenza.Business.Services.Statistics;
-using SmartMenza.Business.Services.Recommendation;
+using SmartMenza.Business.Services.User;
+using SmartMenza.Business.Services.UserData;
 using SmartMenza.Data;
 using SmartMenza.Data.Entities;
 using SmartMenza.Data.Generic;
-using SmartMenza.Business.Services.User;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -52,6 +53,7 @@ builder.Services.AddScoped<IRepository<NutritionGoal>, Repository<NutritionGoal>
 builder.Services.AddScoped<IRepository<ReviewReport>, Repository<ReviewReport>>();
 builder.Services.AddScoped<IRepository<User>, Repository<User>>();
 builder.Services.AddScoped<IRepository<UserAuthProvider>, Repository<UserAuthProvider>>();
+builder.Services.AddScoped<IUserDataService, UserDataService>();
 
 // Database
 builder.Services.AddDbContext<SmartMenzaContext>(options =>
