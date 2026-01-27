@@ -16,6 +16,7 @@ import hr.foi.air.smartmenza.navigation.MealPage
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import hr.foi.air.smartmenza.navigation.FavoritesPage
+import hr.foi.air.smartmenza.navigation.ProfileEditPage
 import hr.foi.air.smartmenza.navigation.RecommendationsPage
 
 @Composable
@@ -59,6 +60,12 @@ fun UserAppNavigation(role: String) {
                     onMealClick = { mealId ->
                         navController.navigate(mealRoute(mealId))
                     }
+                )
+            }
+
+            composable(Screen.ProfileEdit.route) {
+                ProfileEditPage(
+                    onBack = { navController.popBackStack() }
                 )
             }
 

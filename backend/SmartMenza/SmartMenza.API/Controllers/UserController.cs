@@ -33,6 +33,8 @@ namespace SmartMenza.API.Controllers
             return Ok(new SuccessfulResponseBody<UserResponseDto>(users));
         }   
 
+
+
         [HttpPost]
         public async Task<IActionResult> CreateEmployee(UserCreateDto user)
         {
