@@ -14,6 +14,9 @@ namespace SmartMenza.Data.Entities
         public double Calories { get; set; }
         public double Protein { get; set; }
         public double Fat { get; set; }
+        public double Carbs { get; set; }
+        public double Salt { get; set; }
+        public double Sugar { get; set; }
 
         public int MealId { get; set; }
         public Meal Meal { get; set; } = null!;

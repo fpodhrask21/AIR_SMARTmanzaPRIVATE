@@ -4,21 +4,25 @@ using SmartMenza.Business.Models;
 using SmartMenza.Business.Models.Menu;
 using SmartMenza.Business.Services.Review;
 using SmartMenza.Data.Generic;
+using SmartMenza.Data.Entities;
 
 namespace SmartMenza.Business.Services.Meal
 {
     public class MealService : IMealService
     {
         private readonly IRepository<Data.Entities.Meal> _mealRepository;
+        private readonly IRepository<Data.Entities.FavoriteMeal> _favoriteMealRepo;
         private readonly IReviewService _reviewService;
         private readonly IMapper _mapper;
 
         public MealService(
             IRepository<Data.Entities.Meal> mealRepository,
+            IRepository<Data.Entities.FavoriteMeal> favoriteMealRepo,
             IReviewService reviewService,
             IMapper mapper)
         {
             _mealRepository = mealRepository;
+            _favoriteMealRepo = favoriteMealRepo;
             _reviewService = reviewService;
             _mapper = mapper;
         }
@@ -36,8 +40,12 @@ namespace SmartMenza.Business.Services.Meal
 
             var dto = _mapper.Map<MealDto>(meal);
 
-            dto.MyReview = await _reviewService.GetMyReviewForMealAsync(mealId, userId);
-
+            if (userId > 0)
+            {
+                dto.MyReview = await _reviewService.GetMyReviewForMealAsync(mealId, userId);
+                dto.IsFavorite = await _favoriteMealRepo.GetAll()
+                    .AnyAsync(f => f.UserId == userId && f.MealId == mealId);
+            }
             return dto;
         }
 
@@ -73,5 +81,7 @@ namespace SmartMenza.Business.Services.Meal
             _mealRepository.Delete(meal);
             await _mealRepository.SaveAsync();
         }
+
+
     }
 }

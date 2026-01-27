@@ -51,108 +51,135 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Date = new DateTime(2026, 1, 27, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 1
                         },
                         new
                         {
                             Id = 2,
-                            Date = new DateTime(2026, 1, 27, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 3
                         },
                         new
                         {
                             Id = 3,
-                            Date = new DateTime(2026, 1, 28, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 3
                         },
                         new
                         {
                             Id = 4,
-                            Date = new DateTime(2026, 1, 28, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 2
                         },
                         new
                         {
                             Id = 5,
-                            Date = new DateTime(2026, 1, 29, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 27, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 5
                         },
                         new
                         {
                             Id = 6,
-                            Date = new DateTime(2026, 1, 29, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 27, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 4
                         },
                         new
                         {
                             Id = 7,
-                            Date = new DateTime(2026, 1, 30, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 28, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 6
                         },
                         new
                         {
                             Id = 8,
-                            Date = new DateTime(2026, 1, 30, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 28, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 5
                         },
                         new
                         {
                             Id = 9,
-                            Date = new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 29, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 7
                         },
                         new
                         {
                             Id = 10,
-                            Date = new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 29, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 1
                         },
                         new
                         {
                             Id = 11,
-                            Date = new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 30, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 2
                         },
                         new
                         {
                             Id = 12,
-                            Date = new DateTime(2026, 2, 1, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 30, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 9
                         },
                         new
                         {
                             Id = 13,
-                            Date = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Večera",
                             MenuId = 10
                         },
                         new
                         {
                             Id = 14,
-                            Date = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 5
                         },
                         new
                         {
                             Id = 15,
-                            Date = new DateTime(2026, 2, 2, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 31, 0, 0, 0, 0, DateTimeKind.Local),
                             MealType = "Ručak",
                             MenuId = 8
                         });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.FavoriteMeal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MealId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MealId");
+
+                    b.HasIndex("UserId", "MealId")
+                        .IsUnique();
+
+                    b.ToTable("FavoriteMeals", (string)null);
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
@@ -682,10 +709,19 @@ namespace SmartMenza.Data.Migrations
                     b.Property<int>("DailyCalories")
                         .HasColumnType("int");
 
+                    b.Property<int>("DailyCarbs")
+                        .HasColumnType("int");
+
                     b.Property<int>("DailyFat")
                         .HasColumnType("int");
 
                     b.Property<int>("DailyProtein")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DailySalt")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DailySugar")
                         .HasColumnType("int");
 
                     b.Property<int>("UserId")
@@ -702,16 +738,22 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             DailyCalories = 2500,
+                            DailyCarbs = 0,
                             DailyFat = 70,
                             DailyProtein = 120,
+                            DailySalt = 0,
+                            DailySugar = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
                             DailyCalories = 2000,
+                            DailyCarbs = 0,
                             DailyFat = 60,
                             DailyProtein = 80,
+                            DailySalt = 0,
+                            DailySugar = 0,
                             UserId = 2
                         });
                 });
@@ -727,6 +769,9 @@ namespace SmartMenza.Data.Migrations
                     b.Property<double>("Calories")
                         .HasColumnType("float");
 
+                    b.Property<double>("Carbs")
+                        .HasColumnType("float");
+
                     b.Property<double>("Fat")
                         .HasColumnType("float");
 
@@ -734,6 +779,12 @@ namespace SmartMenza.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<double>("Protein")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Salt")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Sugar")
                         .HasColumnType("float");
 
                     b.HasKey("Id");
@@ -748,153 +799,210 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Calories = 450.0,
+                            Carbs = 0.0,
                             Fat = 12.0,
                             MealId = 1,
-                            Protein = 35.0
+                            Protein = 35.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 2,
                             Calories = 380.0,
+                            Carbs = 0.0,
                             Fat = 8.0,
                             MealId = 2,
-                            Protein = 12.0
+                            Protein = 12.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 3,
                             Calories = 520.0,
+                            Carbs = 0.0,
                             Fat = 18.0,
                             MealId = 3,
-                            Protein = 42.0
+                            Protein = 42.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 10,
                             Calories = 560.0,
+                            Carbs = 0.0,
                             Fat = 22.0,
                             MealId = 10,
-                            Protein = 40.0
+                            Protein = 40.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 14,
                             Calories = 490.0,
+                            Carbs = 0.0,
                             Fat = 15.0,
                             MealId = 14,
-                            Protein = 38.0
+                            Protein = 38.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 18,
                             Calories = 460.0,
+                            Carbs = 0.0,
                             Fat = 20.0,
                             MealId = 18,
-                            Protein = 34.0
+                            Protein = 34.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 7,
                             Calories = 120.0,
+                            Carbs = 0.0,
                             Fat = 3.0,
                             MealId = 7,
-                            Protein = 8.0
+                            Protein = 8.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 8,
                             Calories = 90.0,
+                            Carbs = 0.0,
                             Fat = 2.0,
                             MealId = 8,
-                            Protein = 4.0
+                            Protein = 4.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 9,
                             Calories = 140.0,
+                            Carbs = 0.0,
                             Fat = 4.0,
                             MealId = 9,
-                            Protein = 9.0
+                            Protein = 9.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 13,
                             Calories = 110.0,
+                            Carbs = 0.0,
                             Fat = 3.0,
                             MealId = 13,
-                            Protein = 4.0
+                            Protein = 4.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 5,
                             Calories = 180.0,
+                            Carbs = 0.0,
                             Fat = 5.0,
                             MealId = 5,
-                            Protein = 4.0
+                            Protein = 4.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 11,
                             Calories = 260.0,
+                            Carbs = 0.0,
                             Fat = 6.0,
                             MealId = 11,
-                            Protein = 7.0
+                            Protein = 7.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 15,
                             Calories = 210.0,
+                            Carbs = 0.0,
                             Fat = 2.0,
                             MealId = 15,
-                            Protein = 5.0
+                            Protein = 5.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 19,
                             Calories = 320.0,
+                            Carbs = 0.0,
                             Fat = 15.0,
                             MealId = 19,
-                            Protein = 5.0
+                            Protein = 5.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 4,
                             Calories = 80.0,
+                            Carbs = 0.0,
                             Fat = 2.0,
                             MealId = 4,
-                            Protein = 3.0
+                            Protein = 3.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 12,
                             Calories = 60.0,
+                            Carbs = 0.0,
                             Fat = 1.0,
                             MealId = 12,
-                            Protein = 2.0
+                            Protein = 2.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 16,
                             Calories = 70.0,
+                            Carbs = 0.0,
                             Fat = 1.0,
                             MealId = 16,
-                            Protein = 2.0
+                            Protein = 2.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 6,
                             Calories = 320.0,
+                            Carbs = 0.0,
                             Fat = 15.0,
                             MealId = 6,
-                            Protein = 6.0
+                            Protein = 6.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 17,
                             Calories = 340.0,
+                            Carbs = 0.0,
                             Fat = 14.0,
                             MealId = 17,
-                            Protein = 7.0
+                            Protein = 7.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         });
                 });
 
@@ -939,161 +1047,81 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 23, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 1,
                             Rating = 5,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
                             Id = 2,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 2,
                             Rating = 4,
-                            UserId = 3
+                            UserId = 2
                         },
                         new
                         {
                             Id = 3,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 3,
                             Rating = 5,
-                            UserId = 3
+                            UserId = 1
                         },
                         new
                         {
                             Id = 4,
                             Comment = "Čokoladni kolač je savršen!",
-                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 6,
                             Rating = 2,
-                            UserId = 3
+                            UserId = 2
                         },
                         new
                         {
                             Id = 5,
                             Comment = "Odličan pileći odrezak, very juicy!",
-                            Date = new DateTime(2026, 1, 23, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 1,
                             Rating = 3,
-                            UserId = 4
+                            UserId = 2
                         },
                         new
                         {
                             Id = 6,
                             Comment = "Dobar rižoto, moglo bi biti više sira.",
-                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 2,
                             Rating = 1,
-                            UserId = 4
+                            UserId = 1
                         },
                         new
                         {
                             Id = 7,
                             Comment = "Najbolji gulaš u menzi!",
-                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 19, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 3,
                             Rating = 5,
-                            UserId = 4
+                            UserId = 2
                         },
                         new
                         {
                             Id = 8,
                             Comment = "Čokoladni kolač je savršen!",
-                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
+                            Date = new DateTime(2026, 1, 18, 0, 0, 0, 0, DateTimeKind.Local),
                             IsHidden = false,
                             MealId = 6,
                             Rating = 3,
-                            UserId = 4
-                        },
-                        new
-                        {
-                            Id = 9,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 25, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 4,
-                            Rating = 5,
-                            UserId = 3
-                        },
-                        new
-                        {
-                            Id = 10,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 26, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 5,
-                            Rating = 4,
-                            UserId = 3
-                        },
-                        new
-                        {
-                            Id = 11,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 7,
-                            Rating = 5,
-                            UserId = 3
-                        },
-                        new
-                        {
-                            Id = 12,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 24, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 8,
-                            Rating = 2,
-                            UserId = 3
-                        },
-                        new
-                        {
-                            Id = 13,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 23, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 4,
-                            Rating = 3,
-                            UserId = 4
-                        },
-                        new
-                        {
-                            Id = 14,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 22, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 5,
-                            Rating = 1,
-                            UserId = 4
-                        },
-                        new
-                        {
-                            Id = 15,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 21, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 7,
-                            Rating = 5,
-                            UserId = 4
-                        },
-                        new
-                        {
-                            Id = 16,
-                            Comment = "test",
-                            Date = new DateTime(2026, 1, 20, 0, 0, 0, 0, DateTimeKind.Local),
-                            IsHidden = false,
-                            MealId = 8,
-                            Rating = 3,
-                            UserId = 4
+                            UserId = 1
                         });
                 });
 
@@ -1134,7 +1162,7 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 26, 23, 2, 26, 730, DateTimeKind.Utc).AddTicks(3468),
+                            CreatedAt = new DateTime(2026, 1, 25, 18, 45, 15, 98, DateTimeKind.Utc).AddTicks(4599),
                             IsResolved = false,
                             Reason = "Uvredljiv komentar",
                             ReporterUserId = 3,
@@ -1169,15 +1197,82 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 2,
                             Name = "Employee"
+                        });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("LastUsedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordHash")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("ProviderName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ProviderUserId")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId", "ProviderName")
+                        .IsUnique();
+
+                    b.ToTable("UserAuthProviders", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 25, 19, 45, 14, 882, DateTimeKind.Local).AddTicks(3552),
+                            PasswordHash = "$2a$11$fseOWWhwZ2mzXaQG8dURi.YUN8B8luzm1kJxl6KnqGE.4eO.r7eSa",
+                            ProviderName = "Standard",
+                            UserId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 25, 19, 45, 14, 990, DateTimeKind.Local).AddTicks(4669),
+                            PasswordHash = "$2a$11$i.Ql4.wM.2tu5daQN7VaV.HGCgyWaWXT6A9IasjFN7BEf5tCgWfMC",
+                            ProviderName = "Standard",
+                            UserId = 2
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Admin"
+                            CreatedAt = new DateTime(2026, 1, 25, 19, 45, 15, 98, DateTimeKind.Local).AddTicks(3143),
+                            PasswordHash = "$2a$11$MVWzG8ACka5CYKyfeKUr/eAkHWQYhilLJKxQN7w5ChLIXJQBRCkgC",
+                            ProviderName = "Standard",
+                            UserId = 3
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 25, 19, 45, 15, 98, DateTimeKind.Local).AddTicks(3224),
+                            ProviderName = "Google",
+                            ProviderUserId = "google_test_id_123",
+                            UserId = 4
                         });
                 });
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.User", b =>
+            modelBuilder.Entity("User", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -1244,94 +1339,6 @@ namespace SmartMenza.Data.Migrations
                             FirstName = "Petra",
                             LastName = "Tomić",
                             RoleId = 1
-                        },
-                        new
-                        {
-                            Id = 5,
-                            Email = "admin@menza.hr",
-                            FirstName = "Admin",
-                            LastName = "1",
-                            RoleId = 3
-                        });
-                });
-
-            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("LastUsedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("PasswordHash")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<string>("ProviderName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<string>("ProviderUserId")
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId", "ProviderName")
-                        .IsUnique();
-
-                    b.ToTable("UserAuthProviders", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 416, DateTimeKind.Local).AddTicks(4168),
-                            PasswordHash = "$2a$11$PhepkH8WuIXYdCYPFX5L6u9nZC4CqWvPKvPLfUPILq3quH/ZxEn2u",
-                            ProviderName = "Standard",
-                            UserId = 1
-                        },
-                        new
-                        {
-                            Id = 2,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 520, DateTimeKind.Local).AddTicks(7802),
-                            PasswordHash = "$2a$11$zJJntJvP5wpXv97g14084.Z6T5V/4e3x9qu5rK9hsKdfAisPqv9a.",
-                            ProviderName = "Standard",
-                            UserId = 2
-                        },
-                        new
-                        {
-                            Id = 3,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 624, DateTimeKind.Local).AddTicks(3928),
-                            PasswordHash = "$2a$11$CBTQu8Nj.zymftCMdkz4cOZyQJAIwbCYhw.WZdNgkvbVyb63YfMQi",
-                            ProviderName = "Standard",
-                            UserId = 3
-                        },
-                        new
-                        {
-                            Id = 4,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 624, DateTimeKind.Local).AddTicks(3988),
-                            ProviderName = "Google",
-                            ProviderUserId = "google_test_id_123",
-                            UserId = 4
-                        },
-                        new
-                        {
-                            Id = 5,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 730, DateTimeKind.Local).AddTicks(2278),
-                            PasswordHash = "$2a$11$PnwuJeHCXb2kz3Cf4HiAMuhnu7LT2bC8EkPo3hBfwfOpoHp83tt26",
-                            ProviderName = "Standard",
-                            UserId = 5
                         });
                 });
 
@@ -1346,9 +1353,28 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("Menu");
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.FavoriteMeal", b =>
+                {
+                    b.HasOne("SmartMenza.Data.Entities.Meal", "Meal")
+                        .WithMany()
+                        .HasForeignKey("MealId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meal");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SmartMenza.Data.Entities.Menu", b =>
                 {
-                    b.HasOne("SmartMenza.Data.Entities.User", "Creator")
+                    b.HasOne("User", "Creator")
                         .WithMany("CreatedMenus")
                         .HasForeignKey("CreatorId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1378,7 +1404,7 @@ namespace SmartMenza.Data.Migrations
 
             modelBuilder.Entity("SmartMenza.Data.Entities.NutritionGoal", b =>
                 {
-                    b.HasOne("SmartMenza.Data.Entities.User", "User")
+                    b.HasOne("User", "User")
                         .WithMany("NutritionGoals")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1406,7 +1432,7 @@ namespace SmartMenza.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("SmartMenza.Data.Entities.User", "User")
+                    b.HasOne("User", "User")
                         .WithMany("Reviews")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -1419,7 +1445,7 @@ namespace SmartMenza.Data.Migrations
 
             modelBuilder.Entity("SmartMenza.Data.Entities.ReviewReport", b =>
                 {
-                    b.HasOne("SmartMenza.Data.Entities.User", "ReporterUser")
+                    b.HasOne("User", "ReporterUser")
                         .WithMany()
                         .HasForeignKey("ReporterUserId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -1436,7 +1462,18 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("Review");
                 });
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.User", b =>
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
+                {
+                    b.HasOne("User", "User")
+                        .WithMany("AuthProviders")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("User", b =>
                 {
                     b.HasOne("SmartMenza.Data.Entities.Role", "Role")
                         .WithMany("Users")
@@ -1445,17 +1482,6 @@ namespace SmartMenza.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
-                });
-
-            modelBuilder.Entity("SmartMenza.Data.Entities.UserAuthProvider", b =>
-                {
-                    b.HasOne("SmartMenza.Data.Entities.User", "User")
-                        .WithMany("AuthProviders")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
@@ -1479,7 +1505,7 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("Users");
                 });
 
-            modelBuilder.Entity("SmartMenza.Data.Entities.User", b =>
+            modelBuilder.Entity("User", b =>
                 {
                     b.Navigation("AuthProviders");
 

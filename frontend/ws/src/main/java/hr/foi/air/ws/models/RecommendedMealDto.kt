@@ -12,7 +12,15 @@ data class RecommendedMealDto(
     @SerializedName("protein")
     val protein: Double,
 
-    // backend: goalMatchPercentage
     @SerializedName("goalMatchPercentage")
-    val goalMatchPercentage: Double
+    val goalMatchPercentage: Double,
+
+    @SerializedName("learnedFromPreferences")
+    val learnedFromPreferences: Boolean = false,
+
+    @SerializedName("preferenceScore")
+    val preferenceScore: Int = 0,
+
+    @SerializedName("hasGoal")
+    val hasGoal: Boolean = true
 )
