@@ -88,7 +88,7 @@ fun MainAppNavigation() {
             }
             composable(Screen.Favorite.route) {
                 FavoritesPage(
-                    userId = 1, // Privremeno hardkodiran ID za testiranje
+                    userId = 3, // Privremeno hardkodiran ID za testiranje
                     onBack = { navController.popBackStack() },
                     onMealClick = { mealId ->
                         navController.navigate("meal/$mealId")

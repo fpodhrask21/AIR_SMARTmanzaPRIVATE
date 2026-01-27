@@ -1,6 +1,5 @@
 package hr.foi.air.ws.network
 
-import hr.foi.air.ws.models.Report
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit

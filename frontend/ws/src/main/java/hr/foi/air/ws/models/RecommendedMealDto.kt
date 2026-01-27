@@ -19,5 +19,8 @@ data class RecommendedMealDto(
     val learnedFromPreferences: Boolean = false,
 
     @SerializedName("preferenceScore")
-    val preferenceScore: Int = 0
+    val preferenceScore: Int = 0,
+
+    @SerializedName("hasGoal")
+    val hasGoal: Boolean = true
 )

@@ -19,9 +19,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import hr.foi.air.smartmenza.viewmodels.MealViewModel
+
 
 @Composable
 fun MealPage(
@@ -32,6 +34,10 @@ fun MealPage(
     val meal by viewModel.meal.observeAsState(null)
     val isLoading by viewModel.isLoading.observeAsState(false)
     val errorMessage by viewModel.errorMessage.observeAsState(null)
+    val context = LocalContext.current
+    val prefs = context.getSharedPreferences("smartmenza_prefs", android.content.Context.MODE_PRIVATE)
+    val userId = prefs.getInt("userId", 3)
+
 
     LaunchedEffect(mealId) {
         viewModel.loadMeal(mealId)
@@ -181,7 +187,7 @@ fun MealPage(
 
                     // Favorite gumb (kao u figmi)
                     Button(
-                        onClick = { /* TODO: favorite toggle endpoint */ },
+                        onClick = { viewModel.toggleFavorite(userId) },
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp),

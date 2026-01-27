@@ -101,6 +101,6 @@ dependencies {
     implementation(libs.androidx.material.icons.extended)
     implementation("androidx.work:work-runtime-ktx:2.11.0")
     implementation(libs.mpandroidchart)
-    implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("io.coil-kt:coil-compose:2.7.0")
 
 }

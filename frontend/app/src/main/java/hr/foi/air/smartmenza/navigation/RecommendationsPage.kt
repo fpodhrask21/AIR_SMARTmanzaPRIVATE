@@ -78,11 +78,11 @@ private fun RecommendationCard(meal: RecommendedMealDto) {
             Spacer(Modifier.height(6.dp))
 
             if (meal.learnedFromPreferences) {
-                AssistChip(
-                    onClick = { /* no-op */ },
-                    label = { Text("Uči iz tvojih preferencija") }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = "Uči iz tvojih preferencija",
+                    style = MaterialTheme.typography.labelMedium
                 )
-                Spacer(Modifier.height(10.dp))
             }
 
             Text(
@@ -101,7 +101,17 @@ private fun RecommendationCard(meal: RecommendedMealDto) {
             }
 
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(progress = progress, modifier = Modifier.fillMaxWidth())
+            if (!meal.hasGoal) {
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = "Postavite nutritivne ciljeve da bi se usklađenost mogla izračunati.",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            } else {
+                // postojeći progress UI
+            }
+
         }
     }
 }

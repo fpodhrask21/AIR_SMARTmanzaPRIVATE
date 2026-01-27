@@ -30,6 +30,7 @@ fun HomePage(
         Text("Home", style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(12.dp))
 
+
         if (loading) {
             CircularProgressIndicator()
             Spacer(Modifier.height(12.dp))
@@ -60,11 +61,23 @@ fun HomePage(
 
                     if (meal.learnedFromPreferences) {
                         Spacer(Modifier.height(6.dp))
-                        AssistChip(onClick = {}, label = { Text("Uči iz tvojih preferencija") })
+                        Text(
+                            text = "Uči iz tvojih preferencija",
+                            style = MaterialTheme.typography.labelMedium
+                        )
                     }
 
                     Spacer(Modifier.height(8.dp))
                     Text("Kalorije: ${meal.calories} kcal • Protein: ${meal.protein}")
+
+                    if (!meal.hasGoal) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "Nemaš postavljene nutritivne ciljeve. Postavite ciljeve kako bi preporuke bile personalizirane.",
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
 
                     Spacer(Modifier.height(10.dp))
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
