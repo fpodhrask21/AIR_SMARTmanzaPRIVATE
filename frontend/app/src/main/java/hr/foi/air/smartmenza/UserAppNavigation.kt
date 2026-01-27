@@ -18,6 +18,8 @@ import androidx.navigation.navArgument
 import hr.foi.air.smartmenza.navigation.FavoritesPage
 import hr.foi.air.smartmenza.navigation.ProfileEditPage
 import hr.foi.air.smartmenza.navigation.RecommendationsPage
+import hr.foi.air.smartmenza.navigation.UserDataPage
+
 
 @Composable
 fun UserAppNavigation(role: String) {
@@ -100,6 +102,14 @@ fun UserAppNavigation(role: String) {
                     }
                 )
             }
+
+            composable(Screen.UserData.route) {
+                UserDataPage(
+                    userId = 3, // za sad hardcode dok ne spojiš pravi userId
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
         }
     }
 }

@@ -111,6 +111,14 @@ fun ProfilePage(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Odjavi se")
             }
+
+            OutlinedButton(
+                onClick = { navController.navigate(Screen.UserData.route) },
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+                shape = RoundedCornerShape(8.dp)
+            ) {
+                Text("Moji podaci (visina/težina)")
+            }
         }
     }
 }

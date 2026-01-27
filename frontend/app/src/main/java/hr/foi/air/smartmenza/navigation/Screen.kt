@@ -23,6 +23,8 @@ sealed class Screen(val route: String, val title: String, val icon: ImageVector)
     object Reports : Screen("reports","Reporti",Icons.Default.Favorite)
     object ProfileEdit : Screen("profile_edit", "Uredi profil", Icons.Default.Person)
 
+    object UserData : Screen("user_data", "Moji podaci", Icons.Default.Person)
+
     //Admin specificno
     object AdminDash : Screen("admin_dash","Admin dash",Icons.Default.Dashboard)
 
