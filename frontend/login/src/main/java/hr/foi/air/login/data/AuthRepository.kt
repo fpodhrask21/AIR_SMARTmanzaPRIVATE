@@ -20,6 +20,7 @@ import hr.foi.air.login.data.mapper.toUser
 import hr.foi.air.login.data.remote.safeApiCall
 import kotlinx.coroutines.flow.Flow
 
+
 @Singleton
 class AuthRepository @Inject constructor(
     private val api: AuthApi,
