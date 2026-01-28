@@ -37,6 +37,11 @@ namespace SmartMenza.Data.Entities
 
             builder.Property(nv => nv.Fat)
                    .IsRequired();
+
+            builder.Property(nv => nv.Carbs).IsRequired();
+            builder.Property(nv => nv.Salt).IsRequired();
+            builder.Property(nv => nv.Sugar).IsRequired();
+
         }
     }
 }

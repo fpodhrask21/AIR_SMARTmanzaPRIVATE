@@ -49,6 +49,8 @@ namespace SmartMenza.Business.Services.UserData
             existing.Weight = dto.Weight;
             existing.Age = dto.Age;
             existing.WeightGoal = dto.WeightGoal;
+            existing.ActivityLevel = dto.ActivityLevel;
+            existing.Sex = dto.Sex;
             _repo.Update(existing);
             await _repo.SaveAsync();
 

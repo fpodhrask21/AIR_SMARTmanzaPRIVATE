@@ -31,6 +31,11 @@ namespace SmartMenza.Data.Entities
 
             builder.Property(ng => ng.DailyFat)
                    .IsRequired();
+
+            builder.Property(ng => ng.DailyCarbs).IsRequired();
+            builder.Property(ng => ng.DailySalt).IsRequired();
+            builder.Property(ng => ng.DailySugar).IsRequired();
+
         }
     }
 }
