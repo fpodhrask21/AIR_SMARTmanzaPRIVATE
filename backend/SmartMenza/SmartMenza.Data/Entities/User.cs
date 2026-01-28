@@ -12,6 +12,7 @@ namespace SmartMenza.Data.Entities
         public string Email { get; set; } = string.Empty;
         public int RoleId { get; set; }
         public Role Role { get; set; } = null!;
+        public UserData? UserData { get; set; }
 
         public ICollection<UserAuthProvider> AuthProviders { get; set; } = new List<UserAuthProvider>();
         public ICollection<NutritionGoal> NutritionGoals { get; set; } = new List<NutritionGoal>();

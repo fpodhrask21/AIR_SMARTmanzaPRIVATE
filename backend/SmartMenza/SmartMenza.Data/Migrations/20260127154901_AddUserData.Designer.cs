@@ -12,8 +12,8 @@ using SmartMenza.Data;
 namespace SmartMenza.Data.Migrations
 {
     [DbContext(typeof(SmartMenzaContext))]
-    [Migration("20260126230227_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260127154901_AddUserData")]
+    partial class AddUserData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -156,6 +156,33 @@ namespace SmartMenza.Data.Migrations
                             MealType = "Ručak",
                             MenuId = 8
                         });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.FavoriteMeal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MealId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MealId");
+
+                    b.HasIndex("UserId", "MealId")
+                        .IsUnique();
+
+                    b.ToTable("FavoriteMeals", (string)null);
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
@@ -685,10 +712,19 @@ namespace SmartMenza.Data.Migrations
                     b.Property<int>("DailyCalories")
                         .HasColumnType("int");
 
+                    b.Property<int>("DailyCarbs")
+                        .HasColumnType("int");
+
                     b.Property<int>("DailyFat")
                         .HasColumnType("int");
 
                     b.Property<int>("DailyProtein")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DailySalt")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DailySugar")
                         .HasColumnType("int");
 
                     b.Property<int>("UserId")
@@ -705,16 +741,22 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             DailyCalories = 2500,
+                            DailyCarbs = 0,
                             DailyFat = 70,
                             DailyProtein = 120,
+                            DailySalt = 0,
+                            DailySugar = 0,
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
                             DailyCalories = 2000,
+                            DailyCarbs = 0,
                             DailyFat = 60,
                             DailyProtein = 80,
+                            DailySalt = 0,
+                            DailySugar = 0,
                             UserId = 2
                         });
                 });
@@ -730,6 +772,9 @@ namespace SmartMenza.Data.Migrations
                     b.Property<double>("Calories")
                         .HasColumnType("float");
 
+                    b.Property<double>("Carbs")
+                        .HasColumnType("float");
+
                     b.Property<double>("Fat")
                         .HasColumnType("float");
 
@@ -737,6 +782,12 @@ namespace SmartMenza.Data.Migrations
                         .HasColumnType("int");
 
                     b.Property<double>("Protein")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Salt")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Sugar")
                         .HasColumnType("float");
 
                     b.HasKey("Id");
@@ -751,153 +802,210 @@ namespace SmartMenza.Data.Migrations
                         {
                             Id = 1,
                             Calories = 450.0,
+                            Carbs = 0.0,
                             Fat = 12.0,
                             MealId = 1,
-                            Protein = 35.0
+                            Protein = 35.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 2,
                             Calories = 380.0,
+                            Carbs = 0.0,
                             Fat = 8.0,
                             MealId = 2,
-                            Protein = 12.0
+                            Protein = 12.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 3,
                             Calories = 520.0,
+                            Carbs = 0.0,
                             Fat = 18.0,
                             MealId = 3,
-                            Protein = 42.0
+                            Protein = 42.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 10,
                             Calories = 560.0,
+                            Carbs = 0.0,
                             Fat = 22.0,
                             MealId = 10,
-                            Protein = 40.0
+                            Protein = 40.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 14,
                             Calories = 490.0,
+                            Carbs = 0.0,
                             Fat = 15.0,
                             MealId = 14,
-                            Protein = 38.0
+                            Protein = 38.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 18,
                             Calories = 460.0,
+                            Carbs = 0.0,
                             Fat = 20.0,
                             MealId = 18,
-                            Protein = 34.0
+                            Protein = 34.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 7,
                             Calories = 120.0,
+                            Carbs = 0.0,
                             Fat = 3.0,
                             MealId = 7,
-                            Protein = 8.0
+                            Protein = 8.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 8,
                             Calories = 90.0,
+                            Carbs = 0.0,
                             Fat = 2.0,
                             MealId = 8,
-                            Protein = 4.0
+                            Protein = 4.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 9,
                             Calories = 140.0,
+                            Carbs = 0.0,
                             Fat = 4.0,
                             MealId = 9,
-                            Protein = 9.0
+                            Protein = 9.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 13,
                             Calories = 110.0,
+                            Carbs = 0.0,
                             Fat = 3.0,
                             MealId = 13,
-                            Protein = 4.0
+                            Protein = 4.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 5,
                             Calories = 180.0,
+                            Carbs = 0.0,
                             Fat = 5.0,
                             MealId = 5,
-                            Protein = 4.0
+                            Protein = 4.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 11,
                             Calories = 260.0,
+                            Carbs = 0.0,
                             Fat = 6.0,
                             MealId = 11,
-                            Protein = 7.0
+                            Protein = 7.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 15,
                             Calories = 210.0,
+                            Carbs = 0.0,
                             Fat = 2.0,
                             MealId = 15,
-                            Protein = 5.0
+                            Protein = 5.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 19,
                             Calories = 320.0,
+                            Carbs = 0.0,
                             Fat = 15.0,
                             MealId = 19,
-                            Protein = 5.0
+                            Protein = 5.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 4,
                             Calories = 80.0,
+                            Carbs = 0.0,
                             Fat = 2.0,
                             MealId = 4,
-                            Protein = 3.0
+                            Protein = 3.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 12,
                             Calories = 60.0,
+                            Carbs = 0.0,
                             Fat = 1.0,
                             MealId = 12,
-                            Protein = 2.0
+                            Protein = 2.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 16,
                             Calories = 70.0,
+                            Carbs = 0.0,
                             Fat = 1.0,
                             MealId = 16,
-                            Protein = 2.0
+                            Protein = 2.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 6,
                             Calories = 320.0,
+                            Carbs = 0.0,
                             Fat = 15.0,
                             MealId = 6,
-                            Protein = 6.0
+                            Protein = 6.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         },
                         new
                         {
                             Id = 17,
                             Calories = 340.0,
+                            Carbs = 0.0,
                             Fat = 14.0,
                             MealId = 17,
-                            Protein = 7.0
+                            Protein = 7.0,
+                            Salt = 0.0,
+                            Sugar = 0.0
                         });
                 });
 
@@ -1137,7 +1245,7 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 26, 23, 2, 26, 730, DateTimeKind.Utc).AddTicks(3468),
+                            CreatedAt = new DateTime(2026, 1, 27, 15, 49, 0, 428, DateTimeKind.Utc).AddTicks(2713),
                             IsResolved = false,
                             Reason = "Uvredljiv komentar",
                             ReporterUserId = 3,
@@ -1299,31 +1407,31 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 416, DateTimeKind.Local).AddTicks(4168),
-                            PasswordHash = "$2a$11$PhepkH8WuIXYdCYPFX5L6u9nZC4CqWvPKvPLfUPILq3quH/ZxEn2u",
+                            CreatedAt = new DateTime(2026, 1, 27, 16, 49, 0, 109, DateTimeKind.Local).AddTicks(6099),
+                            PasswordHash = "$2a$11$L/GMIjvH74HpT5FHXtVHReM6s.Rjbo.BI0q1ju2/XMbN0ZWLr5t4u",
                             ProviderName = "Standard",
                             UserId = 1
                         },
                         new
                         {
                             Id = 2,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 520, DateTimeKind.Local).AddTicks(7802),
-                            PasswordHash = "$2a$11$zJJntJvP5wpXv97g14084.Z6T5V/4e3x9qu5rK9hsKdfAisPqv9a.",
+                            CreatedAt = new DateTime(2026, 1, 27, 16, 49, 0, 216, DateTimeKind.Local).AddTicks(4913),
+                            PasswordHash = "$2a$11$1IA8Mz1Nm3IFV7fI7jg5.uBtU8bsz1xVDGKdide/zvb4jDlXZSDsa",
                             ProviderName = "Standard",
                             UserId = 2
                         },
                         new
                         {
                             Id = 3,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 624, DateTimeKind.Local).AddTicks(3928),
-                            PasswordHash = "$2a$11$CBTQu8Nj.zymftCMdkz4cOZyQJAIwbCYhw.WZdNgkvbVyb63YfMQi",
+                            CreatedAt = new DateTime(2026, 1, 27, 16, 49, 0, 322, DateTimeKind.Local).AddTicks(2948),
+                            PasswordHash = "$2a$11$r12DgF3bfW.QxjF6YnsNo.smw/kxAe4HQH7kV8s0fSjk7mkAwi6JW",
                             ProviderName = "Standard",
                             UserId = 3
                         },
                         new
                         {
                             Id = 4,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 624, DateTimeKind.Local).AddTicks(3988),
+                            CreatedAt = new DateTime(2026, 1, 27, 16, 49, 0, 322, DateTimeKind.Local).AddTicks(3028),
                             ProviderName = "Google",
                             ProviderUserId = "google_test_id_123",
                             UserId = 4
@@ -1331,11 +1439,33 @@ namespace SmartMenza.Data.Migrations
                         new
                         {
                             Id = 5,
-                            CreatedAt = new DateTime(2026, 1, 27, 0, 2, 26, 730, DateTimeKind.Local).AddTicks(2278),
-                            PasswordHash = "$2a$11$PnwuJeHCXb2kz3Cf4HiAMuhnu7LT2bC8EkPo3hBfwfOpoHp83tt26",
+                            CreatedAt = new DateTime(2026, 1, 27, 16, 49, 0, 428, DateTimeKind.Local).AddTicks(1223),
+                            PasswordHash = "$2a$11$JeliRVMDc7WojliCoM/jR.vk9qoDcKFQrqp/YyCSuuLxZOe329LaO",
                             ProviderName = "Standard",
                             UserId = 5
                         });
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserData", b =>
+                {
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Height")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Weight")
+                        .HasColumnType("float");
+
+                    b.Property<double>("WeightGoal")
+                        .HasColumnType("float");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("UserData", (string)null);
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.DailyMenu", b =>
@@ -1347,6 +1477,25 @@ namespace SmartMenza.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Menu");
+                });
+
+            modelBuilder.Entity("SmartMenza.Data.Entities.FavoriteMeal", b =>
+                {
+                    b.HasOne("SmartMenza.Data.Entities.Meal", "Meal")
+                        .WithMany()
+                        .HasForeignKey("MealId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SmartMenza.Data.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meal");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("SmartMenza.Data.Entities.Menu", b =>
@@ -1461,6 +1610,17 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SmartMenza.Data.Entities.UserData", b =>
+                {
+                    b.HasOne("SmartMenza.Data.Entities.User", "User")
+                        .WithOne("UserData")
+                        .HasForeignKey("SmartMenza.Data.Entities.UserData", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("SmartMenza.Data.Entities.Meal", b =>
                 {
                     b.Navigation("MenuMeals");
@@ -1491,6 +1651,8 @@ namespace SmartMenza.Data.Migrations
                     b.Navigation("NutritionGoals");
 
                     b.Navigation("Reviews");
+
+                    b.Navigation("UserData");
                 });
 #pragma warning restore 612, 618
         }

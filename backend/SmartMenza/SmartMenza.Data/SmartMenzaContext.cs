@@ -28,6 +28,7 @@ namespace SmartMenza.Data
         public DbSet<UserAuthProvider> UserAuthProviders { get; set; }
         public DbSet<ReviewReport> ReviewReports { get; set; }
         public DbSet<FavoriteMeal> FavoriteMeals { get; set; }
+        public DbSet <UserData> UserDatas { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
